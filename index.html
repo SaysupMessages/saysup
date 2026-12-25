@@ -8,17 +8,27 @@
 try{var _tp=JSON.parse(localStorage.getItem("saysup-prefs")||localStorage.getItem("sayup-prefs")||localStorage.getItem("saysage-prefs")||localStorage.getItem("hiwhy-prefs")||localStorage.getItem("mensajes-prefs")||"{}");
 if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";}catch(e){}
 </script>
-<link rel="icon" href="data:," />
+<link rel="icon" id="favicon" href="data:," />
+<link rel="apple-touch-icon" id="apple-touch-icon" href="data:," />
+<meta name="theme-color" content="#a9e9c5" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="saysup" />
+<meta name="mobile-web-app-capable" content="yes" />
 <title>Saysup — mensajes, estados y llamadas</title>
 <meta name="description" content="Saysup es una app de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://saysupmessages.github.io/saysup/" />
 <meta name="theme-color" content="#e2ebdd" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Saysup" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Saysup" />
 <meta property="og:title" content="Saysup — mensajes, estados y llamadas" />
 <meta property="og:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Saysup." />
 <meta property="og:url" content="https://saysupmessages.github.io/saysup/" />
+<meta property="og:image" content="https://saysupmessages.github.io/saysup/icon.jpg" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Saysup — mensajes, estados y llamadas" />
 <meta name="twitter:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Saysup." />
@@ -66,9 +76,6 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .auth-logo{width:84px;height:84px;border-radius:28px;background:var(--pale);display:flex;align-items:center;justify-content:center;margin:8px auto 18px;}
   .auth-logo svg{width:44px;height:44px;color:var(--logo);stroke-width:1.55;}
   .auth h1{font-size:38px;margin:0;text-align:center;letter-spacing:-.5px;}
-  .wordmark{font-family:"Helvetica Neue",Helvetica,Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:600;color:var(--logo);letter-spacing:-.02em;line-height:1;}
-  .auth h1.wordmark{font-size:42px;}
-  .topbar .wordmark{font-size:30px;}
   .auth .sub{text-align:center;color:var(--muted);margin:8px 0 26px;font-size:16px;line-height:1.45;}
   .card{background:var(--pale3);border-radius:var(--radius);padding:20px;}
   .field{margin-bottom:14px;}
@@ -83,6 +90,13 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .btn-primary:active{background:var(--pressed);}
   .btn-primary:disabled{opacity:.55;cursor:default;}
   .btn-accent{background:var(--accent);color:var(--on-accent);}
+  .btn-danger{background:var(--danger-bg);color:#ffffff;}
+  .btn-danger:active{background:var(--danger);}
+  .confirm-actions{display:flex;gap:10px;margin-top:20px;}
+  .confirm-actions .btn-primary{flex:1;}
+  .unblock-btn{flex:none;background:var(--pale2);color:var(--accent-dark);font-weight:700;
+    border-radius:999px;padding:9px 16px;min-height:40px;font-size:14.5px;}
+  .unblock-btn:active{background:var(--pressed);}
   .btn-accent:active{background:var(--accent-dark);}
   .auth-switch{text-align:center;margin-top:18px;color:var(--muted);font-size:15px;}
   .auth-switch button{color:var(--accent-dark);font-weight:700;padding:8px 6px;}
@@ -106,6 +120,7 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .search .s-btn svg{width:20px;height:20px;}
   .list{padding:0 14px 96px;}
   .row{width:100%;display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:22px;text-align:left;min-height:72px;}
+  .row[data-open-chat]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;}
   .row:active{background:var(--pale3);}
   .avatar{width:56px;height:56px;border-radius:50%;background:var(--pale2);color:var(--accent-dark);
     display:flex;align-items:center;justify-content:center;font-weight:700;font-size:21px;flex:none;overflow:hidden;position:relative;}
@@ -166,7 +181,6 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .chip:active{background:var(--pale);}
   .chat-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:40px;gap:6px;}
-  .chat-empty .wordmark{font-size:44px;}
   .chat-empty p{color:var(--muted);line-height:1.55;max-width:380px;margin:8px 0 20px;}
   .chat-empty .btn-primary{width:auto;padding:14px 28px;}
   .idea-row{width:100%;display:flex;gap:14px;align-items:center;background:var(--pale);border-radius:24px;
@@ -389,19 +403,20 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .avatar-edit .cam{position:absolute;right:0;bottom:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;border:3px solid var(--screen);}
   .avatar-edit .cam svg{width:18px;height:18px;}
   @media (max-width:600px){
-    .auth{padding-top:8px;}
-    .auth-logo{display:none;}
+    .auth{padding-top:4px;}
+    .auth-logo{width:64px;height:64px;border-radius:20px;margin:2px auto 10px;}
     .auth h1{font-size:28px;}
-    .auth h1.wordmark{font-size:35px;}
-    .auth .sub{margin:4px 0 10px;font-size:14px;}
-    .notice{padding:9px 12px;font-size:13px;margin-bottom:10px;}
-    .card{padding:14px;}
-    .field{margin-bottom:8px;}
-    .field label{margin-bottom:5px;}
-    .field input,.field textarea{min-height:46px;padding:10px 14px;}
-    .btn-primary{min-height:50px;padding:12px;}
+    .auth .sub{margin:2px 0 6px;font-size:14px;line-height:1.35;}
+    .notice{padding:8px 12px;font-size:13px;line-height:1.4;margin-bottom:8px;}
+    .card{padding:10px 14px;}
+    .field{margin-bottom:6px;}
+    .field label{margin-bottom:4px;}
+    .field input,.field textarea{min-height:44px;padding:9px 14px;}
+    .btn-primary{min-height:48px;padding:11px;}
+    .auth .brand-lockup .app-icon{width:44px;height:44px;}
     .auth-switch{margin-top:2px;}
-    .auth-switch button{min-height:36px;padding:5px 6px;}
+    .auth-switch button{min-height:32px;padding:3px 6px;}
+    #enter-preview{margin-top:10px!important;}
   }
   /* Teléfono: una columna, barra inferior como las imágenes */
   @media (max-width:759px){
@@ -422,6 +437,225 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
     .set-card{margin:6px 14px;width:calc(100% - 28px);}
     .set-group{margin:18px 14px 0;}
   }
+
+  /* ---------- Icono de saysup (el de Emir) ---------- */
+  .auth-logo{overflow:hidden;padding:0;background:transparent;}
+  .auth-logo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);}
+  .app-icon{display:block;background:transparent;}
+  .brand-lockup{display:inline-flex;align-items:center;gap:12px;}
+  .brand-lockup .app-icon{flex:none;filter:drop-shadow(0 4px 8px rgba(30,110,60,.22));}
+  .auth .brand-lockup{justify-content:center;width:100%;margin:6px 0 2px;}
+  .auth .brand-lockup .app-icon{width:72px;height:72px;animation:iconFloat 3.2s ease-in-out infinite;}
+  .topbar .brand-lockup{justify-content:center;}
+  .topbar .brand-lockup .app-icon{width:40px;height:40px;}
+  /* Solo el logo, centrado en la barra: menú a la izquierda, ajustes a la derecha */
+  .topbar h1.topbar-logo{display:flex;align-items:center;justify-content:center;}
+  /* Menú de 2 rayas de la app: junto al logo en Conversaciones */
+  .app-menu-btn{width:46px;height:46px;border-radius:50%;background:var(--pale);flex:none;
+    display:flex;align-items:center;justify-content:center;}
+  .app-menu-btn svg{width:24px;height:24px;}
+  .app-menu-btn:active{background:var(--pale2);transform:scale(.92);}
+  .anim-in .app-menu-btn{animation:headSideIn .5s cubic-bezier(.2,.9,.3,1) both;}
+  /* Menú lateral (drawer): se desliza desde la izquierda sobre la app */
+  .drawer-back{position:absolute;inset:0;background:var(--scrim);z-index:35;
+    animation:scrimIn .3s ease both;}
+  .drawer-back.closing{animation:scrimOut .3s ease both;}
+  @keyframes scrimOut{0%{opacity:1}100%{opacity:0}}
+  .drawer{position:absolute;top:0;left:0;bottom:0;width:min(84vw,340px);
+    background:var(--screen);border-radius:0 30px 30px 0;
+    box-shadow:18px 0 44px rgba(20,50,30,.22);display:flex;flex-direction:column;
+    padding:calc(18px + env(safe-area-inset-top,0px)) 16px
+      calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    overflow-y:auto;touch-action:pan-y;will-change:transform;
+    animation:drawerIn .42s cubic-bezier(.22,1,.32,1) both;}
+  @keyframes drawerIn{0%{transform:translateX(-104%)}100%{transform:translateX(0)}}
+  .drawer-back.closing .drawer{animation:drawerOut .3s cubic-bezier(.5,0,.8,.4) both;}
+  @keyframes drawerOut{0%{transform:translateX(0)}100%{transform:translateX(-104%)}}
+  .drawer.dragging{animation:none;transition:none;}
+  .drawer.snap{transition:transform .32s cubic-bezier(.22,1,.32,1);}
+  .drawer-brand{display:flex;align-items:center;justify-content:center;position:relative;min-height:42px;padding:2px 8px 16px;}
+  .drawer-brand .app-icon{width:40px;height:40px;flex:none;}
+  .drawer-close{position:absolute;right:8px;top:0;width:42px;height:42px;border-radius:50%;background:var(--pale);
+    display:flex;align-items:center;justify-content:center;flex:none;}
+  .drawer-close svg{width:20px;height:20px;}
+  .drawer-close:active{background:var(--pale2);transform:scale(.92);}
+  .app-menu-head{width:100%;display:flex;align-items:center;gap:14px;background:var(--pale);
+    border-radius:24px;padding:16px;margin-bottom:14px;text-align:left;}
+  .app-menu-head .avatar{width:62px;height:62px;font-size:24px;}
+  .app-menu-head .row-name{font-size:19px;}
+  .app-menu-head:active{background:var(--pale2);transform:scale(.985);}
+  .app-menu-head>svg{width:20px;height:20px;color:var(--muted);flex:none;}
+  .drawer .menu-item{padding:14px 12px;border-radius:20px;}
+  .drawer .menu-item:active{background:var(--pale);}
+  .drawer-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);}
+  .drawer .menu-item .chev{margin-left:auto;width:18px;height:18px;color:var(--muted);flex:none;}
+  .drawer-item-in{animation:drawerItemIn .45s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes drawerItemIn{0%{opacity:0;transform:translateX(-22px)}100%{opacity:1;transform:translateX(0)}}
+  .chat-empty .brand-lockup .app-icon{width:72px;height:72px;animation:iconFloat 3.2s ease-in-out infinite;}
+  @keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* ---------- Animaciones (transform/opacity, suaves, sin degradados) ---------- */
+  button{transition:transform .16s ease,background-color .18s ease,color .18s ease,opacity .18s ease;}
+  .icon-btn:active,.fab:active,.send-btn:active,.comp-btn:active,.call-round:active,
+  .call-answer:active,.call-hangup:active,.btn-primary:active,.chip:active,
+  .auth-choice:active,.photo-pick:active,.idea-row:active,.reaction-row button:active,
+  .swatch:active,.status-color:active,.poll-opt:active,.tab:active{transform:scale(.93);}
+  .row:active,.menu-item:active,.set-item:active,.set-card:active,.my-status:active{transform:scale(.985);}
+  .tab-ico{transition:background-color .25s ease,transform .25s ease;}
+  .tab.active .tab-ico{transform:translateY(-1px);}
+  .tab.active svg{animation:tabPop .38s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes tabPop{0%{transform:scale(.6) translateY(3px)}100%{transform:scale(1) translateY(0)}}
+  .bottomnav{position:relative;}
+  .tab{position:relative;z-index:1;}
+  .tab-pill{position:absolute;top:12px;left:0;width:58px;height:34px;border-radius:999px;
+    background:var(--pale2);z-index:0;pointer-events:none;
+    transition:transform .42s cubic-bezier(.25,1.15,.35,1);}
+  .tab.active .tab-ico{background:transparent;}
+  .fab{animation:fabIn .45s cubic-bezier(.2,1.5,.4,1);}
+  @keyframes fabIn{0%{transform:scale(.4) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+  .anim-in .list .row,.anim-in .list .arch-row{animation:rowIn .42s cubic-bezier(.2,.9,.3,1) both;}
+  .anim-in .list>*:nth-child(1){animation-delay:.02s}.anim-in .list>*:nth-child(2){animation-delay:.06s}
+  .anim-in .list>*:nth-child(3){animation-delay:.10s}.anim-in .list>*:nth-child(4){animation-delay:.14s}
+  .anim-in .list>*:nth-child(5){animation-delay:.18s}.anim-in .list>*:nth-child(6){animation-delay:.22s}
+  .anim-in .list>*:nth-child(7){animation-delay:.26s}.anim-in .list>*:nth-child(8){animation-delay:.30s}
+  .anim-in .list>*:nth-child(n+9){animation-delay:.34s}
+  @keyframes rowIn{0%{opacity:0;transform:translateY(16px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  .anim-in .my-status,.anim-in .empty{animation:rowIn .45s cubic-bezier(.2,.9,.3,1) both;}
+  .anim-in .chat-pane{animation:paneIn .38s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes paneIn{0%{opacity:0;transform:translateX(26px)}100%{opacity:1;transform:translateX(0)}}
+  .anim-in .topbar h1{animation:titleIn .4s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes titleIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+  .msg-row.msg-new .bubble{animation:bubbleIn .38s cubic-bezier(.2,1.35,.4,1) both;transform-origin:bottom left;}
+  .msg-row.mine.msg-new .bubble{transform-origin:bottom right;}
+  @keyframes bubbleIn{0%{opacity:0;transform:translateY(14px) scale(.88)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  .reaction-chip.rx-pop{animation:rxPop .5s cubic-bezier(.2,1.8,.4,1) both;}
+  @keyframes rxPop{0%{transform:scale(.3) rotate(-18deg)}60%{transform:scale(1.35) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+  .sheet-back{animation:scrimIn .28s ease both;}
+  @keyframes scrimIn{0%{opacity:0}100%{opacity:1}}
+  .sheet{animation:sheetUp .42s cubic-bezier(.22,1.12,.36,1) both;}
+  @keyframes sheetUp{0%{transform:translateY(64px);opacity:.4}100%{transform:translateY(0);opacity:1}}
+  .overlay{animation:overlayIn .36s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes overlayIn{0%{opacity:0;transform:translateX(34px)}100%{opacity:1;transform:translateX(0)}}
+  .status-viewer{animation:statusZoom .42s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes statusZoom{0%{opacity:0;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+  .status-viewer .sv-body{animation:statusBodyIn .38s ease both;}
+  @keyframes statusBodyIn{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+  .toast{animation:toastIn .42s cubic-bezier(.2,1.3,.4,1) both;}
+  @keyframes toastIn{0%{opacity:0;transform:translate(-50%,26px) scale(.94)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+  .auth-inner{animation:authIn .55s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes authIn{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
+  .auth-logo{animation:iconFloat 3.2s ease-in-out infinite;}
+  .badge{animation:badgePop .45s cubic-bezier(.2,1.7,.4,1) both;}
+  .tab-badge{animation:badgePop .45s cubic-bezier(.2,1.7,.4,1) both;}
+  @keyframes badgePop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+  .poll-fill{transition:width .55s cubic-bezier(.2,.9,.3,1);}
+  .seg button{transition:background-color .22s ease,color .22s ease,transform .16s ease;}
+  .seg button:active{transform:scale(.95);}
+  .chip{transition:background-color .22s ease,color .22s ease,transform .16s ease;}
+  .composer-bar{animation:barIn .34s cubic-bezier(.2,1.2,.4,1) both;}
+  @keyframes barIn{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+  .chat-banner{animation:barIn .34s ease both;}
+  .typing-dots{display:inline-flex;gap:3px;margin-left:5px;vertical-align:middle;}
+  .typing-dots i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block;
+    animation:typingBounce 1.15s ease-in-out infinite;}
+  .typing-dots i:nth-child(2){animation-delay:.16s;}
+  .typing-dots i:nth-child(3){animation-delay:.32s;}
+  @keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+  /* Llamada entrante: avatar pulsante con anillos y botones que respiran */
+  .call-screen{animation:callIn .45s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes callIn{0%{transform:scale(1.05)}100%{transform:scale(1)}}
+  .call-avatar-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+  .call-avatar-wrap .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent);
+    opacity:0;pointer-events:none;}
+  .call-ringing .call-avatar-wrap .ring{animation:callRing 1.9s ease-out infinite;}
+  .call-ringing .call-avatar-wrap .ring.r2{animation-delay:.63s;}
+  .call-ringing .call-avatar-wrap .ring.r3{animation-delay:1.26s;}
+  @keyframes callRing{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+  .call-ringing .call-avatar-wrap .avatar{animation:callPulse 1.9s ease-in-out infinite;}
+  @keyframes callPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .call-ringing .call-answer{animation:answerBreathe 1.5s ease-in-out infinite;}
+  @keyframes answerBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+  .call-ringing .call-pill .chev-up{animation:chevBounce 1.5s ease-in-out infinite;}
+  @keyframes chevBounce{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-6px);opacity:1}}
+  .call-state-live{animation:statePulse 2.2s ease-in-out infinite;}
+  @keyframes statePulse{0%,100%{opacity:1}50%{opacity:.6}}
+  /* Banner de notificación dentro de la app */
+  .notif-banner{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:50%;
+    transform:translateX(-50%);width:min(94%,520px);z-index:55;background:var(--screen);
+    border:1px solid var(--line);border-radius:24px;padding:12px 14px;display:flex;gap:12px;
+    align-items:center;text-align:left;box-shadow:0 14px 34px rgba(20,50,30,.20);
+    animation:notifIn .48s cubic-bezier(.2,1.25,.4,1) both;}
+  @keyframes notifIn{0%{opacity:0;transform:translate(-50%,-70px) scale(.94)}
+    100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+  .notif-banner.leaving{animation:notifOut .32s ease both;}
+  @keyframes notifOut{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-70px)}}
+  .notif-banner .nb-main{flex:1;min-width:0;}
+  .notif-banner .nb-title{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .notif-banner .nb-body{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+  .notif-banner .nb-app{font-size:11.5px;font-weight:700;color:var(--accent-dark);letter-spacing:.02em;}
+  .call-listen-status{display:flex;align-items:center;gap:9px;margin:2px 20px 10px;
+    background:var(--pale3);border-radius:16px;padding:10px 14px;font-size:13.5px;color:var(--muted);font-weight:600;}
+  .call-listen-status .live-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;
+    animation:statePulse 1.8s ease-in-out infinite;}
+  .call-listen-status.warn{color:var(--danger);background:var(--danger-pale);}
+  .call-listen-status.warn .live-dot{background:var(--danger);}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important;}
+  }
+
+  /* ---------- Cabecera del chat estilo captura: foto al centro ---------- */
+  .chat-head.muse-head{position:relative;align-items:flex-start;min-height:112px;
+    padding:14px 14px 10px;}
+  .head-round{width:54px;height:54px;border-radius:50%;background:var(--pale);flex:none;
+    display:flex;align-items:center;justify-content:center;z-index:2;}
+  .head-round svg{width:25px;height:25px;}
+  .head-round:active{background:var(--pale2);transform:scale(.92);}
+  .head-center{position:absolute;left:50%;top:8px;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;z-index:3;max-width:64%;}
+  .head-avatar{padding:0;border-radius:50%;min-height:0;position:relative;z-index:1;}
+  .head-avatar .avatar{width:78px;height:78px;font-size:31px;border:4px solid var(--screen);
+    box-shadow:0 8px 22px rgba(20,50,30,.16);}
+  .head-avatar:active{transform:scale(.94);}
+  .head-name-pill{margin-top:-7px;position:relative;z-index:2;background:var(--pale);border-radius:999px;
+    padding:3px 13px 4px;display:flex;flex-direction:column;align-items:center;
+    max-width:min(56vw,240px);box-shadow:0 4px 12px rgba(20,50,30,.10);min-height:0;}
+  .head-name-pill:active{background:var(--pale2);}
+  .head-name-pill .n{font-weight:600;font-size:13.5px;line-height:1.2;max-width:100%;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .head-name-pill .s{font-size:11px;color:var(--muted);line-height:1.2;max-width:100%;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .head-name-pill .s.typing{color:var(--accent-dark);font-weight:600;}
+  .head-actions-pill{margin-left:auto;background:var(--pale);border-radius:999px;
+    display:flex;align-items:center;padding:5px;gap:2px;z-index:2;flex:none;}
+  .head-actions-pill .icon-btn{width:45px;height:45px;border-radius:50%;}
+  .head-actions-pill .icon-btn:active{background:var(--pale2);}
+  .anim-in .head-center{animation:headCenterIn .6s cubic-bezier(.2,1.25,.4,1) both;}
+  @keyframes headCenterIn{0%{opacity:0;transform:translateX(-50%) translateY(-16px) scale(.82)}
+    100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+  .anim-in .head-round{animation:headSideIn .5s cubic-bezier(.2,.9,.3,1) both;}
+  .anim-in .head-actions-pill{animation:headSideInR .5s cubic-bezier(.2,.9,.3,1) both;}
+  @keyframes headSideIn{0%{opacity:0;transform:translateX(-18px) scale(.85)}100%{opacity:1;transform:translateX(0) scale(1)}}
+  @keyframes headSideInR{0%{opacity:0;transform:translateX(18px) scale(.85)}100%{opacity:1;transform:translateX(0) scale(1)}}
+  @media (min-width:760px){ .chat-head.muse-head .chat-back-btn{display:flex;} }
+  @media (max-width:420px){
+    .head-round{width:48px;height:48px;}
+    .head-avatar .avatar{width:68px;height:68px;font-size:27px;}
+    .head-actions-pill .icon-btn{width:40px;height:40px;}
+    .chat-head.muse-head{min-height:104px;padding-left:10px;padding-right:10px;}
+  }
+  /* Burbujas grandes y redondeadas */
+  .bubble{border-radius:28px;padding:13px 17px 9px;}
+  .msg-row{margin:5px 0;}
+  /* Caja de escribir en píldora flotante */
+  .composer{padding:10px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .composer .box{border-radius:32px;padding:5px 6px 5px 8px;align-items:flex-end;
+    box-shadow:0 10px 26px rgba(20,50,30,.13);}
+  .composer .send-btn{width:47px;height:47px;background:transparent;flex:none;}
+  .composer .send-btn svg{color:var(--ink);}
+  .composer .send-btn.has-text{background:var(--accent);animation:badgePop .35s cubic-bezier(.2,1.6,.4,1);}
+  .composer .send-btn.has-text svg{color:var(--on-accent);}
+  .composer .comp-btn{width:45px;height:45px;}
 </style>
 </head>
 <body>
@@ -457,6 +691,37 @@ var MEDIA_LIMIT = 950000;      /* caracteres máximos de foto / nota de voz */
 var AVATAR_LIMIT = 200000;     /* caracteres máximos de foto de perfil */
 var STATUS_HOURS = 24;
 var RING_TIMEOUT_MS = 45000;
+
+/* Icono de saysup: la imagen exacta que eligió Emir (cuadrado menta,
+   burbuja verde con colita y avión de papel blanco), incrustada para que
+   funcione igual en el Space y en el enlace público de un solo archivo.
+   Se usa como favicon / icono de pantalla de inicio; como marca en
+   pantalla va solo, sin letra, la versión transparente de appIconHtml(). */
+var APP_ICON = "data:image/jpeg;base64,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";
+/* Logo de saysup, con fondo TRANSPARENTE y sin letra: solo la burbuja
+   verde con su colita y el avión blanco, sin el cuadrado menta detrás,
+   para que se funda con el fondo claro u oscuro. SVG plano incrustado. */
+function appIconHtml(size){
+  var s = size || 36;
+  return '<svg class="app-icon" width="' + s + '" height="' + s + '" viewBox="0 0 100 100" ' +
+    'aria-hidden="true" focusable="false">' +
+    '<path fill="#3cb96e" d="M30 60 L17 88 Q14.8 93.4 20 92 L50 84 Z"/>' +
+    '<circle cx="54" cy="49" r="37" fill="#35d07f"/>' +
+    '<path fill="#ffffff" d="M31.5 50.8 Q30.6 47.2 34.6 45.8 L64.8 35.6 Q69.6 34 68.6 39.4 ' +
+    'L60.8 63.6 Q59.4 68 55.2 64.9 L48.4 59.9 L43.6 64.4 Q41 66.8 41.4 62.8 L42.7 54.2 ' +
+    'L58.6 43.2 L38.8 52.6 Q33.2 55.2 31.5 50.8 Z"/>' +
+    '</svg>';
+}
+function brandLockupHtml(iconSize){
+  return '<span class="brand-lockup" role="img" aria-label="saysup">' +
+    appIconHtml(iconSize) + "</span>";
+}
+(function applyAppIcon(){
+  var f = document.getElementById("favicon");
+  if (f) f.href = APP_ICON;
+  var a = document.getElementById("apple-touch-icon");
+  if (a) a.href = APP_ICON;
+})();
 
 var app = document.getElementById("app");
 var db = null, auth = null, firebaseReady = false;
@@ -550,7 +815,8 @@ var ICONS = {
   trash: '<path d="M4 7h16M9.5 7V4h5v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   dots: '<circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>',
-  menu: '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
+  menu: '<path d="M4 9h16M4 15h16"/>',
+  block: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
   eye: '<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>',
   callIn: '<path d="M12 3v10M7.5 8.5 12 13l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>',
   callOut: '<path d="M12 13V3M7.5 7.5 12 3l4.5 4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>',
@@ -562,7 +828,9 @@ var ICONS = {
   copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6"/>',
   poll: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
   music: '<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
-  shield: '<path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>'
+  shield: '<path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+  bellOff: '<path d="M4 4l16 16"/><path d="M6 16v-5a6 6 0 0 1 3.2-5.3M18 11v5l1.5 3h-11M10 21a2.2 2.2 0 0 0 4 0"/>'
 };
 function icon(name, cls){
   return '<svg class="' + (cls||"") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name]||"") + "</svg>";
@@ -597,6 +865,146 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.remove(); }, 4600);
 }
+
+/* ---------------- Notificaciones ----------------
+   Permiso solo cuando la persona toca el ajuste, nunca al abrir.
+   Aviso del sistema si la pestaña no se ve; banner dentro de la app
+   si está en otra pantalla; sonido corto y vibración si el
+   dispositivo lo permite. Sin push con la app cerrada: eso exige
+   servidor, y en iPad además añadir saysup a la pantalla de inicio. */
+function notifSupported(){ return typeof Notification !== "undefined"; }
+function notifEnabled(){
+  return state.prefs.notif !== false && notifSupported() && Notification.permission === "granted";
+}
+function notifSoundOn(){ return state.prefs.notifSound !== false; }
+function isMutedChat(convId){
+  return (state.prefs.mutedChats || []).indexOf(convId) !== -1;
+}
+function toggleMuteChat(convId){
+  var list = state.prefs.mutedChats || [];
+  var i = list.indexOf(convId);
+  if (i === -1) list.push(convId); else list.splice(i, 1);
+  state.prefs.mutedChats = list;
+  savePrefs();
+  return i === -1;
+}
+var notifAudioCtx = null;
+function primeNotifAudio(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!notifAudioCtx) notifAudioCtx = new AC();
+    if (notifAudioCtx.state === "suspended") notifAudioCtx.resume();
+    return notifAudioCtx;
+  } catch(e){ return null; }
+}
+function beep(freq, at, dur, gain){
+  var ctx = notifAudioCtx;
+  if (!ctx || ctx.state !== "running") return;
+  var osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = "sine"; osc.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, ctx.currentTime + at);
+  g.gain.exponentialRampToValueAtTime(gain || 0.12, ctx.currentTime + at + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + at + dur);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(ctx.currentTime + at); osc.stop(ctx.currentTime + at + dur + 0.05);
+}
+function playNotifSound(kind){
+  if (!notifSoundOn()) return;
+  primeNotifAudio();
+  if (kind === "call"){ beep(880, 0, .28, .14); beep(1174, .32, .34, .14); }
+  else { beep(1046, 0, .16, .10); beep(1568, .13, .22, .10); }
+}
+function vibrate(pattern){
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch(e){}
+}
+function updateDocTitle(){
+  var n = 0;
+  try {
+    n = state.conversations.filter(function(c){ return !isCommunity(c); })
+      .reduce(function(sum, c){ return sum + unreadCount(c); }, 0);
+  } catch(e){}
+  document.title = (n > 0 ? "(" + n + ") " : "") + "saysup";
+}
+function showNotifBanner(title, body, avatarProfile, onTap){
+  var old = app.querySelector(".notif-banner"); if (old) old.remove();
+  var b = document.createElement("button");
+  b.className = "notif-banner";
+  b.innerHTML = (avatarProfile ? avatarHtml(avatarProfile, "sm") : appIconHtml(44)) +
+    '<span class="nb-main"><span class="nb-app">SAYSUP · AHORA</span>' +
+    '<span class="nb-title" style="display:block">' + esc(title) + "</span>" +
+    '<span class="nb-body" style="display:block">' + esc(body) + "</span></span>";
+  var dismiss = function(){
+    b.classList.add("leaving");
+    setTimeout(function(){ b.remove(); }, 330);
+  };
+  b.addEventListener("click", function(){ dismiss(); if (onTap) onTap(); });
+  app.appendChild(b);
+  setTimeout(function(){ if (b.parentElement) dismiss(); }, 5200);
+}
+function systemNotify(title, body, tag, onTap){
+  if (!notifEnabled()) return;
+  try {
+    var n = new Notification(title, { body: body, tag: tag, icon: APP_ICON, badge: APP_ICON });
+    n.onclick = function(){
+      try { window.focus(); } catch(e){}
+      n.close();
+      if (onTap) onTap();
+    };
+  } catch(e){}
+}
+function notifyIncomingMessage(conv){
+  if (state.preview || !state.user) return;
+  if (conv.lastMessageSenderId === state.user.uid) return;
+  if (isBlockedConv(conv) || isBlockedUid(conv.lastMessageSenderId)) return;
+  if (isMutedChat(conv.id)) return;
+  var inThisChat = state.chatId === conv.id && document.visibilityState === "visible" &&
+    !document.getElementById("settings") && !document.getElementById("call-screen");
+  if (inThisChat) return;
+  var title = convTitle(conv);
+  var body = conv.lastMessageType === "image" ? "Te envió una foto"
+    : conv.lastMessageType === "audio" ? "Te envió una nota de voz"
+    : String(lastMessagePreview(conv.lastMessageText || "Mensaje nuevo")).slice(0, 110);
+  if (conv.type === "group" && conv.lastMessageSenderId)
+    body = profileOf(conv.lastMessageSenderId).displayName + ": " + body;
+  var open = function(){
+    state.tab = "chats";
+    var set = document.getElementById("settings"); if (set) set.remove();
+    closeSheet();
+    openChat(conv.id);
+  };
+  playNotifSound("message");
+  vibrate(90);
+  if (document.visibilityState !== "visible")
+    systemNotify(title, body, "saysup-msg-" + conv.id, open);
+  else if (!document.getElementById("call-screen"))
+    showNotifBanner(title, body, convAvatarProfile(conv), open);
+}
+function detectNewMessages(convs){
+  var prev = state._lastMsgAt || {};
+  var first = !state._lastMsgInit;
+  var next = {};
+  convs.forEach(function(c){
+    var at = tsMillis(c.lastMessageAt);
+    next[c.id] = at;
+    if (!first && at && at > (prev[c.id] || 0) && c.lastMessageSenderId &&
+        c.lastMessageSenderId !== state.user.uid)
+      notifyIncomingMessage(c);
+  });
+  state._lastMsgAt = next;
+  state._lastMsgInit = true;
+}
+function notifyIncomingCall(call, caller){
+  if (state.preview) return;
+  if (isBlockedUid(call.callerId)) return;
+  playNotifSound("call");
+  vibrate([220, 120, 220, 120, 320]);
+  if (document.visibilityState !== "visible")
+    systemNotify("Llamada entrante de " + caller.displayName,
+      call.type === "video" ? "Videollamada de saysup" : "Llamada de voz de saysup",
+      "saysup-call-" + call.id, function(){ try { window.focus(); } catch(e){} });
+}
+
 function fmtTime(ts){
   if (!ts) return "";
   var d = ts.toDate ? ts.toDate() : new Date(ts);
@@ -706,6 +1114,11 @@ function renderLoading(msg){
   app.innerHTML = '<div class="loading"><div class="spinner"></div><div>' + esc(msg) + "</div></div>";
 }
 function teardownListeners(){
+  stopCallListening();
+  if (typeof callCtx !== "undefined" && callCtx) cleanupCall();
+  handledCallIds = {};
+  state._callsIn = []; state._callsOut = [];
+  state._lastMsgInit = false; state._lastMsgAt = {};
   state.unsubs.forEach(function(u){ try{u();}catch(e){} });
   state.unsubs = [];
   if (state.chatUnsub){ try{state.chatUnsub();}catch(e){} state.chatUnsub = null; }
@@ -783,8 +1196,7 @@ function renderAuth(){
   }
   app.innerHTML =
     '<div class="auth"><div class="auth-inner">' +
-      '<div class="auth-logo">' + icon("chat") + "</div>" +
-      '<h1 class="wordmark">Saysup</h1>' +
+      '<h1>' + brandLockupHtml(52) + "</h1>" +
       '<p class="sub">Conversaciones, estados y llamadas con las personas que tú elijas.</p>' +
       notConnected +
       '<div class="card">' + form + "</div>" +
@@ -978,8 +1390,8 @@ function claimProfile(uid, name, username){
 function renderFinishProfile(user){
   app.innerHTML =
     '<div class="auth"><div class="auth-inner">' +
-      '<div class="auth-logo">' + icon("chat") + "</div>" +
-      "<h1>Casi listo</h1>" +
+      '<div style="text-align:center">' + brandLockupHtml(44) + "</div>" +
+      '<h1 style="font-size:28px;margin-top:14px">Casi listo</h1>' +
       '<p class="sub">Tu cuenta existe, pero falta tu nombre y tu @usuario para terminar de crear tu perfil.</p>' +
       '<div class="card">' +
         '<div class="field"><label for="f-name">Tu nombre</label><input id="f-name" maxlength="50" placeholder="Cómo te verán los demás" /></div>' +
@@ -1020,6 +1432,8 @@ function startRealtime(){
         state.conversations = snap.docs.map(function(d){ var c = d.data(); c.id = d.id; return c; })
           .sort(function(a,b){ return tsMillis(b.lastMessageAt || b.updatedAt) - tsMillis(a.lastMessageAt || a.updatedAt); });
         ensureProfiles(state.conversations.flatMap(function(c){ return c.participantIds; }));
+        detectNewMessages(state.conversations);
+        updateDocTitle();
         refreshListReadChecks();
         if (state.tab === "chats") renderMain(true);
         else if (state.chatId) refreshChatHeader();
@@ -1033,27 +1447,17 @@ function startRealtime(){
         if (state.tab === "status") renderMain(true);
       }, function(err){ toast(firebaseErrorEs("cargar los estados", err)); })
   );
-  /* Historial de llamadas: dos consultas (salientes y entrantes), sin índice compuesto */
-  var mergeCalls = function(){
-    var seen = {}, all = [];
-    (state._callsOut || []).concat(state._callsIn || []).forEach(function(c){
-      if (!seen[c.id]){ seen[c.id] = 1; all.push(c); }
-    });
-    state.calls = all.sort(function(a,b){ return tsMillis(b.createdAt) - tsMillis(a.createdAt); });
-    ensureProfiles(state.calls.flatMap(function(c){ return [c.callerId, c.calleeId]; }));
-    if (state.tab === "calls") renderMain(true);
-  };
+  /* Llamadas: historial saliente + escucha global de entrantes
+     (listener de un solo campo + sondeo de respaldo), activa en
+     cualquier pantalla desde que inicia sesión. */
   state.unsubs.push(
     db.collection("saysage_calls").where("callerId", "==", uid).onSnapshot(function(snap){
       state._callsOut = snap.docs.map(function(d){ var c = d.data(); c.id = d.id; return c; });
-      mergeCalls();
-    }, function(err){ toast(firebaseErrorEs("cargar tu historial de llamadas", err)); }),
-    db.collection("saysage_calls").where("calleeId", "==", uid).onSnapshot(function(snap){
-      state._callsIn = snap.docs.map(function(d){ var c = d.data(); c.id = d.id; return c; });
-      mergeCalls();
-      checkIncomingCalls(state._callsIn);
-    }, function(err){ toast(firebaseErrorEs("escuchar llamadas entrantes", err)); })
+      mergeCallHistory();
+    }, function(err){ toast(firebaseErrorEs("cargar tu historial de llamadas", err)); })
   );
+  attachIncomingCallListener(uid);
+  startIncomingPolling(uid);
 }
 var profileFetchPending = {};
 function ensureProfiles(uids){
@@ -1104,8 +1508,366 @@ function togglePin(convId){
   savePrefs();
   return i === -1;
 }
+/* ---------------- Bloquear y eliminar chats ----------------
+   Solo preferencias locales de este dispositivo, guardadas por
+   cuenta (uid) dentro de saysup-prefs: sin campos nuevos en
+   Firestore y sin tocar las reglas saysage_*.
+   - Bloquear: el chat directo se oculta y se filtran en cliente
+     sus mensajes (avisos y contador) y sus llamadas entrantes.
+   - Eliminar chat: desaparece de tu lista; si llega un mensaje
+     nuevo (lastMessageAt posterior al borrado) reaparece. */
+function prefsAccountId(){ return state.user ? state.user.uid : "sin-cuenta"; }
+function blockedList(){
+  var all = state.prefs.blockedByAccount || {};
+  var list = all[prefsAccountId()];
+  return Array.isArray(list) ? list : [];
+}
+function isBlockedUid(uid){
+  return !!uid && blockedList().some(function(b){ return b && b.uid === uid; });
+}
+function isBlockedConv(conv){
+  return !!(conv && conv.type === "direct" && state.user &&
+    isBlockedUid(otherParticipant(conv)));
+}
+function setBlockedUid(uid, profile, on){
+  state.prefs.blockedByAccount = state.prefs.blockedByAccount || {};
+  var list = blockedList().filter(function(b){ return b && b.uid !== uid; });
+  if (on) list.push({ uid: uid,
+    displayName: (profile && profile.displayName) || "Persona",
+    username: (profile && profile.username) || "", at: Date.now() });
+  state.prefs.blockedByAccount[prefsAccountId()] = list;
+  savePrefs();
+}
+function deletedChatsMap(){
+  var all = state.prefs.deletedChatsByAccount || {};
+  var map = all[prefsAccountId()];
+  return (map && typeof map === "object") ? map : {};
+}
+function isDeletedChat(conv){
+  if (!conv) return false;
+  var at = deletedChatsMap()[conv.id];
+  if (at === undefined || at === null) return false;
+  return tsMillis(conv.lastMessageAt) <= at;
+}
+function markChatDeleted(conv){
+  state.prefs.deletedChatsByAccount = state.prefs.deletedChatsByAccount || {};
+  var map = deletedChatsMap();
+  /* Marca = hora del ultimo mensaje al borrar: cualquier mensaje
+     nuevo posterior hace reaparecer el chat, sin depender del
+     reloj de este dispositivo. */
+  map[conv.id] = tsMillis(conv.lastMessageAt);
+  state.prefs.deletedChatsByAccount[prefsAccountId()] = map;
+  savePrefs();
+}
+function clearChatDeleted(convId){
+  var map = deletedChatsMap();
+  if (!(convId in map)) return;
+  delete map[convId];
+  state.prefs.deletedChatsByAccount = state.prefs.deletedChatsByAccount || {};
+  state.prefs.deletedChatsByAccount[prefsAccountId()] = map;
+  savePrefs();
+}
+function confirmSheet(title, body, confirmLabel, onConfirm){
+  var sheet = openSheet("<h2>" + esc(title) + "</h2>" +
+    '<p style="color:var(--muted);line-height:1.6;margin:0 4px">' + esc(body) + "</p>" +
+    '<div class="confirm-actions">' +
+      '<button class="btn-primary" id="confirm-cancel">Cancelar</button>' +
+      '<button class="btn-primary btn-danger" id="confirm-ok">' + esc(confirmLabel) + "</button>" +
+    "</div>");
+  sheet.querySelector("#confirm-cancel").addEventListener("click", closeSheet);
+  sheet.querySelector("#confirm-ok").addEventListener("click", function(){
+    closeSheet();
+    onConfirm();
+  });
+}
+function afterHideChat(convId, msg){
+  if (state.chatId === convId) closeChat();
+  else renderMain(true);
+  updateDocTitle();
+  toast(msg);
+}
+function confirmBlockChat(conv){
+  if (!conv || conv.type !== "direct") return;
+  var otherId = otherParticipant(conv);
+  var p = profileOf(otherId);
+  confirmSheet("¿Bloquear a " + p.displayName + "?",
+    "Este chat se ocultará y no te llegarán sus mensajes ni llamadas en saysup en este dispositivo. " +
+    "Puedes desbloquearlo cuando quieras en Configuración, en Personas bloqueadas.",
+    "Bloquear",
+    function(){
+      setBlockedUid(otherId, p, true);
+      markConvSeen(conv.id);
+      afterHideChat(conv.id, p.displayName + " quedó bloqueado. Su chat ya no aparece en tu lista.");
+    });
+}
+function confirmDeleteChat(conv){
+  if (!conv) return;
+  confirmSheet("¿Eliminar este chat?",
+    "Solo desaparece de tu lista en este dispositivo: las demás personas seguirán viendo la conversación. " +
+    "Si llega un mensaje nuevo, el chat reaparecerá en tu lista.",
+    "Eliminar chat",
+    function(){
+      markChatDeleted(conv);
+      afterHideChat(conv.id, "Chat eliminado de tu lista.");
+    });
+}
+function openChatOptions(convId){
+  var conv = state.conversations.find(function(c){ return c.id === convId; });
+  if (!conv || isCommunity(conv)) return;
+  var sheet = openSheet("<h2>" + esc(convTitle(conv)) + "</h2>" +
+    '<button class="menu-item" id="opt-open">' + icon("chat") + "<span>Abrir chat</span></button>" +
+    '<button class="menu-item" id="opt-pin">' + icon("pin") + "<span>" +
+      (isPinned(conv.id) ? "Desfijar conversación" : "Fijar conversación arriba") + "</span></button>" +
+    '<button class="menu-item" id="opt-archive">' + icon("archive") + "<span>" +
+      (isArchived(conv.id) ? "Desarchivar conversación" : "Archivar conversación") + "</span></button>" +
+    '<button class="menu-item" id="opt-mute">' + icon(isMutedChat(conv.id) ? "bell" : "bellOff") + "<span>" +
+      (isMutedChat(conv.id) ? "Activar avisos de este chat" : "Silenciar avisos de este chat") + "</span></button>" +
+    (conv.type === "direct"
+      ? '<button class="menu-item danger" id="opt-block">' + icon("block") +
+        '<span>Bloquear<span class="sub">No verás este chat ni te llegarán sus mensajes o llamadas</span></span></button>'
+      : "") +
+    '<button class="menu-item danger" id="opt-delete">' + icon("trash") +
+      '<span>Eliminar chat<span class="sub">Solo para ti; si llega un mensaje nuevo, reaparece</span></span></button>');
+  var bind = function(id, fn){ var el = sheet.querySelector(id); if (el) el.addEventListener("click", fn); };
+  bind("#opt-open", function(){ closeSheet(); openChat(conv.id); });
+  bind("#opt-pin", function(){
+    var nowPinned = togglePin(conv.id);
+    closeSheet(); renderMain(true);
+    toast(nowPinned ? "Conversación fijada arriba de la lista." : "Conversación desfijada.");
+  });
+  bind("#opt-archive", function(){
+    var nowArchived = toggleArchive(conv.id);
+    closeSheet(); renderMain(true);
+    toast(nowArchived ? "Conversación archivada. Está en la pestaña Archivadas." : "Conversación desarchivada.");
+  });
+  bind("#opt-mute", function(){
+    var nowMuted = toggleMuteChat(conv.id);
+    closeSheet(); renderMain(true);
+    toast(nowMuted ? "Chat silenciado: no sonará ni mostrará banner." : "Avisos del chat activados otra vez.");
+  });
+  bind("#opt-block", function(){ confirmBlockChat(conv); });
+  bind("#opt-delete", function(){ confirmDeleteChat(conv); });
+}
+function openBlockedList(){
+  var list = blockedList();
+  var html = '<div id="blocked-list"><h2>Personas bloqueadas</h2>' +
+    '<p style="color:var(--muted);line-height:1.6;margin:0 4px 14px">' +
+    "No ves sus chats ni te llegan sus mensajes o llamadas en este dispositivo. " +
+    "Al desbloquear, el chat vuelve a tu lista.</p>";
+  if (!list.length){
+    html += '<div class="empty" style="padding:26px 16px"><div class="e-ico">' + icon("block") + "</div>" +
+      "<h2>Nadie bloqueado</h2><p>Cuando bloquees a alguien desde las opciones de su chat, aparecerá aquí.</p></div>";
+  } else {
+    html += list.map(function(b){
+      var p = state.usersCache[b.uid] || { displayName: b.displayName || "Persona", username: b.username || "", avatar: null };
+      return '<div class="row" style="min-height:66px">' + avatarHtml(p, "sm") +
+        '<span class="row-main"><span class="row-name">' + esc(p.displayName) + "</span>" +
+        '<span class="row-sub">@' + esc(p.username || b.username || "") + "</span></span>" +
+        '<button class="unblock-btn" data-unblock="' + esc(b.uid) + '">Desbloquear</button></div>';
+    }).join("");
+  }
+  html += "</div>";
+  var sheet = openSheet(html);
+  sheet.querySelectorAll("[data-unblock]").forEach(function(el){
+    el.addEventListener("click", function(){
+      var uid = el.dataset.unblock;
+      var entry = blockedList().find(function(b){ return b.uid === uid; });
+      setBlockedUid(uid, null, false);
+      var conv = state.conversations.find(function(c){
+        return c.type === "direct" && c.participantIds.indexOf(uid) !== -1;
+      });
+      if (conv){ clearChatDeleted(conv.id); markConvSeen(conv.id); }
+      updateDocTitle();
+      toast(((entry && entry.displayName) || "La persona") + " ya no está bloqueada. Su chat volvió a tu lista.");
+      openBlockedList();
+    });
+  });
+  /* Traer foto y nombre actuales si aún no están en caché */
+  if (firebaseReady && !state.preview && list.length){
+    var missing = list.filter(function(b){ return !state.usersCache[b.uid]; });
+    if (missing.length && !openBlockedList._fetching){
+      openBlockedList._fetching = true;
+      var fetchedAny = false;
+      Promise.all(missing.map(function(b){
+        return db.collection("saysage_users").doc(b.uid).get().then(function(snap){
+          if (snap.exists){ state.usersCache[b.uid] = snap.data(); fetchedAny = true; }
+        }).catch(function(){});
+      })).then(function(){
+        openBlockedList._fetching = false;
+        if (fetchedAny && document.getElementById("blocked-list")) openBlockedList();
+      });
+    }
+  }
+}
+/* Menú lateral de la app (las 2 rayas junto al logo en Conversaciones).
+   Se desliza desde la izquierda sobre la app, con el fondo oscurecido;
+   se cierra tocando fuera, con la X, con Escape o deslizando hacia la
+   izquierda. Es un extra de la barra superior: la barra inferior de
+   pestañas Estados / Conversaciones / Llamadas se queda como está. */
+function closeAppDrawer(immediate){
+  var back = document.getElementById("drawer-back");
+  if (!back) return;
+  if (immediate || back.classList.contains("closing")){ back.remove(); return; }
+  back.classList.add("closing");
+  var drawer = back.querySelector(".drawer");
+  if (drawer){ drawer.classList.remove("dragging", "snap"); drawer.style.transform = ""; }
+  back.style.opacity = "";
+  setTimeout(function(){ if (back.parentNode) back.remove(); }, 320);
+}
+function openAppMenu(){
+  closeAppDrawer(true);
+  closeSheet();
+  var p = state.profile || {};
+  var archN = state.conversations.filter(function(c){ return !isCommunity(c) && isArchived(c.id) && !isBlockedConv(c) && !isDeletedChat(c); }).length;
+  var commN = state.conversations.filter(function(c){ return isCommunity(c); }).length;
+  var blockedN = blockedList().length;
+  var item = function(id, ico, label, sub, extraCls){
+    return '<button class="menu-item drawer-item-in' + (extraCls ? " " + extraCls : "") + '" id="' + id + '">' +
+      icon(ico) + "<span>" + label + '<span class="sub">' + sub + "</span></span>" +
+      icon("chevR", "chev") + "</button>";
+  };
+  var back = document.createElement("div");
+  back.className = "drawer-back"; back.id = "drawer-back";
+  back.innerHTML =
+    '<aside class="drawer" role="dialog" aria-modal="true" aria-label="Menú de saysup">' +
+      '<div class="drawer-brand">' + brandLockupHtml(40) +
+        '<button class="drawer-close" id="am-close" aria-label="Cerrar menú">' + icon("close") + "</button>" +
+      "</div>" +
+      '<button class="app-menu-head drawer-item-in" id="am-profile">' + avatarHtml(p, "lg") +
+        '<span class="row-main"><span class="row-name">' + esc(p.displayName || "Mi perfil") + "</span>" +
+        '<span class="row-sub">@' + esc(p.username || "") + (p.bio ? " · " + esc(p.bio) : "") + "</span></span>" +
+        icon("chevR", "chev") + "</button>" +
+      item("am-settings", "gear", "Configuración", "Tema, privacidad, chats y más") +
+      item("am-archived", "archive", "Archivadas",
+        archN ? archN + (archN === 1 ? " conversación archivada" : " conversaciones archivadas") : "No tienes conversaciones archivadas") +
+      item("am-communities", "people", "Comunidades",
+        commN ? commN + (commN === 1 ? " comunidad" : " comunidades") : "Junta varios de tus grupos en un solo lugar") +
+      item("am-blocked", "block", "Personas bloqueadas",
+        blockedN ? blockedN + (blockedN === 1 ? " persona bloqueada" : " personas bloqueadas") + " · toca para desbloquear" : "Nadie bloqueado por ahora") +
+      item("am-notif", notifEnabled() ? "bell" : "bellOff", "Notificaciones", esc(notifStatusText())) +
+      '<div class="drawer-foot">' +
+        item("am-logout", "logout", state.preview ? "Salir de la vista previa" : "Cerrar sesión",
+          state.preview ? "Volver a la pantalla de entrada" : "Salir de tu cuenta en este dispositivo", "danger") +
+      "</div>" +
+    "</aside>";
+  app.appendChild(back);
+  var drawer = back.querySelector(".drawer");
+  /* Entrada escalonada de las opciones */
+  drawer.querySelectorAll(".drawer-item-in").forEach(function(el, i){
+    el.style.animationDelay = (0.08 + i * 0.045) + "s";
+  });
+
+  var goFilter = function(filter){
+    closeAppDrawer(true); state.tab = "chats"; state.chatFilter = filter; renderMain(true);
+  };
+  back.addEventListener("click", function(e){ if (e.target === back) closeAppDrawer(); });
+  drawer.querySelector("#am-close").addEventListener("click", function(){ closeAppDrawer(); });
+  drawer.querySelector("#am-profile").addEventListener("click", function(){
+    closeAppDrawer(true); openEditProfile(null);
+  });
+  drawer.querySelector("#am-settings").addEventListener("click", function(){
+    closeAppDrawer(true); openSettings();
+  });
+  drawer.querySelector("#am-archived").addEventListener("click", function(){ goFilter("archived"); });
+  drawer.querySelector("#am-communities").addEventListener("click", function(){ goFilter("communities"); });
+  drawer.querySelector("#am-blocked").addEventListener("click", function(){
+    closeAppDrawer(true); openBlockedList();
+  });
+  drawer.querySelector("#am-logout").addEventListener("click", function(){
+    closeAppDrawer(true);
+    if (state.preview){ exitPreview(); return; }
+    setPresence(false);
+    auth.signOut().catch(function(err){ toast(firebaseErrorEs("cerrar sesión", err)); });
+  });
+  var paintNotif = function(){
+    var btn = drawer.querySelector("#am-notif");
+    if (!btn || !document.body.contains(btn)) return;
+    btn.innerHTML = icon(notifEnabled() ? "bell" : "bellOff") +
+      '<span>Notificaciones<span class="sub">' + esc(notifStatusText()) + "</span></span>" +
+      icon("chevR", "chev");
+  };
+  drawer.querySelector("#am-notif").addEventListener("click", function(){
+    primeNotifAudio();
+    if (notifEnabled()){
+      state.prefs.notif = false; savePrefs();
+      toast("Notificaciones apagadas en este dispositivo.");
+      paintNotif();
+      return;
+    }
+    if (!notifSupported()){
+      toast("Este navegador no permite notificaciones web. En iPad añade saysup a la pantalla de inicio y ábrela desde ahí.");
+      return;
+    }
+    if (Notification.permission === "denied"){
+      toast("Las notificaciones están bloqueadas para este sitio. Actívalas en los ajustes del navegador o de la pantalla de inicio y vuelve a intentarlo.");
+      return;
+    }
+    Notification.requestPermission().then(function(perm){
+      if (perm === "granted"){
+        state.prefs.notif = true; savePrefs();
+        playNotifSound("message"); vibrate(90);
+        toast("Notificaciones activadas. Te avisaremos de mensajes y llamadas.");
+      } else {
+        toast("No se activaron las notificaciones: el permiso no se concedió.");
+      }
+      paintNotif();
+    }).catch(function(err){
+      toast("No se pudieron activar las notificaciones: " + (err && err.message ? err.message : "pasó algo inesperado."));
+    });
+  });
+
+  /* Deslizar hacia la izquierda para cerrar */
+  var dragX = null, dragDX = 0, suppressClick = false;
+  drawer.addEventListener("pointerdown", function(e){
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragX = e.clientX; dragDX = 0;
+  });
+  drawer.addEventListener("pointermove", function(e){
+    if (dragX === null) return;
+    dragDX = Math.min(0, e.clientX - dragX);
+    if (dragDX < -6){
+      drawer.classList.add("dragging");
+      drawer.classList.remove("snap");
+      drawer.style.transform = "translateX(" + dragDX + "px)";
+      var w = drawer.offsetWidth || 320;
+      back.style.opacity = String(Math.max(0.25, 1 + dragDX / w));
+    }
+  });
+  var endDrag = function(){
+    if (dragX === null) return;
+    var dx = dragDX;
+    dragX = null; dragDX = 0;
+    if (dx <= -70){
+      suppressClick = true;
+      drawer.style.transform = "";
+      back.style.opacity = "";
+      drawer.classList.remove("dragging");
+      closeAppDrawer();
+    } else if (dx < -6){
+      suppressClick = true;
+      drawer.classList.remove("dragging");
+      drawer.classList.add("snap");
+      drawer.style.transform = "translateX(0)";
+      back.style.opacity = "";
+      setTimeout(function(){
+        drawer.classList.remove("snap");
+        drawer.style.transform = "";
+      }, 340);
+    }
+  };
+  drawer.addEventListener("pointerup", endDrag);
+  drawer.addEventListener("pointercancel", endDrag);
+  drawer.addEventListener("click", function(e){
+    if (suppressClick){ suppressClick = false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  back.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeAppDrawer();
+  });
+  var closeBtn = drawer.querySelector("#am-close");
+  if (closeBtn) closeBtn.focus();
+}
 function listPaneHtml(){
-  var titles = { status: "Estados", chats: '<span class="wordmark">Saysup</span>', calls: "Llamadas" };
+  var titles = { status: "Estados", chats: brandLockupHtml(36), calls: "Llamadas" };
   var body = state.tab === "status" ? statusListHtml()
            : state.tab === "calls" ? callsListHtml()
            : chatsListHtml();
@@ -1116,10 +1878,10 @@ function listPaneHtml(){
     : '<button class="fab" id="fab" aria-label="Nueva llamada">' + icon("phone") + "</button>";
   var chips = "";
   if (state.tab === "chats"){
-    var plain = state.conversations.filter(function(c){ return !isCommunity(c) && !isArchived(c.id); });
+    var plain = state.conversations.filter(function(c){ return !isCommunity(c) && !isArchived(c.id) && !isBlockedConv(c) && !isDeletedChat(c); });
     var unreadN = plain.filter(function(c){ return unreadCount(c) > 0; }).length;
     var groupN = plain.filter(function(c){ return c.type === "group"; }).length;
-    var archN = state.conversations.filter(function(c){ return !isCommunity(c) && isArchived(c.id); }).length;
+    var archN = state.conversations.filter(function(c){ return !isCommunity(c) && isArchived(c.id) && !isBlockedConv(c) && !isDeletedChat(c); }).length;
     var commN = state.conversations.filter(function(c){ return isCommunity(c); }).length;
     var chip = function(v, label){
       return '<button class="chip' + (state.chatFilter === v ? " active" : "") + '" data-filter="' + v + '">' + label + "</button>";
@@ -1131,7 +1893,11 @@ function listPaneHtml(){
       chip("communities", "Comunidades" + (commN ? " · " + commN : "")) + "</div>";
   }
   return '<div class="list-pane">' +
-    '<div class="topbar"><h1>' + titles[state.tab] + "</h1>" +
+    '<div class="topbar">' +
+      (state.tab === "chats"
+        ? '<button class="app-menu-btn" id="open-app-menu" aria-label="Abrir menú de saysup" aria-haspopup="dialog" aria-expanded="false" title="Menú">' + icon("menu") + "</button>"
+        : "") +
+      "<h1" + (state.tab === "chats" ? ' class="topbar-logo"' : "") + ">" + titles[state.tab] + "</h1>" +
       '<button class="icon-btn" id="open-settings" aria-label="Configuración" title="Configuración">' + icon("gear") + "</button></div>" +
     (state.tab === "chats"
       ? '<div class="search"><input id="search-input" placeholder="Buscar conversaciones…" value="' + esc(state.searchQ) + '" />' +
@@ -1142,12 +1908,25 @@ function listPaneHtml(){
     bottomNavHtml() +
   "</div>";
 }
+var TAB_ORDER = ["status", "chats", "calls"];
 function bottomNavHtml(){
+  var from = (typeof state._tabIndex === "number") ? state._tabIndex : TAB_ORDER.indexOf(state.tab);
   return '<nav class="bottomnav" aria-label="Navegación principal">' +
+    '<span class="tab-pill" id="tab-pill" data-from="' + from +
+      '" data-to="' + TAB_ORDER.indexOf(state.tab) + '"></span>' +
     tabBtn("status", "status", "Estados") +
     tabBtn("chats", "chat", "Conversaciones") +
     tabBtn("calls", "phone", "Llamadas") +
   "</nav>";
+}
+function placeTabPill(animate){
+  var pill = document.getElementById("tab-pill");
+  if (!pill || !pill.parentElement) return;
+  var nav = pill.parentElement;
+  var idx = parseInt(animate ? pill.dataset.to : pill.dataset.from, 10) || 0;
+  var tabW = (nav.clientWidth - 28) / 3;
+  var x = 14 + tabW * idx + (tabW - 58) / 2;
+  pill.style.transform = "translateX(" + x + "px)";
 }
 function tabBtn(tab, ico, label){
   var badge = "";
@@ -1163,7 +1942,7 @@ function tabBtn(tab, ico, label){
 }
 function chatPaneHtml(){
   if (!state.chatId){
-    return '<div class="chat-empty"><div class="wordmark">Saysup</div>' +
+    return '<div class="chat-empty"><div>' + brandLockupHtml(56) + "</div>" +
       "<p>Elige una conversación de la lista para verla aquí, o empieza una nueva.</p>" +
       '<button class="btn-primary" id="empty-new-chat">Nuevo chat</button></div>';
   }
@@ -1182,16 +1961,23 @@ function chatPaneHtml(){
     ? '<div class="shield-veil">' + icon("shield") + "<h2>Chat oculto</h2>" +
       "<p>El escudo de privacidad escondió esta conversación. Vuelve a saysup para seguir viéndola.</p></div>"
     : "";
-  return '<div class="chat-head">' +
-      '<button class="icon-btn chat-back-btn" id="chat-back" aria-label="Volver">' + icon("back") + "</button>" +
-      avatarHtml(convAvatarProfile(conv), "sm") +
-      '<button class="who" id="chat-who"><div class="n">' + esc(convTitle(conv)) + "</div>" +
-        '<div class="s' + (pres.typing ? " typing" : "") + '" id="chat-presence">' + esc(pres.text) + "</div></button>" +
-      (conv.type === "direct"
-        ? '<button class="icon-btn" id="chat-video" aria-label="Videollamada">' + icon("video") + "</button>" +
-          '<button class="icon-btn" id="chat-voice" aria-label="Llamada de voz">' + icon("phone") + "</button>"
-        : "") +
-      '<button class="icon-btn" id="chat-menu" aria-label="Opciones de la conversación">' + icon("dots") + "</button>" +
+  var otherP = conv.type === "direct" ? profileOf(otherParticipant(conv)) : null;
+  var showOnline = !!(otherP && otherP.online && otherP.privacyLastSeen !== false);
+  return '<div class="chat-head muse-head">' +
+      '<button class="head-round chat-back-btn" id="chat-back" aria-label="Volver a conversaciones" title="Volver">' + icon("back") + "</button>" +
+      '<div class="head-center">' +
+        '<button class="head-avatar" id="chat-who-avatar" aria-label="Ver información de ' + esc(convTitle(conv)) + '">' +
+          avatarHtml(convAvatarProfile(conv), "lg", showOnline) + "</button>" +
+        '<button class="head-name-pill" id="chat-who"><span class="n">' + esc(convTitle(conv)) + "</span>" +
+          '<span class="s' + (pres.typing ? " typing" : "") + '" id="chat-presence">' + presenceHtml(pres) + "</span></button>" +
+      "</div>" +
+      '<div class="head-actions-pill">' +
+        (conv.type === "direct"
+          ? '<button class="icon-btn" id="chat-video" aria-label="Videollamada" title="Videollamada">' + icon("video") + "</button>" +
+            '<button class="icon-btn" id="chat-voice" aria-label="Llamada de voz" title="Llamada de voz">' + icon("phone") + "</button>"
+          : "") +
+        '<button class="icon-btn" id="chat-menu" aria-label="Opciones de la conversación" title="Opciones">' + icon("dots") + "</button>" +
+      "</div>" +
     "</div>" + banners +
     '<div class="messages" id="messages"></div>' +
     '<div id="composer-wrap"></div>' + veil;
@@ -1199,7 +1985,8 @@ function chatPaneHtml(){
 function renderMain(keepScroll){
   if (!state.profile) return;
   if (document.getElementById("call-screen") || document.getElementById("settings") ||
-      document.getElementById("status-viewer") || document.getElementById("sheet-back")) return;
+      document.getElementById("status-viewer") || document.getElementById("sheet-back") ||
+      document.getElementById("drawer-back")) return;
   if (typeof recorder !== "undefined" && recorder && recorder.state === "recording") return;
   if (typeof currentVoice !== "undefined" && currentVoice && !currentVoice.paused) return;
   /* Conservar borrador, foco y posiciones al actualizar en tiempo real */
@@ -1215,17 +2002,26 @@ function renderMain(keepScroll){
   var selStart = activeId ? active.selectionStart : null;
   var selEnd = activeId ? active.selectionEnd : null;
 
+  var animKey = state.tab + "|" + (state.chatId || "");
+  var animIn = state._animKey !== animKey;
+  state._animKey = animKey;
   app.innerHTML =
     (state.preview
       ? '<div style="background:var(--warn-pale);color:var(--warn-ink);padding:10px 18px;font-size:13.5px;font-weight:600;text-align:center">Vista previa del diseño · sin cuenta</div>'
       : "") +
-    '<div class="shell' + (state.chatId ? " chat-open" : "") + (shieldActive() ? " shield-chat" : "") + '">' +
+    '<div class="shell' + (animIn ? " anim-in" : "") + (state.chatId ? " chat-open" : "") + (shieldActive() ? " shield-chat" : "") + '">' +
       listPaneHtml() +
       '<section class="chat-pane" aria-label="Conversación">' + chatPaneHtml() + "</section>" +
     "</div>";
 
   var s2 = app.querySelector(".list-pane .scroll");
   if (s2) s2.scrollTop = listScrollTop;
+  placeTabPill(false);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ placeTabPill(true); });
+  });
+  state._tabIndex = TAB_ORDER.indexOf(state.tab);
+  updateDocTitle();
 
   app.querySelectorAll(".tab[data-tab]").forEach(function(t){
     t.addEventListener("click", function(){
@@ -1235,6 +2031,8 @@ function renderMain(keepScroll){
   });
   var gear = document.getElementById("open-settings");
   if (gear) gear.addEventListener("click", openSettings);
+  var appMenuBtn = document.getElementById("open-app-menu");
+  if (appMenuBtn) appMenuBtn.addEventListener("click", openAppMenu);
   var fab = document.getElementById("fab");
   if (fab) fab.addEventListener("click", function(){
     if (state.tab === "chats") openNewChatMenu();
@@ -1261,6 +2059,8 @@ function renderMain(keepScroll){
   if (state.chatId && conv){
     document.getElementById("chat-back").addEventListener("click", closeChat);
     document.getElementById("chat-who").addEventListener("click", openChatInfo);
+    var whoAvatar = document.getElementById("chat-who-avatar");
+    if (whoAvatar) whoAvatar.addEventListener("click", openChatInfo);
     document.getElementById("chat-menu").addEventListener("click", openChatInfo);
     if (conv.type === "direct"){
       document.getElementById("chat-voice").addEventListener("click", function(){ startCall(otherParticipant(conv), "voice"); });
@@ -1289,6 +2089,7 @@ function renderMain(keepScroll){
   }
 }
 function unreadCount(conv){
+  if (isBlockedConv(conv) || isDeletedChat(conv)) return 0;
   /* Sin contador guardado: se marca no leído si el último mensaje es de otra persona
      y todavía no lo abriste en esta sesión. El detalle fino vive en readBy de cada mensaje. */
   if (!conv.lastMessageAt || conv.lastMessageSenderId === state.user.uid) return 0;
@@ -1328,6 +2129,7 @@ function chatsListHtml(){
 
   var list = state.conversations.filter(function(c){
     if (isCommunity(c) || !matchesQ(c)) return false;
+    if (isBlockedConv(c) || isDeletedChat(c)) return false;
     if (state.chatFilter === "archived") return isArchived(c.id);
     if (isArchived(c.id)) return false;
     if (state.chatFilter === "unread" && !unreadCount(c)) return false;
@@ -1338,11 +2140,14 @@ function chatsListHtml(){
     if (pa !== pb) return pa - pb;
     return tsMillis(b.lastMessageAt || b.updatedAt) - tsMillis(a.lastMessageAt || a.updatedAt);
   });
-  var plainCount = state.conversations.filter(function(c){ return !isCommunity(c); }).length;
+  var plainCount = state.conversations.filter(function(c){ return !isCommunity(c) && !isBlockedConv(c) && !isDeletedChat(c); }).length;
+  var hiddenCount = state.conversations.filter(function(c){ return !isCommunity(c) && (isBlockedConv(c) || isDeletedChat(c)); }).length;
   if (!plainCount){
     return '<div class="empty"><div class="e-ico">' + icon("chat") + "</div>" +
-      "<h2>Todavía no hay conversaciones</h2>" +
-      "<p>Toca el botón de abajo para buscar a una persona por su @usuario y empezar tu primer chat, o crea un grupo.</p>" +
+      "<h2>" + (hiddenCount ? "Sin conversaciones en tu lista" : "Todavía no hay conversaciones") + "</h2>" +
+      "<p>" + (hiddenCount
+        ? "Los chats que eliminaste o bloqueaste no aparecen aquí. Si llega un mensaje nuevo a un chat eliminado, reaparecerá; a las personas bloqueadas puedes desbloquearlas en Configuración."
+        : "Toca el botón de abajo para buscar a una persona por su @usuario y empezar tu primer chat, o crea un grupo.") + "</p>" +
       (state.preview ? '<p style="margin-top:20px"><button class="btn-primary" id="preview-chat" style="width:auto;padding:13px 26px">Ver pantalla de chat</button></p>' : "") + "</div>";
   }
   if (!list.length){
@@ -1359,7 +2164,7 @@ function chatsListHtml(){
     var mine = c.lastMessageSenderId === state.user.uid;
     var typing = (c.typingIds || []).filter(function(id){ return id !== state.user.uid; });
     var sub;
-    if (typing.length) sub = '<span style="color:var(--accent-dark);font-weight:600">escribiendo…</span>';
+    if (typing.length) sub = '<span style="color:var(--accent-dark);font-weight:600">escribiendo' + typingDotsHtml() + "</span>";
     else if (c.lastMessageType === "image") sub = (mine ? checksHtml(c) : "") + "Foto";
     else if (c.lastMessageType === "audio") sub = (mine ? checksHtml(c) : "") + "Nota de voz";
     else if (c.lastMessageText) sub = (mine ? checksHtml(c) : "") + esc(lastMessagePreview(c.lastMessageText));
@@ -1412,6 +2217,7 @@ function statusListHtml(){
   });
   var recent = [], seen = [];
   Object.keys(byAuthor).forEach(function(uid){
+    if (isBlockedUid(uid)) return;
     var arr = byAuthor[uid];
     var allSeen = arr.every(function(s){ return (s.viewers || []).indexOf(state.user.uid) !== -1; });
     (allSeen ? seen : recent).push({ uid: uid, latest: arr[0], count: arr.length });
@@ -1436,14 +2242,17 @@ function statusListHtml(){
   return html + '<div style="height:110px"></div>';
 }
 function callsListHtml(){
-  if (!state.calls.length){
-    return '<div class="empty"><div class="e-ico">' + icon("phone") + "</div>" +
+  var visibleCalls = state.calls.filter(function(c){
+    return !isBlockedUid(c.callerId === state.user.uid ? c.calleeId : c.callerId);
+  });
+  if (!visibleCalls.length){
+    return callListenStatusHtml() + '<div class="empty"><div class="e-ico">' + icon("phone") + "</div>" +
       "<h2>Sin llamadas todavía</h2>" +
       "<p>Toca el botón de abajo para llamar a una persona, o entra a un chat y toca el teléfono o la cámara.</p>" +
       (state.preview ? '<p style="margin-top:20px"><button class="btn-primary" id="preview-call" style="width:auto;padding:13px 26px">Ver llamada entrante</button></p>' : "") + "</div>";
   }
   var labels = { ringing: "Sin respuesta", accepted: "Llamada", declined: "Rechazada", ended: "Llamada", missed: "Perdida", busy: "Ocupado" };
-  return '<div class="list">' + state.calls.map(function(c){
+  return callListenStatusHtml() + '<div class="list">' + visibleCalls.map(function(c){
     var outgoing = c.callerId === state.user.uid;
     var otherId = outgoing ? c.calleeId : c.callerId;
     var p = profileOf(otherId);
@@ -1459,7 +2268,32 @@ function callsListHtml(){
 }
 function bindListActions(){
   app.querySelectorAll("[data-open-chat]").forEach(function(el){
-    el.addEventListener("click", function(){ openChat(el.dataset.openChat); });
+    var longTimer = null, longFired = false, startX = 0, startY = 0;
+    el.addEventListener("click", function(){
+      if (longFired){ longFired = false; return; }
+      openChat(el.dataset.openChat);
+    });
+    el.addEventListener("pointerdown", function(e){
+      longFired = false; startX = e.clientX; startY = e.clientY;
+      clearTimeout(longTimer);
+      longTimer = setTimeout(function(){
+        longFired = true;
+        vibrate(35);
+        openChatOptions(el.dataset.openChat);
+      }, 550);
+    });
+    el.addEventListener("pointermove", function(e){
+      if (Math.abs(e.clientX - startX) > 12 || Math.abs(e.clientY - startY) > 12)
+        clearTimeout(longTimer);
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function(ev){
+      el.addEventListener(ev, function(){ clearTimeout(longTimer); });
+    });
+    el.addEventListener("contextmenu", function(e){
+      e.preventDefault();
+      longFired = true;
+      openChatOptions(el.dataset.openChat);
+    });
   });
   app.querySelectorAll("[data-view-status]").forEach(function(el){
     el.addEventListener("click", function(){ viewStatusesOf(el.dataset.viewStatus); });
@@ -1584,6 +2418,11 @@ function openDirectPicker(){
 }
 function createDirectChat(otherUid){
   if (previewBlock("crear la conversación")) return;
+  if (isBlockedUid(otherUid)){
+    closeSheet();
+    toast("Bloqueaste a " + profileOf(otherUid).displayName + ". Desbloquéalo en Configuración, en Personas bloqueadas, para volver a su chat.");
+    return;
+  }
   var existing = state.conversations.find(function(c){
     return c.type === "direct" && c.participantIds.indexOf(otherUid) !== -1;
   });
@@ -1682,6 +2521,8 @@ function openPreviewIncomingCall(){
               unsubs: [], muted: false, camOff: false, incoming: true, preview: true };
   callCtx = ctx;
   var screen = showCallScreen(ctx, "Recibiendo llamada de", "Vista previa · llamada de voz entrante", true);
+  primeNotifAudio();
+  startRingSound(ctx);
   var closePreview = function(){ cleanupCall(); };
   screen.querySelector("#call-answer").addEventListener("click", function(){
     previewBlock("contestar la llamada"); closePreview();
@@ -1703,6 +2544,11 @@ function currentConv(){ return state.conversations.find(function(c){ return c.id
 function openChat(convId){
   var conv = state.conversations.find(function(c){ return c.id === convId; });
   if (conv && isCommunity(conv)){ openCommunity(convId); return; }
+  if (conv && isBlockedConv(conv)){
+    toast("Bloqueaste a " + convTitle(conv) + ". Desbloquéalo en Configuración, en Personas bloqueadas, para volver a su chat.");
+    return;
+  }
+  clearChatDeleted(convId);
   if (state.chatId !== convId){ state.replyTo = null; state.editingId = null; }
   state.chatId = convId;
   state.messages = [];
@@ -1750,11 +2596,17 @@ function closeChat(){
   if (state.chatUnsub){ state.chatUnsub(); state.chatUnsub = null; }
   renderMain();
 }
+function typingDotsHtml(){
+  return '<span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+}
+function presenceHtml(pres){
+  return esc(pres.text) + (pres.typing ? typingDotsHtml() : "");
+}
 function presenceText(conv){
   var typing = (conv.typingIds || []).filter(function(id){ return id !== state.user.uid; });
   if (typing.length){
-    if (conv.type === "group") return { text: profileOf(typing[0]).displayName + " está escribiendo…", typing: true };
-    return { text: "escribiendo…", typing: true };
+    if (conv.type === "group") return { text: profileOf(typing[0]).displayName + " está escribiendo", typing: true };
+    return { text: "escribiendo", typing: true };
   }
   if (conv.type === "group"){
     var names = conv.participantIds.map(function(id){
@@ -1791,7 +2643,7 @@ function refreshChatHeader(){
   var el = document.getElementById("chat-presence");
   if (!el){ renderChatShell(); return; }
   var pres = presenceText(conv);
-  el.textContent = pres.text;
+  el.innerHTML = presenceHtml(pres);
   el.className = "s" + (pres.typing ? " typing" : "");
   /* Refrescar presencia del otro de vez en cuando */
   if (conv.type === "direct" && Date.now() - (state._presenceFetchAt || 0) > 10000){
@@ -1803,7 +2655,7 @@ function refreshChatHeader(){
         state.usersCache[other] = snap.data();
         if (JSON.stringify(snap.data()) !== before && state.chatId){
           var el2 = document.getElementById("chat-presence");
-          if (el2){ var p2 = presenceText(currentConv()); el2.textContent = p2.text; el2.className = "s" + (p2.typing ? " typing" : ""); }
+          if (el2){ var p2 = presenceText(currentConv()); el2.innerHTML = presenceHtml(p2); el2.className = "s" + (p2.typing ? " typing" : ""); }
         }
       }
     }).catch(function(){});
@@ -1838,6 +2690,9 @@ function openChatInfo(){
     '<button class="menu-item" id="info-archive">' + icon("archive") + "<span>" +
     (isArchived(conv.id) ? "Desarchivar conversación" : "Archivar conversación") +
     '<span class="sub">Se guarda en la pestaña Archivadas de este dispositivo</span></span></button>' +
+    '<button class="menu-item" id="info-mute">' + icon(isMutedChat(conv.id) ? "bell" : "bellOff") + "<span>" +
+    (isMutedChat(conv.id) ? "Activar avisos de este chat" : "Silenciar avisos de este chat") +
+    '<span class="sub">Sin sonido ni banner para esta conversación, en este dispositivo</span></span></button>' +
     '<button class="menu-item" id="info-ttl">' + icon("clock") + '<span>Mensajes temporales<span class="sub">Ahora: ' +
     ttlLabel(currentTtl()) + "</span></span></button>" +
     (conv.type === "direct"
@@ -1847,8 +2702,14 @@ function openChatInfo(){
       : "") +
     '<button class="menu-item" id="info-theme">' + icon("chat") + '<span>Color de tus burbujas<span class="sub">Ahora: ' +
     bubbleTheme().name + "</span></span></button>";
-  if (conv.createdBy === state.user.uid)
-    html += '<button class="menu-item danger" id="info-delete">' + icon("trash") + "<span>Eliminar conversación</span></button>";
+  if (conv.type === "direct")
+    html += '<button class="menu-item danger" id="info-block">' + icon("block") +
+      '<span>Bloquear<span class="sub">No verás este chat ni te llegarán sus mensajes o llamadas</span></span></button>';
+  html += '<button class="menu-item danger" id="info-delete-chat">' + icon("trash") +
+    '<span>Eliminar chat<span class="sub">Solo para ti; si llega un mensaje nuevo, reaparece</span></span></button>';
+  if (conv.createdBy === state.user.uid && !isCommunity(conv))
+    html += '<button class="menu-item danger" id="info-delete">' + icon("trash") +
+      '<span>Eliminar conversación para todos<span class="sub">La conversación desaparece para todas las personas</span></span></button>';
   var sheet = openSheet(html);
   var bindClick = function(id, fn){ var el = sheet.querySelector(id); if (el) el.addEventListener("click", fn); };
   bindClick("#info-pin", function(){
@@ -1861,6 +2722,11 @@ function openChatInfo(){
     closeSheet();
     toast(nowArchived ? "Conversación archivada. Está en la pestaña Archivadas." : "Conversación desarchivada.");
     if (nowArchived && !isWide()) closeChat(); else renderMain(true);
+  });
+  bindClick("#info-mute", function(){
+    var nowMuted = toggleMuteChat(conv.id);
+    closeSheet(); renderMain(true);
+    toast(nowMuted ? "Chat silenciado: no sonará ni mostrará banner." : "Avisos del chat activados otra vez.");
   });
   bindClick("#info-ttl", openTtlSettings);
   bindClick("#info-theme", openBubbleThemes);
@@ -1884,11 +2750,18 @@ function openChatInfo(){
     }).then(function(){ closeSheet(); closeChat(); toast("Saliste del grupo."); })
       .catch(function(err){ toast(firebaseErrorEs("salir del grupo", err)); });
   });
+  bindClick("#info-block", function(){ confirmBlockChat(conv); });
+  bindClick("#info-delete-chat", function(){ confirmDeleteChat(conv); });
   bindClick("#info-delete", function(){
     if (previewBlock("eliminar la conversación")) return;
-    db.collection("saysage_conversations").doc(conv.id).delete().then(function(){
-      closeSheet(); closeChat(); toast("Conversación eliminada.");
-    }).catch(function(err){ toast(firebaseErrorEs("eliminar la conversación", err)); });
+    confirmSheet("¿Eliminar la conversación para todos?",
+      "La conversación desaparecerá para todas las personas de este chat. Esto no se puede deshacer.",
+      "Eliminar para todos",
+      function(){
+        db.collection("saysage_conversations").doc(conv.id).delete().then(function(){
+          closeChat(); toast("Conversación eliminada para todos.");
+        }).catch(function(err){ toast(firebaseErrorEs("eliminar la conversación", err)); });
+      });
   });
 }
 
@@ -1984,6 +2857,7 @@ function myReaction(msgId){
 }
 function setReaction(msgId, emoji){
   var next = myReaction(msgId) === emoji ? null : emoji;
+  state._rxPopMsgId = next ? msgId : null;
   sendSystem({ k: "rx", target: msgId, emoji: next }, "guardar tu reacción");
 }
 function reactionRowHtml(msgId){
@@ -2442,6 +3316,8 @@ function renderMessages(){
     return;
   }
   var html = "", lastDay = "";
+  var seenIds = state._seenMsgIds || {};
+  var firstPaint = !state._msgsPaintedFor || state._msgsPaintedFor !== state.chatId;
   visible.forEach(function(m){
     var d = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate() : null;
     var day = d ? d.toDateString() : "";
@@ -2516,11 +3392,13 @@ function renderMessages(){
     });
     var reactionChips = REACTIONS.filter(function(e){ return countsByEmoji[e]; }).map(function(e){
       var mineRx = bySender[state.user.uid] === e;
-      return '<button class="reaction-chip' + (mineRx ? " mine" : "") + '" data-reaction-chip="' + m.id +
+      return '<button class="reaction-chip' + (mineRx ? " mine" : "") +
+        (state._rxPopMsgId === m.id && mineRx ? " rx-pop" : "") + '" data-reaction-chip="' + m.id +
         '" aria-label="Reacciones: ' + e + " " + countsByEmoji[e] + '">' + e +
         (countsByEmoji[e] > 1 ? "<small>" + countsByEmoji[e] + "</small>" : "") + "</button>";
     }).join("");
-    html += '<div class="msg-row' + (mine ? " mine" : "") + '">' +
+    var isNewMsg = !firstPaint && !seenIds[m.id];
+    html += '<div class="msg-row' + (mine ? " mine" : "") + (isNewMsg ? " msg-new" : "") + '">' +
       '<span class="reply-swipe-ico">' + icon("reply") + "</span>" +
       (!mine && conv && conv.type === "group" ? avatarHtml(profileOf(m.senderId), "sm") : "") +
       '<div class="msg-col"><div class="bubble" data-msg-id="' + m.id + '">' + inner + "</div>" +
@@ -2529,6 +3407,9 @@ function renderMessages(){
   });
   if (!hasReal)
     html += '<div class="empty" style="padding-top:34px"><p>Escribe el primer mensaje abajo.</p></div>';
+  state._seenMsgIds = {};
+  visible.forEach(function(m){ state._seenMsgIds[m.id] = 1; });
+  state._msgsPaintedFor = state.chatId;
   wrap.innerHTML = html;
   wrap.querySelectorAll("[data-voice]").forEach(function(btn){
     btn.addEventListener("click", function(){ toggleVoice(btn); });
@@ -2694,8 +3575,8 @@ function renderComposer(){
     '<div class="composer">' +
       '<div class="box"><button class="comp-btn" id="composer-plus" aria-label="Más opciones: foto, encuesta, temporales y colores">' + icon("plus") + "</button>" +
       '<textarea id="composer-input" rows="1" placeholder="' + (state.editingId ? "Edita tu mensaje…" : "Escribe aquí…") + '"></textarea>' +
-      '<button class="comp-btn" id="composer-photo" aria-label="Enviar una foto">' + icon("image") + "</button></div>" +
-      '<button class="send-btn" id="composer-action" aria-label="Grabar nota de voz">' + icon("mic") + "</button>" +
+      '<button class="comp-btn" id="composer-photo" aria-label="Enviar una foto">' + icon("image") + "</button>" +
+      '<button class="send-btn" id="composer-action" aria-label="Grabar nota de voz">' + icon("mic") + "</button></div>" +
     "</div>";
   var input = document.getElementById("composer-input");
   var action = document.getElementById("composer-action");
@@ -2703,6 +3584,7 @@ function renderComposer(){
     var has = input.value.trim().length > 0;
     action.innerHTML = icon(state.editingId ? "check" : has ? "send" : "mic");
     action.setAttribute("aria-label", state.editingId ? "Guardar edición" : has ? "Enviar mensaje" : "Grabar nota de voz");
+    action.classList.toggle("has-text", has || !!state.editingId);
     input.style.height = "auto";
     input.style.height = Math.min(input.scrollHeight, 120) + "px";
   };
@@ -3171,6 +4053,14 @@ function themeSubText(){
   if (t === "auto") return "Sigue tu dispositivo · ahora " + (isDarkTheme() ? "oscuro" : "claro");
   return "Modo claro en toda la app";
 }
+function notifStatusText(){
+  if (!notifSupported())
+    return "Este navegador no las permite aquí. En iPad, añade saysup a la pantalla de inicio.";
+  if (Notification.permission === "denied")
+    return "Bloqueadas para este sitio: actívalas en los ajustes del navegador.";
+  if (notifEnabled()) return "Activadas: aviso del sistema y banner en la app.";
+  return "Apagadas. Toca el interruptor para activarlas.";
+}
 function openSettings(){
   var p = state.profile;
   var overlay = document.createElement("div");
@@ -3198,11 +4088,25 @@ function openSettings(){
       '<div class="set-group"><div class="g-label">Definir</div>' +
         '<button class="set-item" id="set-privacy">' + icon("lock") +
           '<span class="t">Cuenta y privacidad<small>Última vez y confirmaciones de lectura</small></span>' + icon("chevR", "chev") + "</button>" +
+        '<button class="set-item" id="set-blocked">' + icon("block") +
+          '<span class="t">Personas bloqueadas<small>' +
+          (blockedList().length
+            ? blockedList().length + (blockedList().length === 1 ? " persona bloqueada" : " personas bloqueadas") + " · toca para desbloquear"
+            : "Nadie bloqueado por ahora") +
+          "</small></span>" + icon("chevR", "chev") + "</button>" +
         '<button class="set-item" id="set-chats">' + icon("chat") +
           '<span class="t">Chats<small>Tamaño del texto, fondo y envío con Enter</small></span>' + icon("chevR", "chev") + "</button>" +
         '<button class="set-item" id="set-storage">' + icon("storage") +
           '<span class="t">Almacenamiento y datos<small>Conteos reales y caché local</small></span>' + icon("chevR", "chev") + "</button>" +
       "</div>" +
+      '<div class="set-group"><div class="g-label">Notificaciones</div>' +
+        '<div class="set-item" style="cursor:default">' + icon("bell") +
+          '<span class="t">Avisos de mensajes y llamadas<small id="notif-sub">' + esc(notifStatusText()) + "</small></span>" +
+          '<button class="switch' + (notifEnabled() ? " on" : "") + '" id="set-notif" aria-label="Activar o apagar notificaciones"></button></div>' +
+        '<div class="set-item" style="cursor:default">' + icon("music") +
+          '<span class="t">Sonido y vibración<small>Un sonido corto y vibración al llegar mensajes o llamadas</small></span>' +
+          '<button class="switch' + (notifSoundOn() ? " on" : "") + '" id="set-notif-sound" aria-label="Activar o apagar sonido y vibración"></button></div>' +
+        '<p style="color:var(--muted);line-height:1.55;margin:2px 4px 4px;font-size:14px">En iPad, para que los avisos del sistema funcionen bien añade saysup a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí. Con la app totalmente cerrada no llegan avisos: para eso haría falta un servidor de notificaciones.</p></div>' +
       '<div class="set-group"><div class="g-label">Para ti</div>' +
         '<button class="set-item" id="set-ideas">' + icon("bulb") +
           '<span class="t">Ideas para saysup<small>Toca las que quieras y quedan marcadas</small></span>' + icon("chevR", "chev") + "</button></div>" +
@@ -3237,9 +4141,52 @@ function openSettings(){
       if (sub) sub.textContent = themeSubText();
     });
   });
+  var notifBtn = overlay.querySelector("#set-notif");
+  if (notifBtn) notifBtn.addEventListener("click", function(){
+    primeNotifAudio();
+    if (notifEnabled()){
+      state.prefs.notif = false; savePrefs();
+      notifBtn.classList.remove("on");
+      var subOff = overlay.querySelector("#notif-sub");
+      if (subOff) subOff.textContent = notifStatusText();
+      toast("Notificaciones apagadas en este dispositivo.");
+      return;
+    }
+    if (!notifSupported()){
+      toast("Este navegador no permite notificaciones web. En iPad añade saysup a la pantalla de inicio y ábrela desde ahí.");
+      return;
+    }
+    if (Notification.permission === "denied"){
+      toast("Las notificaciones están bloqueadas para este sitio. Actívalas en los ajustes del navegador o de la pantalla de inicio y vuelve a intentarlo.");
+      return;
+    }
+    Notification.requestPermission().then(function(perm){
+      var sub = overlay.querySelector("#notif-sub");
+      if (perm === "granted"){
+        state.prefs.notif = true; savePrefs();
+        notifBtn.classList.add("on");
+        playNotifSound("message"); vibrate(90);
+        toast("Notificaciones activadas. Te avisaremos de mensajes y llamadas.");
+      } else {
+        toast("No se activaron las notificaciones: el permiso no se concedió.");
+      }
+      if (sub) sub.textContent = notifStatusText();
+    }).catch(function(err){
+      toast("No se pudieron activar las notificaciones: " + (err && err.message ? err.message : "pasó algo inesperado."));
+    });
+  });
+  var notifSoundBtn = overlay.querySelector("#set-notif-sound");
+  if (notifSoundBtn) notifSoundBtn.addEventListener("click", function(){
+    var next = !notifSoundBtn.classList.contains("on");
+    state.prefs.notifSound = next; savePrefs();
+    notifSoundBtn.classList.toggle("on", next);
+    if (next){ primeNotifAudio(); playNotifSound("message"); vibrate(90); }
+    toast(next ? "Sonido y vibración activados." : "Sonido y vibración apagados.");
+  });
   overlay.querySelector("#set-profile").addEventListener("click", function(){ openEditProfile(overlay); });
   overlay.querySelector("#set-devices").addEventListener("click", openDevices);
   overlay.querySelector("#set-privacy").addEventListener("click", openPrivacy);
+  overlay.querySelector("#set-blocked").addEventListener("click", openBlockedList);
   overlay.querySelector("#set-chats").addEventListener("click", openChatSettings);
   overlay.querySelector("#set-storage").addEventListener("click", openStorage);
   overlay.querySelector("#set-ideas").addEventListener("click", openIdeas);
@@ -3456,42 +4403,195 @@ function openStorage(){
   });
 }
 
-/* ---------------- Llamadas WebRTC (señalización por Firestore) ---------------- */
+/* ---------------- Llamadas WebRTC (señalización por Firestore) ----------------
+   Escucha global de llamadas entrantes desde que inicia sesión, en
+   cualquier pantalla: listener en tiempo real (consulta de un solo
+   campo, status se filtra en cliente, sin índice compuesto) MÁS
+   sondeo corto de respaldo por si el listener falla. Errores
+   visibles, nunca callados. Sin campos nuevos en Firestore. */
 var RTC_CONFIG = { iceServers: [
   { urls: "stun:stun.l.google.com:19302" },
-  { urls: "stun:stun1.l.google.com:19302" }
-]};
-var callCtx = null; /* {id, type, otherId, pc, localStream, unsubs, role, timer, startedAt, muted, camOff, pendingCandidates} */
+  { urls: "stun:stun1.l.google.com:19302" },
+  { urls: "stun:stun2.l.google.com:19302" },
+  { urls: "stun:stun3.l.google.com:19302" },
+  { urls: "stun:stun.cloudflare.com:3478" }
+], iceCandidatePoolSize: 4 };
+var callCtx = null;
+var handledCallIds = {};
+var callListen = { state: "off", lastCheck: 0, error: "", uid: null };
+var incomingUnsub = null, incomingPollTimer = null, incomingRetryTimer = null;
 
-function checkIncomingCalls(callsIn){
-  if (callCtx) return;
+function mergeCallHistory(){
+  var seen = {}, all = [];
+  (state._callsOut || []).concat(state._callsIn || []).forEach(function(c){
+    if (!seen[c.id]){ seen[c.id] = 1; all.push(c); }
+  });
+  state.calls = all.sort(function(a,b){ return tsMillis(b.createdAt) - tsMillis(a.createdAt); });
+  ensureProfiles(state.calls.flatMap(function(c){ return [c.callerId, c.calleeId]; }));
+  if (state.tab === "calls") renderMain(true);
+}
+function callListenStatusHtml(){
+  if (state.preview)
+    return '<div class="call-listen-status" id="call-listen-status"><span class="live-dot"></span>' +
+      "<span>Vista previa: con tu cuenta, las llamadas entrantes suenan aquí y en cualquier pantalla.</span></div>";
+  var warn = callListen.state === "error";
+  var txt = warn
+    ? "La escucha de llamadas tuvo un problema: " + callListen.error +
+      " Reintentando y revisando cada pocos segundos."
+    : "Escuchando llamadas entrantes" +
+      (callListen.lastCheck
+        ? " · última revisión " + new Date(callListen.lastCheck).toLocaleTimeString("es")
+        : "…");
+  return '<div class="call-listen-status' + (warn ? " warn" : "") + '" id="call-listen-status">' +
+    '<span class="live-dot"></span><span>' + esc(txt) + "</span></div>";
+}
+function paintCallListenStatus(){
+  var el = document.getElementById("call-listen-status");
+  if (el && state.tab === "calls") el.outerHTML = callListenStatusHtml();
+}
+function applyIncomingSnapshot(snap){
+  state._callsIn = snap.docs.map(function(d){ var c = d.data(); c.id = d.id; return c; });
+  callListen.lastCheck = Date.now();
+  if (callListen.state !== "on"){ callListen.state = "on"; callListen.error = ""; }
+  mergeCallHistory();
+  checkIncomingCalls(state._callsIn);
+  paintCallListenStatus();
+}
+function incomingListenError(err, uid){
+  var msg = firebaseErrorEs("escuchar llamadas entrantes", err);
+  var changed = callListen.error !== msg;
+  callListen.state = "error"; callListen.error = msg;
+  paintCallListenStatus();
+  if (changed) toast(msg + " Saysup seguirá revisando cada pocos segundos.");
+  /* Reintentar el listener; el sondeo sigue mientras tanto */
+  clearTimeout(incomingRetryTimer);
+  incomingRetryTimer = setTimeout(function(){
+    if (state.user && state.user.uid === uid && state.profile)
+      attachIncomingCallListener(uid);
+  }, 6000);
+}
+function attachIncomingCallListener(uid){
+  if (incomingUnsub){ try { incomingUnsub(); } catch(e){} incomingUnsub = null; }
+  callListen.uid = uid;
+  /* Un solo campo: sin índice compuesto; status se filtra en cliente */
+  incomingUnsub = db.collection("saysage_calls").where("calleeId", "==", uid)
+    .onSnapshot(applyIncomingSnapshot, function(err){ incomingListenError(err, uid); });
+}
+function pollIncomingCalls(uid){
+  if (!firebaseReady || !state.user || state.user.uid !== uid || !state.profile) return;
+  db.collection("saysage_calls").where("calleeId", "==", uid).get({ source: "server" })
+    .then(applyIncomingSnapshot)
+    .catch(function(err){
+      if (err && err.code === "permission-denied") incomingListenError(err, uid);
+      else { callListen.lastCheck = Date.now(); paintCallListenStatus(); }
+    });
+}
+function startIncomingPolling(uid){
+  clearInterval(incomingPollTimer);
+  incomingPollTimer = setInterval(function(){ pollIncomingCalls(uid); }, 4000);
+  setTimeout(function(){ pollIncomingCalls(uid); }, 1500);
+}
+function stopCallListening(){
+  clearInterval(incomingPollTimer); incomingPollTimer = null;
+  clearTimeout(incomingRetryTimer); incomingRetryTimer = null;
+  if (incomingUnsub){ try { incomingUnsub(); } catch(e){} incomingUnsub = null; }
+  callListen = { state: "off", lastCheck: 0, error: "", uid: null };
+}
+
+function freshRingingCalls(callsIn){
   var now = Date.now();
-  var ringing = callsIn.filter(function(c){
-    return c.status === "ringing" && now - tsMillis(c.createdAt) < RING_TIMEOUT_MS;
-  }).sort(function(a,b){ return tsMillis(b.createdAt) - tsMillis(a.createdAt); })[0];
-  if (ringing) showIncomingCall(ringing);
+  return (callsIn || []).filter(function(c){
+    if (isBlockedUid(c.callerId)) return false;
+    if (c.status !== "ringing" || handledCallIds[c.id]) return false;
+    var created = tsMillis(c.createdAt);
+    /* createdAt aún sin resolver = recién creada; reloj con desfase: margen */
+    return !created || now - created < RING_TIMEOUT_MS + 15000;
+  }).sort(function(a,b){ return tsMillis(b.createdAt) - tsMillis(a.createdAt); });
+}
+function checkIncomingCalls(callsIn){
+  var ringing = freshRingingCalls(callsIn);
+  if (!ringing.length) return;
+  if (callCtx){
+    /* Ocupado: avisar a quien llama en vez de dejarlo sonando */
+    ringing.forEach(function(c){
+      if (callCtx.id === c.id) return;
+      handledCallIds[c.id] = 1;
+      db.collection("saysage_calls").doc(c.id).update({
+        status: "busy", updatedAt: nowTs(), endedAt: nowTs()
+      }).catch(function(err){
+        toast(firebaseErrorEs("avisar que estás ocupado", err));
+      });
+    });
+    return;
+  }
+  showIncomingCall(ringing[0]);
 }
 function mediaConstraints(type){
+  var audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
   return type === "video"
-    ? { audio: true, video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } } }
-    : { audio: true, video: false };
+    ? { audio: audio, video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } } }
+    : { audio: audio, video: false };
 }
-function getMedia(type, op){
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    return Promise.reject(new Error("este navegador no permite usar " + (type === "video" ? "la cámara y el micrófono" : "el micrófono") + " aquí."));
-  }
+function mediaErrorEs(type, err){
+  if (err && (err.name === "NotAllowedError" || err.name === "SecurityError"))
+    return "falta el permiso de " + (type === "video" ? "cámara y micrófono" : "micrófono") +
+      ". Actívalo para este sitio en los ajustes del navegador y vuelve a intentar.";
+  if (err && err.name === "NotFoundError")
+    return "no se encontró " + (type === "video" ? "cámara o micrófono" : "micrófono") + " en este dispositivo.";
+  if (err && err.name === "NotReadableError")
+    return (type === "video" ? "la cámara o el micrófono están" : "el micrófono está") +
+      " en uso por otra app. Ciérrala y vuelve a intentar.";
+  return "no se pudo abrir " + (type === "video" ? "la cámara y el micrófono" : "el micrófono") +
+    (err && err.name ? " (" + err.name + ")" : "") + ".";
+}
+function getMedia(type, ctx){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+    return Promise.reject(new Error("este navegador no permite usar " +
+      (type === "video" ? "la cámara y el micrófono" : "el micrófono") +
+      " aquí. Abre saysup en Safari o Chrome con https."));
   return navigator.mediaDevices.getUserMedia(mediaConstraints(type)).catch(function(err){
+    if (type !== "video") throw new Error(mediaErrorEs(type, err));
     if (err && (err.name === "NotAllowedError" || err.name === "SecurityError"))
-      throw new Error("falta el permiso de " + (type === "video" ? "cámara y micrófono" : "micrófono") + ". Actívalo para este sitio y vuelve a intentar.");
-    if (err && err.name === "NotFoundError")
-      throw new Error("no se encontró " + (type === "video" ? "cámara o micrófono" : "micrófono") + " en este dispositivo.");
-    throw new Error("no se pudo abrir " + (type === "video" ? "la cámara y el micrófono" : "el micrófono") + ".");
+      throw new Error(mediaErrorEs(type, err));
+    /* Cámara exigente en iPad: reintentar simple y, si no, solo voz */
+    return navigator.mediaDevices.getUserMedia({ audio: mediaConstraints("voice").audio, video: true })
+      .catch(function(){
+        return navigator.mediaDevices.getUserMedia(mediaConstraints("voice")).then(function(stream){
+          if (ctx) ctx.noLocalVideo = true;
+          toast("La cámara no se pudo abrir: la llamada sigue solo con voz de tu lado.");
+          return stream;
+        }, function(err2){ throw new Error(mediaErrorEs("voice", err2)); });
+      });
+  });
+}
+function playRemote(ctx){
+  var el = document.getElementById("remote-media");
+  if (!el || !ctx.remoteStream) return;
+  if (el.srcObject !== ctx.remoteStream) el.srcObject = ctx.remoteStream;
+  el.muted = false;
+  var p = el.play();
+  if (p && p.catch) p.catch(function(){
+    if (callCtx !== ctx) return;
+    setCallState("Toca la pantalla para oír la llamada");
+    var screen = document.getElementById("call-screen");
+    if (screen && !screen._tapToHear){
+      screen._tapToHear = true;
+      screen.addEventListener("click", function(){
+        var el2 = document.getElementById("remote-media");
+        if (el2) el2.play().then(function(){
+          if (callCtx === ctx && !ctx.startedAt) setCallState("En llamada");
+          startCallTimer();
+        }).catch(function(){});
+      });
+    }
   });
 }
 function newPeerConnection(ctx, candidateCollection){
   var pc = new RTCPeerConnection(RTC_CONFIG);
   ctx.pc = pc;
-  ctx.pendingCandidates = [];
+  ctx.pendingCandidates = ctx.pendingCandidates || [];
+  ctx.queuedRemote = ctx.queuedRemote || [];
+  ctx.seenCandidates = ctx.seenCandidates || {};
   pc.onicecandidate = function(e){
     if (!e.candidate) return;
     var data = {
@@ -3501,62 +4601,180 @@ function newPeerConnection(ctx, candidateCollection){
       createdAt: nowTs()
     };
     if (ctx.id){
-      db.collection("saysage_calls").doc(ctx.id).collection(candidateCollection).add(data).catch(function(){});
-    } else {
-      ctx.pendingCandidates.push({ collection: candidateCollection, data: data });
-    }
+      db.collection("saysage_calls").doc(ctx.id).collection(candidateCollection).add(data)
+        .catch(function(err){
+          if (!ctx.candWriteErrorShown){
+            ctx.candWriteErrorShown = true;
+            toast(firebaseErrorEs("enviar los datos de conexión de la llamada", err));
+          }
+        });
+    } else ctx.pendingCandidates.push({ collection: candidateCollection, data: data });
   };
   pc.ontrack = function(e){
-    var remote = document.getElementById("remote-media");
-    if (remote && e.streams[0]) remote.srcObject = e.streams[0];
-    setCallState("En llamada");
-    startCallTimer();
-  };
-  pc.oniceconnectionstatechange = function(){
-    if (!callCtx || callCtx !== ctx) return;
-    if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed"){
-      setCallState("En llamada");
-      startCallTimer();
-    } else if (pc.iceConnectionState === "failed"){
-      setCallState("No se pudo conectar");
-      toast("La llamada no pudo conectar entre los dos dispositivos. Algunas redes bloquean las llamadas directas sin un servidor TURN. Prueba con otra red (por ejemplo, datos en vez de Wi-Fi, o al revés).");
-      setTimeout(function(){ endCall("ended"); }, 2600);
-    } else if (pc.iceConnectionState === "disconnected"){
-      setCallState("Conexión inestable…");
+    if (e.streams && e.streams[0]) ctx.remoteStream = e.streams[0];
+    else {
+      ctx.remoteStream = ctx.remoteStream || new MediaStream();
+      ctx.remoteStream.addTrack(e.track);
     }
+    playRemote(ctx);
+    markConnected(ctx);
+  };
+  var onState = function(){
+    if (callCtx !== ctx) return;
+    var st = pc.iceConnectionState;
+    if (st === "connected" || st === "completed") markConnected(ctx);
+    else if (st === "disconnected"){
+      setCallState("Conexión inestable… reconectando");
+      scheduleIceRestart(ctx, 3500);
+    } else if (st === "failed"){
+      setCallState("Reconectando…");
+      scheduleIceRestart(ctx, 300);
+    }
+  };
+  pc.oniceconnectionstatechange = onState;
+  pc.onconnectionstatechange = function(){
+    if (pc.connectionState === "failed") onState();
+    if (pc.connectionState === "connected") markConnected(ctx);
   };
   return pc;
 }
+function markConnected(ctx){
+  if (callCtx !== ctx) return;
+  var screen = document.getElementById("call-screen");
+  if (screen) screen.classList.remove("call-ringing");
+  setCallState("En llamada");
+  startCallTimer();
+}
+function scheduleIceRestart(ctx, delay){
+  clearTimeout(ctx.restartTimer);
+  ctx.restartTimer = setTimeout(function(){
+    if (callCtx !== ctx || !ctx.pc) return;
+    var st = ctx.pc.iceConnectionState;
+    if (st === "connected" || st === "completed" || st === "checking") return;
+    if (ctx.role === "caller") restartIce(ctx);
+    else {
+      /* El que llama reintenta; si no llega nada, cerrar con aviso claro */
+      clearTimeout(ctx.restartWaitTimer);
+      ctx.restartWaitTimer = setTimeout(function(){
+        if (callCtx !== ctx) return;
+        var s2 = ctx.pc && ctx.pc.iceConnectionState;
+        if (s2 !== "connected" && s2 !== "completed"){
+          toast("La llamada se cortó: no se pudo restablecer la conexión entre los dos dispositivos. Prueba con otra red (datos en vez de Wi-Fi, o al revés).");
+          endCall("ended");
+        }
+      }, 9000);
+    }
+  }, delay);
+}
+function restartIce(ctx){
+  if (!ctx.pc || !ctx.id || ctx.restarting) return;
+  ctx.iceRestarts = (ctx.iceRestarts || 0) + 1;
+  if (ctx.iceRestarts > 2){
+    toast("La llamada no pudo conectar entre los dos dispositivos. Algunas redes bloquean las llamadas directas sin un servidor TURN. Prueba con otra red (datos en vez de Wi-Fi, o al revés).");
+    setCallState("No se pudo conectar");
+    setTimeout(function(){ if (callCtx === ctx) endCall("ended"); }, 2200);
+    return;
+  }
+  ctx.restarting = true;
+  setCallState("Reconectando…");
+  ctx.pc.createOffer({ iceRestart: true }).then(function(offer){
+    return ctx.pc.setLocalDescription(offer).then(function(){ return offer; });
+  }).then(function(offer){
+    ctx.lastOfferSdp = offer.sdp;
+    return db.collection("saysage_calls").doc(ctx.id).update({
+      offer: { type: offer.type, sdp: offer.sdp }, updatedAt: nowTs()
+    });
+  }).then(function(){
+    ctx.restarting = false;
+  }).catch(function(err){
+    ctx.restarting = false;
+    if (callCtx === ctx)
+      toast("No se pudo reconectar la llamada: " +
+        (err && err.message ? err.message : "pasó algo inesperado."));
+  });
+}
 function flushPendingCandidates(ctx){
-  ctx.pendingCandidates.forEach(function(item){
-    db.collection("saysage_calls").doc(ctx.id).collection(item.collection).add(item.data).catch(function(){});
+  (ctx.pendingCandidates || []).forEach(function(item){
+    db.collection("saysage_calls").doc(ctx.id).collection(item.collection).add(item.data)
+      .catch(function(err){
+        if (!ctx.candWriteErrorShown){
+          ctx.candWriteErrorShown = true;
+          toast(firebaseErrorEs("enviar los datos de conexión de la llamada", err));
+        }
+      });
   });
   ctx.pendingCandidates = [];
+}
+function addRemoteCandidate(ctx, d){
+  if (!ctx.remoteDescSet){ ctx.queuedRemote.push(d); return; }
+  ctx.pc.addIceCandidate(new RTCIceCandidate({
+    candidate: d.candidate, sdpMid: d.sdpMid, sdpMLineIndex: d.sdpMLineIndex
+  })).catch(function(err){
+    if (err && err.name === "InvalidStateError"){ ctx.queuedRemote.push(d); return; }
+    if (!ctx.candAddErrorShown){
+      ctx.candAddErrorShown = true;
+      toast("Un dato de conexión de la llamada no se pudo aplicar (" +
+        (err && err.name ? err.name : "error") + "). La llamada sigue intentando conectar.");
+    }
+  });
+}
+function flushRemoteCandidates(ctx){
+  var queued = ctx.queuedRemote || [];
+  ctx.queuedRemote = [];
+  queued.forEach(function(d){ addRemoteCandidate(ctx, d); });
 }
 function listenRemoteCandidates(ctx, collection){
   var unsub = db.collection("saysage_calls").doc(ctx.id).collection(collection)
     .onSnapshot(function(snap){
       snap.docChanges().forEach(function(change){
-        if (change.type !== "added") return;
-        var d = change.doc.data();
-        ctx.pc.addIceCandidate(new RTCIceCandidate({
-          candidate: d.candidate, sdpMid: d.sdpMid, sdpMLineIndex: d.sdpMLineIndex
-        })).catch(function(){});
+        if (change.type !== "added" || ctx.seenCandidates[change.doc.id]) return;
+        ctx.seenCandidates[change.doc.id] = 1;
+        addRemoteCandidate(ctx, change.doc.data());
       });
-    }, function(){});
+    }, function(err){
+      toast(firebaseErrorEs("recibir los datos de conexión de la llamada", err));
+    });
   ctx.unsubs.push(unsub);
+}
+function applyRemoteDescription(ctx, desc){
+  return ctx.pc.setRemoteDescription(new RTCSessionDescription(desc)).then(function(){
+    ctx.remoteDescSet = true;
+    flushRemoteCandidates(ctx);
+  });
+}
+function pollCallDoc(ctx, handler){
+  clearInterval(ctx.docPollTimer);
+  ctx.docPollTimer = setInterval(function(){
+    if (callCtx !== ctx || !ctx.id) return;
+    db.collection("saysage_calls").doc(ctx.id).get({ source: "server" })
+      .then(function(snap){ if (snap.exists && callCtx === ctx) handler(snap.data()); })
+      .catch(function(){});
+  }, 3000);
+}
+function finishCallSoon(ctx, stateText, delay){
+  if (ctx.finishing) return;
+  ctx.finishing = true;
+  setCallState(stateText);
+  setTimeout(function(){ if (callCtx === ctx) cleanupCall(); }, delay || 1200);
 }
 function startCall(otherId, type){
   if (previewBlock(type === "video" ? "hacer la videollamada" : "hacer la llamada")) return;
   if (!requireFirebase(type === "video" ? "hacer la videollamada" : "hacer la llamada")) return;
   if (callCtx){ toast("Ya estás en una llamada. Cuélgala antes de llamar a otra persona."); return; }
   if (otherId === state.user.uid){ toast("No te puedes llamar a ti mismo."); return; }
+  if (isBlockedUid(otherId)){
+    toast("Bloqueaste a " + profileOf(otherId).displayName + ". Desbloquéalo en Configuración, en Personas bloqueadas, para llamarlo.");
+    return;
+  }
+  primeNotifAudio();
   var other = profileOf(otherId);
-  var ctx = { id: null, type: type, otherId: otherId, role: "caller", unsubs: [], muted: false, camOff: false };
+  var ctx = { id: null, type: type, otherId: otherId, role: "caller", unsubs: [],
+    muted: false, camOff: false, remoteDescSet: false, queuedRemote: [],
+    seenCandidates: {}, pendingCandidates: [] };
   callCtx = ctx;
-  showCallScreen(ctx, "Llamando a", "Llamando…");
-  getMedia(type).then(function(stream){
-    if (callCtx !== ctx) { stream.getTracks().forEach(function(t){ t.stop(); }); return null; }
+  showCallScreen(ctx, "Llamando a", "Llamando…", false, true);
+  getMedia(type, ctx).then(function(stream){
+    if (callCtx !== ctx){ stream.getTracks().forEach(function(t){ t.stop(); }); return null; }
     ctx.localStream = stream;
     attachLocalPreview(ctx);
     var pc = newPeerConnection(ctx, "callerCandidates");
@@ -3566,86 +4784,125 @@ function startCall(otherId, type){
     });
   }).then(function(offer){
     if (!offer || callCtx !== ctx) return null;
+    ctx.lastOfferSdp = offer.sdp;
     return db.collection("saysage_calls").add({
       callerId: state.user.uid, calleeId: otherId, type: type, status: "ringing",
       offer: { type: offer.type, sdp: offer.sdp }, answer: null,
       createdAt: nowTs(), updatedAt: nowTs(), endedAt: null
     });
   }).then(function(ref){
-    if (!ref || callCtx !== ctx) return;
+    if (!ref) return;
+    if (callCtx !== ctx){
+      /* Colgó mientras se creaba: no dejar la llamada sonando sola */
+      db.collection("saysage_calls").doc(ref.id).update({
+        status: "ended", updatedAt: nowTs(), endedAt: nowTs()
+      }).catch(function(){});
+      return;
+    }
     ctx.id = ref.id;
+    handledCallIds[ref.id] = 1;
     flushPendingCandidates(ctx);
     listenRemoteCandidates(ctx, "calleeCandidates");
-    var answered = false;
-    var unsub = db.collection("saysage_calls").doc(ctx.id).onSnapshot(function(snap){
-      if (!snap.exists || callCtx !== ctx) return;
-      var c = snap.data();
-      if (c.answer && !answered){
-        answered = true;
-        ctx.pc.setRemoteDescription(new RTCSessionDescription(c.answer))
-          .then(function(){ setCallState("Conectando…"); })
-          .catch(function(){ toast("La llamada no pudo conectar: la respuesta del otro dispositivo no se pudo aplicar."); });
+    var onDoc = function(c){
+      if (callCtx !== ctx) return;
+      if (c.answer && c.answer.sdp && c.answer.sdp !== ctx.lastAnswerSdp &&
+          ctx.pc && ctx.pc.signalingState === "have-local-offer"){
+        ctx.lastAnswerSdp = c.answer.sdp;
+        ctx.answered = true;
+        clearTimeout(ctx.ringTimer);
+        applyRemoteDescription(ctx, c.answer)
+          .then(function(){ if (!ctx.startedAt) setCallState("Conectando…"); })
+          .catch(function(err){
+            toast("La llamada no pudo conectar: la respuesta del otro dispositivo no se pudo aplicar (" +
+              (err && err.name ? err.name : "error") + ").");
+          });
       }
       if (c.status === "declined"){
-        setCallState("Llamada rechazada");
         toast(other.displayName + " rechazó la llamada.");
-        setTimeout(function(){ cleanupCall(); }, 1400);
-      } else if ((c.status === "ended" || c.status === "busy") && answered){
-        setCallState("Llamada terminada");
-        setTimeout(function(){ cleanupCall(); }, 900);
-      } else if (c.status === "busy" && !answered){
-        setCallState("Ocupado");
+        finishCallSoon(ctx, "Llamada rechazada", 1400);
+      } else if (c.status === "busy"){
         toast(other.displayName + " está en otra llamada.");
-        setTimeout(function(){ cleanupCall(); }, 1400);
+        finishCallSoon(ctx, "Ocupado", 1400);
+      } else if (c.status === "ended" || c.status === "missed"){
+        finishCallSoon(ctx, "Llamada terminada", 900);
       }
-    }, function(err){ toast(firebaseErrorEs("seguir el estado de la llamada", err)); });
-    ctx.unsubs.push(unsub);
+    };
+    ctx.unsubs.push(db.collection("saysage_calls").doc(ctx.id).onSnapshot(
+      function(snap){ if (snap.exists) onDoc(snap.data()); },
+      function(err){ toast(firebaseErrorEs("seguir el estado de la llamada", err)); }));
+    pollCallDoc(ctx, onDoc);
     ctx.ringTimer = setTimeout(function(){
-      if (callCtx === ctx && !answered){
-        setCallState("Sin respuesta");
+      if (callCtx === ctx && !ctx.answered && !ctx.finishing){
         updateCallStatus(ctx, "missed");
-        toast(other.displayName + " no contestó.");
-        setTimeout(function(){ cleanupCall(); }, 1400);
+        toast(other.displayName + " no contestó. Si no le sonó, que abra saysup y revise que entró con su cuenta.");
+        finishCallSoon(ctx, "Sin respuesta", 1600);
       }
     }, RING_TIMEOUT_MS);
   }).catch(function(err){
     if (callCtx !== ctx) return;
+    if (ctx.id) updateCallStatus(ctx, "ended", true);
     cleanupCall();
     if (err && err.code) toast(firebaseErrorEs("hacer la llamada", err));
     else toast("No se pudo hacer la llamada: " + (err && err.message ? err.message : "pasó algo inesperado."));
   });
 }
+function startRingSound(ctx){
+  stopRingSound(ctx);
+  playNotifSound("call");
+  ctx.ringSoundTimer = setInterval(function(){
+    if (callCtx !== ctx || !ctx.incoming){ stopRingSound(ctx); return; }
+    playNotifSound("call");
+    if (notifSoundOn()) vibrate([200, 110, 200]);
+  }, 2600);
+}
+function stopRingSound(ctx){
+  if (ctx && ctx.ringSoundTimer){ clearInterval(ctx.ringSoundTimer); ctx.ringSoundTimer = null; }
+  vibrate(0);
+}
 function showIncomingCall(call){
+  handledCallIds[call.id] = 1;
+  if (isBlockedUid(call.callerId)) return;
   var caller = profileOf(call.callerId);
   ensureProfiles([call.callerId]);
   var ctx = { id: call.id, type: call.type, otherId: call.callerId, role: "callee",
-              unsubs: [], muted: false, camOff: false, offer: call.offer, incoming: true };
+    unsubs: [], muted: false, camOff: false, offer: call.offer, incoming: true,
+    remoteDescSet: false, queuedRemote: [], seenCandidates: {}, pendingCandidates: [] };
   callCtx = ctx;
-  var screen = showCallScreen(ctx, "Recibiendo llamada de", call.type === "video" ? "Videollamada entrante" : "Llamada de voz entrante", true);
-  /* Si el que llama cuelga o vence el timbre, cerrar */
+  var screen = showCallScreen(ctx, "Recibiendo llamada de",
+    call.type === "video" ? "Videollamada entrante" : "Llamada de voz entrante", true);
+  notifyIncomingCall(call, caller);
+  startRingSound(ctx);
   var unsub = db.collection("saysage_calls").doc(call.id).onSnapshot(function(snap){
     if (callCtx !== ctx || !ctx.incoming) return;
-    if (!snap.exists){ cleanupCall(); return; }
+    if (!snap.exists){ stopRingSound(ctx); cleanupCall(); return; }
     var c = snap.data();
+    if (c.offer) ctx.offer = c.offer;
     if (c.status !== "ringing"){
+      stopRingSound(ctx);
       if (c.status === "missed") toast("Llamada perdida de " + caller.displayName + ".");
       cleanupCall();
     }
-  }, function(){});
+  }, function(err){
+    toast(firebaseErrorEs("seguir la llamada entrante", err));
+  });
   ctx.unsubs.push(unsub);
+  var age = tsMillis(call.createdAt) ? Date.now() - tsMillis(call.createdAt) : 0;
   ctx.ringTimer = setTimeout(function(){
     if (callCtx === ctx && ctx.incoming){
+      stopRingSound(ctx);
       updateCallStatus(ctx, "missed");
       toast("Llamada perdida de " + caller.displayName + ".");
       cleanupCall();
     }
-  }, RING_TIMEOUT_MS);
+  }, Math.max(4000, RING_TIMEOUT_MS - age));
   screen.querySelector("#call-answer").addEventListener("click", function(){ acceptCall(ctx); });
   screen.querySelector("#call-decline").addEventListener("click", function(){
+    stopRingSound(ctx);
     updateCallStatus(ctx, "declined");
     cleanupCall();
   });
   screen.querySelector("#call-message").addEventListener("click", function(){
+    stopRingSound(ctx);
     updateCallStatus(ctx, "declined");
     cleanupCall();
     createDirectChat(call.callerId);
@@ -3659,11 +4916,22 @@ function showIncomingCall(call){
   });
 }
 function acceptCall(ctx){
+  if (!ctx.offer || !ctx.offer.sdp){
+    toast("No se pudo contestar: la llamada llegó sin los datos de conexión. Pide que te llamen otra vez.");
+    stopRingSound(ctx);
+    updateCallStatus(ctx, "ended");
+    cleanupCall();
+    return;
+  }
   ctx.incoming = false;
+  stopRingSound(ctx);
   clearTimeout(ctx.ringTimer);
-  setCallState("Conectando…");
+  primeNotifAudio();
   showCallScreen(ctx, "", "Conectando…");
-  getMedia(ctx.type).then(function(stream){
+  /* Desbloquear el audio remoto con este toque (iPad Safari) */
+  var rm = document.getElementById("remote-media");
+  if (rm){ var p0 = rm.play(); if (p0 && p0.catch) p0.catch(function(){}); }
+  getMedia(ctx.type, ctx).then(function(stream){
     if (callCtx !== ctx){ stream.getTracks().forEach(function(t){ t.stop(); }); return null; }
     ctx.localStream = stream;
     if (ctx.muted) stream.getAudioTracks().forEach(function(t){ t.enabled = false; });
@@ -3671,7 +4939,8 @@ function acceptCall(ctx){
     var pc = newPeerConnection(ctx, "calleeCandidates");
     stream.getTracks().forEach(function(t){ pc.addTrack(t, stream); });
     listenRemoteCandidates(ctx, "callerCandidates");
-    return pc.setRemoteDescription(new RTCSessionDescription(ctx.offer))
+    ctx.lastOfferSdp = ctx.offer.sdp;
+    return applyRemoteDescription(ctx, ctx.offer)
       .then(function(){ return pc.createAnswer(); })
       .then(function(answer){
         return pc.setLocalDescription(answer).then(function(){ return answer; });
@@ -3686,53 +4955,95 @@ function acceptCall(ctx){
     });
   }).then(function(){
     if (callCtx !== ctx) return;
-    var unsub = db.collection("saysage_calls").doc(ctx.id).onSnapshot(function(snap){
-      if (!snap.exists || callCtx !== ctx) return;
-      var c = snap.data();
-      if (c.status === "ended"){
-        setCallState("Llamada terminada");
-        setTimeout(function(){ cleanupCall(); }, 900);
+    var onDoc = function(c){
+      if (callCtx !== ctx) return;
+      if (c.status === "ended" || c.status === "missed" || c.status === "declined"){
+        finishCallSoon(ctx, "Llamada terminada", 900);
+        return;
       }
-    }, function(){});
-    ctx.unsubs.push(unsub);
+      /* Reintento ICE del que llama: oferta nueva, responder de nuevo */
+      if (c.offer && c.offer.sdp && c.offer.sdp !== ctx.lastOfferSdp &&
+          ctx.pc && ctx.pc.signalingState === "stable" && !ctx.renegotiating){
+        ctx.renegotiating = true;
+        ctx.lastOfferSdp = c.offer.sdp;
+        setCallState("Reconectando…");
+        applyRemoteDescription(ctx, c.offer)
+          .then(function(){ return ctx.pc.createAnswer(); })
+          .then(function(answer){
+            return ctx.pc.setLocalDescription(answer).then(function(){ return answer; });
+          })
+          .then(function(answer){
+            return db.collection("saysage_calls").doc(ctx.id).update({
+              answer: { type: answer.type, sdp: answer.sdp }, updatedAt: nowTs()
+            });
+          })
+          .then(function(){ ctx.renegotiating = false; })
+          .catch(function(err){
+            ctx.renegotiating = false;
+            if (callCtx === ctx)
+              toast("No se pudo reconectar la llamada: " +
+                (err && err.message ? err.message : "pasó algo inesperado."));
+          });
+      }
+    };
+    ctx.unsubs.push(db.collection("saysage_calls").doc(ctx.id).onSnapshot(
+      function(snap){ if (snap.exists) onDoc(snap.data()); },
+      function(err){ toast(firebaseErrorEs("seguir el estado de la llamada", err)); }));
+    pollCallDoc(ctx, onDoc);
   }).catch(function(err){
     if (callCtx !== ctx) return;
-    updateCallStatus(ctx, "ended");
+    updateCallStatus(ctx, "ended", true);
     cleanupCall();
     if (err && err.code) toast(firebaseErrorEs("contestar la llamada", err));
     else toast("No se pudo contestar la llamada: " + (err && err.message ? err.message : "pasó algo inesperado."));
   });
 }
-function updateCallStatus(ctx, status){
+function updateCallStatus(ctx, status, quiet){
   if (!ctx.id) return Promise.resolve();
   return db.collection("saysage_calls").doc(ctx.id).update({
     status: status, updatedAt: nowTs(),
     endedAt: status === "ringing" || status === "accepted" ? null : nowTs()
-  }).catch(function(){});
+  }).catch(function(err){
+    if (!quiet) toast(firebaseErrorEs("actualizar la llamada", err));
+  });
 }
 function endCall(status){
   var ctx = callCtx;
   if (!ctx) return;
-  if (ctx.id) updateCallStatus(ctx, status || "ended");
+  stopRingSound(ctx);
+  if (ctx.id) updateCallStatus(ctx, status || "ended", true);
   cleanupCall();
 }
 function cleanupCall(){
   var ctx = callCtx;
   callCtx = null;
   if (!ctx) return;
+  stopRingSound(ctx);
   clearTimeout(ctx.ringTimer);
+  clearTimeout(ctx.restartTimer);
+  clearTimeout(ctx.restartWaitTimer);
   clearInterval(ctx.timer);
+  clearInterval(ctx.docPollTimer);
   ctx.unsubs.forEach(function(u){ try{u();}catch(e){} });
-  if (ctx.pc){ try{ ctx.pc.close(); }catch(e){} }
+  if (ctx.pc){
+    ctx.pc.ontrack = null; ctx.pc.onicecandidate = null;
+    try{ ctx.pc.close(); }catch(e){}
+  }
   if (ctx.localStream) ctx.localStream.getTracks().forEach(function(t){ t.stop(); });
   var screen = document.getElementById("call-screen");
   if (screen) screen.remove();
   if (state.profile) renderMain(true);
+  /* Si entró otra llamada mientras tanto, mostrarla ahora */
+  setTimeout(function(){
+    if (!callCtx && state.profile && !state.preview) checkIncomingCalls(state._callsIn || []);
+  }, 700);
 }
 function setCallState(txt){
   var el = document.getElementById("call-state");
-  if (el && !(callCtx && callCtx.startedAt && txt === "En llamada")) el.textContent = txt;
-  if (el && txt === "En llamada" && callCtx && !callCtx.startedAt) el.textContent = txt;
+  if (!el) return;
+  if (callCtx && callCtx.startedAt && txt === "En llamada") return;
+  el.textContent = txt;
+  el.classList.toggle("call-state-live", txt === "En llamada");
 }
 function startCallTimer(){
   var ctx = callCtx;
@@ -3743,30 +5054,39 @@ function startCallTimer(){
     if (!el) return;
     var s = Math.floor((Date.now() - ctx.startedAt) / 1000);
     el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    el.classList.add("call-state-live");
   };
   ctx.timer = setInterval(tick, 500); tick();
 }
 function attachLocalPreview(ctx){
   var local = document.getElementById("local-media");
-  if (local && ctx.localStream) local.srcObject = ctx.localStream;
+  if (local && ctx.localStream){
+    local.srcObject = ctx.localStream;
+    var p = local.play();
+    if (p && p.catch) p.catch(function(){});
+  }
 }
-function showCallScreen(ctx, fromLabel, stateLabel, incoming){
+function showCallScreen(ctx, fromLabel, stateLabel, incoming, ringing){
   var old = document.getElementById("call-screen");
   if (old) old.remove();
   var other = profileOf(ctx.otherId);
   var isVideo = ctx.type === "video";
   var screen = document.createElement("div");
-  screen.className = "call-screen" + (isVideo ? " video" : "");
+  screen.className = "call-screen" + (isVideo ? " video" : "") +
+    ((incoming || ringing) ? " call-ringing" : "");
   screen.id = "call-screen";
   var media = isVideo
     ? '<video class="video-remote" id="remote-media" autoplay playsinline></video>' +
       '<video class="video-local" id="local-media" autoplay playsinline muted></video>'
-    : '<audio id="remote-media" autoplay></audio>';
+    : '<audio id="remote-media" autoplay playsinline></audio>';
+  var avatarWrap = '<div class="call-avatar-wrap"><span class="ring"></span>' +
+    '<span class="ring r2"></span><span class="ring r3"></span>' +
+    avatarHtml(other, "xl") + "</div>";
   var top = isVideo && !incoming
     ? '<div class="call-top"><div class="from">' + esc(fromLabel) + "</div><h2>" + esc(other.displayName) + "</h2>" +
       '<div class="handle">@' + esc(other.username || "") + '</div><div class="state" id="call-state">' + esc(stateLabel) + "</div></div>"
     : '<div class="call-top"><div class="from">' + esc(fromLabel) + "</div>" +
-      avatarHtml(other, "xl") + "<h2>" + esc(other.displayName) + "</h2>" +
+      avatarWrap + "<h2>" + esc(other.displayName) + "</h2>" +
       '<div class="handle">@' + esc(other.username || "") + '</div><div class="state" id="call-state">' + esc(stateLabel) + "</div></div>";
   var actions;
   if (incoming){
@@ -3792,6 +5112,7 @@ function showCallScreen(ctx, fromLabel, stateLabel, incoming){
   screen.innerHTML = media + top + actions;
   app.appendChild(screen);
   if (ctx.localStream) attachLocalPreview(ctx);
+  if (ctx.remoteStream) playRemote(ctx);
   if (!incoming){
     screen.querySelector("#call-hangup").addEventListener("click", function(){ endCall("ended"); });
     var mute = screen.querySelector("#call-mute");
