@@ -1,6 +1,6 @@
 {
-  "name": "Saysup",
-  "short_name": "Saysup",
+  "name": "Yo!Up",
+  "short_name": "Yo!Up",
   "description": "Mensajes, estados y llamadas",
   "start_url": "./",
   "scope": "./",

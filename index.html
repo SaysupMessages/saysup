@@ -12,27 +12,27 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
 <link rel="apple-touch-icon" id="apple-touch-icon" href="data:," />
 <meta name="theme-color" content="#a9e9c5" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="saysup" />
+<meta name="apple-mobile-web-app-title" content="Yo!Up" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>Saysup — mensajes, estados y llamadas</title>
-<meta name="description" content="Saysup es una app de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video." />
+<title>Yo!Up — mensajes, estados y llamadas</title>
+<meta name="description" content="Yo!Up es una app de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://saysupmessages.github.io/saysup/" />
 <meta name="theme-color" content="#e2ebdd" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="Saysup" />
+<meta name="apple-mobile-web-app-title" content="Yo!Up" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Saysup" />
-<meta property="og:title" content="Saysup — mensajes, estados y llamadas" />
-<meta property="og:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Saysup." />
+<meta property="og:site_name" content="Yo!Up" />
+<meta property="og:title" content="Yo!Up — mensajes, estados y llamadas" />
+<meta property="og:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Yo!Up." />
 <meta property="og:url" content="https://saysupmessages.github.io/saysup/" />
 <meta property="og:image" content="https://saysupmessages.github.io/saysup/icon.jpg" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Saysup — mensajes, estados y llamadas" />
-<meta name="twitter:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Saysup." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Saysup","url":"https://saysupmessages.github.io/saysup/","applicationCategory":"CommunicationApplication","operatingSystem":"Web","description":"App de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video."}</script>
+<meta name="twitter:title" content="Yo!Up — mensajes, estados y llamadas" />
+<meta name="twitter:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Yo!Up." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Yo!Up","url":"https://saysupmessages.github.io/saysup/","applicationCategory":"CommunicationApplication","operatingSystem":"Web","description":"App de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video."}</script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root{
@@ -438,7 +438,7 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
     .set-group{margin:18px 14px 0;}
   }
 
-  /* ---------- Icono de saysup (el de Emir) ---------- */
+  /* ---------- Icono de Yo!Up (el de Emir) ---------- */
   .auth-logo{overflow:hidden;padding:0;background:transparent;}
   .auth-logo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);}
   .app-icon{display:block;background:transparent;}
@@ -667,11 +667,11 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
 <script>
 "use strict";
 /* ============================================================
-   FIREBASE — saysup usa el mismo proyecto que dryve (dryve-ab8aa),
+   FIREBASE — Yo!Up usa el mismo proyecto que dryve (dryve-ab8aa),
    pero cada app vive en sus propias colecciones: dryve solo lee
-   dryve_* y saysup solo lee saysage_* (prefijo interno de las
+   dryve_* y Yo!Up solo lee saysage_* (prefijo interno de las
    colecciones, se conserva para no romper reglas ni datos).
-   Así dryve no ve a los usuarios de saysup ni saysup a los de dryve.
+   Así dryve no ve a los usuarios de Yo!Up ni Yo!Up a los de dryve.
    El inicio de sesión (Auth) sí es compartido, pero cada app crea y
    muestra su propio perfil por separado. El correo es opcional estilo
    reeds: quien elige «Prefiero no vincular mi correo» entra solo con
@@ -692,13 +692,13 @@ var AVATAR_LIMIT = 200000;     /* caracteres máximos de foto de perfil */
 var STATUS_HOURS = 24;
 var RING_TIMEOUT_MS = 45000;
 
-/* Icono de saysup: la imagen exacta que eligió Emir (cuadrado menta,
+/* Icono de Yo!Up: la imagen exacta que eligió Emir (cuadrado menta,
    burbuja verde con colita y avión de papel blanco), incrustada para que
    funcione igual en el Space y en el enlace público de un solo archivo.
    Se usa como favicon / icono de pantalla de inicio; como marca en
    pantalla va solo, sin letra, la versión transparente de appIconHtml(). */
 var APP_ICON = "data:image/jpeg;base64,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";
-/* Logo de saysup, con fondo TRANSPARENTE y sin letra: solo la burbuja
+/* Logo de Yo!Up, con fondo TRANSPARENTE y sin letra: solo la burbuja
    verde con su colita y el avión blanco, sin el cuadrado menta detrás,
    para que se funda con el fondo claro u oscuro. SVG plano incrustado. */
 function appIconHtml(size){
@@ -713,7 +713,7 @@ function appIconHtml(size){
     '</svg>';
 }
 function brandLockupHtml(iconSize){
-  return '<span class="brand-lockup" role="img" aria-label="saysup">' +
+  return '<span class="brand-lockup" role="img" aria-label="Yo!Up">' +
     appIconHtml(iconSize) + "</span>";
 }
 (function applyAppIcon(){
@@ -871,7 +871,7 @@ function toast(msg){
    Aviso del sistema si la pestaña no se ve; banner dentro de la app
    si está en otra pantalla; sonido corto y vibración si el
    dispositivo lo permite. Sin push con la app cerrada: eso exige
-   servidor, y en iPad además añadir saysup a la pantalla de inicio. */
+   servidor, y en iPad además añadir Yo!Up a la pantalla de inicio. */
 function notifSupported(){ return typeof Notification !== "undefined"; }
 function notifEnabled(){
   return state.prefs.notif !== false && notifSupported() && Notification.permission === "granted";
@@ -924,14 +924,14 @@ function updateDocTitle(){
     n = state.conversations.filter(function(c){ return !isCommunity(c); })
       .reduce(function(sum, c){ return sum + unreadCount(c); }, 0);
   } catch(e){}
-  document.title = (n > 0 ? "(" + n + ") " : "") + "saysup";
+  document.title = (n > 0 ? "(" + n + ") " : "") + "Yo!Up";
 }
 function showNotifBanner(title, body, avatarProfile, onTap){
   var old = app.querySelector(".notif-banner"); if (old) old.remove();
   var b = document.createElement("button");
   b.className = "notif-banner";
   b.innerHTML = (avatarProfile ? avatarHtml(avatarProfile, "sm") : appIconHtml(44)) +
-    '<span class="nb-main"><span class="nb-app">SAYSUP · AHORA</span>' +
+    '<span class="nb-main"><span class="nb-app">YO!UP · AHORA</span>' +
     '<span class="nb-title" style="display:block">' + esc(title) + "</span>" +
     '<span class="nb-body" style="display:block">' + esc(body) + "</span></span>";
   var dismiss = function(){
@@ -1001,7 +1001,7 @@ function notifyIncomingCall(call, caller){
   vibrate([220, 120, 220, 120, 320]);
   if (document.visibilityState !== "visible")
     systemNotify("Llamada entrante de " + caller.displayName,
-      call.type === "video" ? "Videollamada de saysup" : "Llamada de voz de saysup",
+      call.type === "video" ? "Videollamada de Yo!Up" : "Llamada de voz de Yo!Up",
       "saysup-call-" + call.id, function(){ try { window.focus(); } catch(e){} });
 }
 
@@ -1059,12 +1059,12 @@ function firebaseErrorEs(op, err){
 }
 function requireFirebase(op){
   if (firebaseReady) return true;
-  toast("No se pudo " + op + ": no hay conexión con Firebase en este momento. Revisa tu internet y vuelve a abrir saysup.");
+  toast("No se pudo " + op + ": no hay conexión con Firebase en este momento. Revisa tu internet y vuelve a abrir Yo!Up.");
   return false;
 }
 function previewBlock(op){
   if (!state.preview) return false;
-  toast("Vista previa del diseño: para " + op + " entra con tu cuenta de saysup. Nada se guardó.");
+  toast("Vista previa del diseño: para " + op + " entra con tu cuenta de Yo!Up. Nada se guardó.");
   return true;
 }
 function enterPreview(){
@@ -1100,7 +1100,7 @@ function boot(){
     toast("No se pudo conectar con Firebase: " + e.message);
     return;
   }
-  renderLoading("Abriendo saysup…");
+  renderLoading("Abriendo Yo!Up…");
   auth.onAuthStateChanged(function(user){
     teardownListeners();
     state.user = user;
@@ -1156,7 +1156,7 @@ document.addEventListener("visibilitychange", function(){
 function renderAuth(){
   var mode = state.authMode;
   var notConnected = !firebaseReady
-    ? '<div class="notice"><strong>Sin conexión con Firebase</strong>No se pudo cargar la conexión. Revisa tu internet y vuelve a abrir saysup; mientras tanto puedes recorrer el diseño sin cuenta.</div>'
+    ? '<div class="notice"><strong>Sin conexión con Firebase</strong>No se pudo cargar la conexión. Revisa tu internet y vuelve a abrir Yo!Up; mientras tanto puedes recorrer el diseño sin cuenta.</div>'
     : "";
   var form = "";
   if (mode === "register"){
@@ -1350,7 +1350,7 @@ function handleAuthSubmit(){
   }).then(function(cred){
     return claimProfile(cred.user.uid, name, username);
   }).then(function(){
-    toast("¡Cuenta creada! Bienvenido a saysup, " + name + ".");
+    toast("¡Cuenta creada! Bienvenido a Yo!Up, " + name + ".");
     /* onAuthStateChanged / loadProfileAndStart se encargan; si el perfil ya existe, recargar */
     if (auth.currentUser) loadProfileAndStart(auth.currentUser);
   }).catch(function(err){
@@ -1591,7 +1591,7 @@ function confirmBlockChat(conv){
   var otherId = otherParticipant(conv);
   var p = profileOf(otherId);
   confirmSheet("¿Bloquear a " + p.displayName + "?",
-    "Este chat se ocultará y no te llegarán sus mensajes ni llamadas en saysup en este dispositivo. " +
+    "Este chat se ocultará y no te llegarán sus mensajes ni llamadas en Yo!Up en este dispositivo. " +
     "Puedes desbloquearlo cuando quieras en Configuración, en Personas bloqueadas.",
     "Bloquear",
     function(){
@@ -1729,7 +1729,7 @@ function openAppMenu(){
   var back = document.createElement("div");
   back.className = "drawer-back"; back.id = "drawer-back";
   back.innerHTML =
-    '<aside class="drawer" role="dialog" aria-modal="true" aria-label="Menú de saysup">' +
+    '<aside class="drawer" role="dialog" aria-modal="true" aria-label="Menú de Yo!Up">' +
       '<div class="drawer-brand">' + brandLockupHtml(40) +
         '<button class="drawer-close" id="am-close" aria-label="Cerrar menú">' + icon("close") + "</button>" +
       "</div>" +
@@ -1795,7 +1795,7 @@ function openAppMenu(){
       return;
     }
     if (!notifSupported()){
-      toast("Este navegador no permite notificaciones web. En iPad añade saysup a la pantalla de inicio y ábrela desde ahí.");
+      toast("Este navegador no permite notificaciones web. En iPad añade Yo!Up a la pantalla de inicio y ábrela desde ahí.");
       return;
     }
     if (Notification.permission === "denied"){
@@ -1895,7 +1895,7 @@ function listPaneHtml(){
   return '<div class="list-pane">' +
     '<div class="topbar">' +
       (state.tab === "chats"
-        ? '<button class="app-menu-btn" id="open-app-menu" aria-label="Abrir menú de saysup" aria-haspopup="dialog" aria-expanded="false" title="Menú">' + icon("menu") + "</button>"
+        ? '<button class="app-menu-btn" id="open-app-menu" aria-label="Abrir menú de Yo!Up" aria-haspopup="dialog" aria-expanded="false" title="Menú">' + icon("menu") + "</button>"
         : "") +
       "<h1" + (state.tab === "chats" ? ' class="topbar-logo"' : "") + ">" + titles[state.tab] + "</h1>" +
       '<button class="icon-btn" id="open-settings" aria-label="Configuración" title="Configuración">' + icon("gear") + "</button></div>" +
@@ -1959,7 +1959,7 @@ function chatPaneHtml(){
         "<span>Escudo de privacidad activado en este chat</span></button>" : "");
   var veil = isShielded(conv.id) && conv.type === "direct"
     ? '<div class="shield-veil">' + icon("shield") + "<h2>Chat oculto</h2>" +
-      "<p>El escudo de privacidad escondió esta conversación. Vuelve a saysup para seguir viéndola.</p></div>"
+      "<p>El escudo de privacidad escondió esta conversación. Vuelve a Yo!Up para seguir viéndola.</p></div>"
     : "";
   var otherP = conv.type === "direct" ? profileOf(otherParticipant(conv)) : null;
   var showOnline = !!(otherP && otherP.online && otherP.privacyLastSeen !== false);
@@ -2372,7 +2372,7 @@ function wirePeopleSearch(sheet, rowHtml, onBind, emptyMsg){
   var results = sheet.querySelector("#pick-results");
   var run = function(){
     if (state.preview){
-      results.innerHTML = '<div class="empty" style="padding:30px 16px"><h2>Entra con tu cuenta</h2><p>Buscar personas necesita tu cuenta de saysup. Aquí no hay personas inventadas.</p></div>';
+      results.innerHTML = '<div class="empty" style="padding:30px 16px"><h2>Entra con tu cuenta</h2><p>Buscar personas necesita tu cuenta de Yo!Up. Aquí no hay personas inventadas.</p></div>';
       return;
     }
     searchPeople(input.value).then(function(people){
@@ -2414,7 +2414,7 @@ function openDirectPicker(){
     results.querySelectorAll("[data-person]").forEach(function(el){
       el.addEventListener("click", function(){ createDirectChat(el.dataset.person); });
     });
-  }, "Nadie coincide con esa búsqueda. Revisa el @usuario: la persona necesita tener cuenta en saysup.");
+  }, "Nadie coincide con esa búsqueda. Revisa el @usuario: la persona necesita tener cuenta en Yo!Up.");
 }
 function createDirectChat(otherUid){
   if (previewBlock("crear la conversación")) return;
@@ -2467,7 +2467,7 @@ function openGroupCreator(){
     var n = Object.keys(selected).length;
     btn.textContent = n ? "Crear grupo con " + n + (n === 1 ? " persona" : " personas") : "Crear grupo";
   };
-  wirePeopleSearch(sheet, rowHtml, bind, "Nadie coincide con esa búsqueda. Las personas necesitan tener cuenta en saysup.");
+  wirePeopleSearch(sheet, rowHtml, bind, "Nadie coincide con esa búsqueda. Las personas necesitan tener cuenta en Yo!Up.");
   btn.addEventListener("click", function(){
     if (previewBlock("crear el grupo")) return;
     var title = sheet.querySelector("#g-title").value.trim();
@@ -2505,7 +2505,7 @@ function openCallPicker(){
     results.querySelectorAll("[data-cvid]").forEach(function(el){
       el.addEventListener("click", function(){ closeSheet(); startCall(el.dataset.cvid, "video"); });
     });
-  }, "Nadie coincide con esa búsqueda. La persona necesita tener cuenta en saysup.");
+  }, "Nadie coincide con esa búsqueda. La persona necesita tener cuenta en Yo!Up.");
 }
 
 function openPreviewChat(){
@@ -3664,7 +3664,7 @@ function sendText(input){
 function sendMedia(type, dataUrl, duration){
   if (dataUrl.length > MEDIA_LIMIT){
     toast("No se pudo enviar " + (type === "image" ? "la foto" : "la nota de voz") +
-      ": pesa demasiado para el límite de saysup (máximo aproximado de 700 KB por archivo). Prueba con una más corta o más pequeña.");
+      ": pesa demasiado para el límite de Yo!Up (máximo aproximado de 700 KB por archivo). Prueba con una más corta o más pequeña.");
     return;
   }
   pushMessage({ type: type, text: null, media: dataUrl, duration: duration },
@@ -3748,7 +3748,7 @@ function compressImage(file, limit){
         var dataUrl = canvas.toDataURL("image/jpeg", a.q);
         if (dataUrl.length <= limit){ resolve(dataUrl); return; }
       }
-      reject(new Error("aun comprimida pasa el límite de saysup (máximo aproximado de " +
+      reject(new Error("aun comprimida pasa el límite de Yo!Up (máximo aproximado de " +
         (limit <= AVATAR_LIMIT ? "150 KB para la foto de perfil" : "700 KB por foto") + "). Prueba con otra imagen."));
     };
     img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("no se pudo leer esa imagen en este dispositivo.")); };
@@ -3905,7 +3905,7 @@ function openStatusComposer(){
     var reader = new FileReader();
     reader.onload = function(){
       if (reader.result.length > MEDIA_LIMIT){
-        toast("No se pudo adjuntar la música: el archivo pasa el límite de saysup (máximo aproximado de 700 KB). Prueba con un clip más corto.");
+        toast("No se pudo adjuntar la música: el archivo pasa el límite de Yo!Up (máximo aproximado de 700 KB). Prueba con un clip más corto.");
         return;
       }
       audioData = reader.result;
@@ -3929,7 +3929,7 @@ function openStatusComposer(){
 function publishStatus(type, text, media){
   if (previewBlock("publicar tu estado")) return;
   if (media && media.length > MEDIA_LIMIT){
-    toast("No se pudo publicar el estado: el archivo pasa el límite de saysup (máximo aproximado de 700 KB).");
+    toast("No se pudo publicar el estado: el archivo pasa el límite de Yo!Up (máximo aproximado de 700 KB).");
     return;
   }
   db.collection("saysage_statuses").add({
@@ -4055,7 +4055,7 @@ function themeSubText(){
 }
 function notifStatusText(){
   if (!notifSupported())
-    return "Este navegador no las permite aquí. En iPad, añade saysup a la pantalla de inicio.";
+    return "Este navegador no las permite aquí. En iPad, añade Yo!Up a la pantalla de inicio.";
   if (Notification.permission === "denied")
     return "Bloqueadas para este sitio: actívalas en los ajustes del navegador.";
   if (notifEnabled()) return "Activadas: aviso del sistema y banner en la app.";
@@ -4106,10 +4106,10 @@ function openSettings(){
         '<div class="set-item" style="cursor:default">' + icon("music") +
           '<span class="t">Sonido y vibración<small>Un sonido corto y vibración al llegar mensajes o llamadas</small></span>' +
           '<button class="switch' + (notifSoundOn() ? " on" : "") + '" id="set-notif-sound" aria-label="Activar o apagar sonido y vibración"></button></div>' +
-        '<p style="color:var(--muted);line-height:1.55;margin:2px 4px 4px;font-size:14px">En iPad, para que los avisos del sistema funcionen bien añade saysup a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí. Con la app totalmente cerrada no llegan avisos: para eso haría falta un servidor de notificaciones.</p></div>' +
+        '<p style="color:var(--muted);line-height:1.55;margin:2px 4px 4px;font-size:14px">En iPad, para que los avisos del sistema funcionen bien añade Yo!Up a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí. Con la app totalmente cerrada no llegan avisos: para eso haría falta un servidor de notificaciones.</p></div>' +
       '<div class="set-group"><div class="g-label">Para ti</div>' +
         '<button class="set-item" id="set-ideas">' + icon("bulb") +
-          '<span class="t">Ideas para saysup<small>Toca las que quieras y quedan marcadas</small></span>' + icon("chevR", "chev") + "</button></div>" +
+          '<span class="t">Ideas para Yo!Up<small>Toca las que quieras y quedan marcadas</small></span>' + icon("chevR", "chev") + "</button></div>" +
       '<div class="set-group">' +
         '<button class="set-item" id="set-logout">' + icon("logout") +
           '<span class="t">' + (state.preview ? "Salir de la vista previa" : "Cerrar sesión") +
@@ -4153,7 +4153,7 @@ function openSettings(){
       return;
     }
     if (!notifSupported()){
-      toast("Este navegador no permite notificaciones web. En iPad añade saysup a la pantalla de inicio y ábrela desde ahí.");
+      toast("Este navegador no permite notificaciones web. En iPad añade Yo!Up a la pantalla de inicio y ábrela desde ahí.");
       return;
     }
     if (Notification.permission === "denied"){
@@ -4208,8 +4208,8 @@ function refreshSettingsProfile(overlay){
 }
 
 var IDEAS = [
-  { id: "programados", t: "Mensajes programados", s: "Escribir ahora y que saysup lo envíe a la hora que elijas." },
-  { id: "stickers", t: "Stickers de saysup", s: "Pegatinas propias para mandar en los chats." },
+  { id: "programados", t: "Mensajes programados", s: "Escribir ahora y que Yo!Up lo envíe a la hora que elijas." },
+  { id: "stickers", t: "Stickers de Yo!Up", s: "Pegatinas propias para mandar en los chats." },
   { id: "voz-texto", t: "Notas de voz a texto", s: "Leer lo que dice una nota de voz sin escucharla." },
   { id: "no-molestar", t: "Modo no molestar", s: "Silenciar llamadas y avisos en un horario, por ejemplo al dormir." },
   { id: "llamadas-grupo", t: "Llamadas de grupo", s: "Llamar a varias personas a la vez, por voz o video." },
@@ -4220,7 +4220,7 @@ var IDEAS = [
 function openIdeas(){
   var votes = state.prefs.ideaVotes || {};
   var sheet = openSheet(
-    "<h2>Ideas para saysup</h2>" +
+    "<h2>Ideas para Yo!Up</h2>" +
     '<p style="color:var(--muted);line-height:1.55;margin:0 4px 16px">Toca las ideas que quieras. Quedan marcadas en este dispositivo para pedirlas cuando quieras.</p>' +
     IDEAS.map(function(idea){
       var on = !!votes[idea.id];
@@ -4278,7 +4278,7 @@ function openEditProfile(settingsOverlay){
     var bio = sheet.querySelector("#ep-bio").value.trim();
     if (!name){ toast("No se pudo guardar tu perfil: el nombre no puede quedar vacío."); return; }
     if (newAvatar && newAvatar.length > AVATAR_LIMIT){
-      toast("No se pudo guardar tu perfil: la foto pasa el límite de saysup (máximo aproximado de 150 KB).");
+      toast("No se pudo guardar tu perfil: la foto pasa el límite de Yo!Up (máximo aproximado de 150 KB).");
       return;
     }
     db.collection("saysage_users").doc(state.user.uid).update({
@@ -4301,7 +4301,7 @@ function openDevices(){
       '<div class="kv"><b>Cuenta</b><span>@' + esc(state.profile.username) + "</span></div>" +
       '<div class="kv"><b>Correo</b><span>' + esc(linkedEmailText()) + "</span></div>" +
     "</div>" +
-    '<p style="color:var(--muted);line-height:1.55;margin:0 4px 16px">saysup muestra solo este dispositivo, porque es la única sesión que esta app puede ver con seguridad. Si entraste en otro lugar, cierra sesión allí.</p>' +
+    '<p style="color:var(--muted);line-height:1.55;margin:0 4px 16px">Yo!Up muestra solo este dispositivo, porque es la única sesión que esta app puede ver con seguridad. Si entraste en otro lugar, cierra sesión allí.</p>' +
     '<button class="btn-primary" id="dev-logout">Cerrar sesión en este dispositivo</button>'
   );
   sheet.querySelector("#dev-logout").addEventListener("click", function(){
@@ -4462,7 +4462,7 @@ function incomingListenError(err, uid){
   var changed = callListen.error !== msg;
   callListen.state = "error"; callListen.error = msg;
   paintCallListenStatus();
-  if (changed) toast(msg + " Saysup seguirá revisando cada pocos segundos.");
+  if (changed) toast(msg + " Yo!Up seguirá revisando cada pocos segundos.");
   /* Reintentar el listener; el sondeo sigue mientras tanto */
   clearTimeout(incomingRetryTimer);
   incomingRetryTimer = setTimeout(function(){
@@ -4548,7 +4548,7 @@ function getMedia(type, ctx){
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
     return Promise.reject(new Error("este navegador no permite usar " +
       (type === "video" ? "la cámara y el micrófono" : "el micrófono") +
-      " aquí. Abre saysup en Safari o Chrome con https."));
+      " aquí. Abre Yo!Up en Safari o Chrome con https."));
   return navigator.mediaDevices.getUserMedia(mediaConstraints(type)).catch(function(err){
     if (type !== "video") throw new Error(mediaErrorEs(type, err));
     if (err && (err.name === "NotAllowedError" || err.name === "SecurityError"))
@@ -4834,7 +4834,7 @@ function startCall(otherId, type){
     ctx.ringTimer = setTimeout(function(){
       if (callCtx === ctx && !ctx.answered && !ctx.finishing){
         updateCallStatus(ctx, "missed");
-        toast(other.displayName + " no contestó. Si no le sonó, que abra saysup y revise que entró con su cuenta.");
+        toast(other.displayName + " no contestó. Si no le sonó, que abra Yo!Up y revise que entró con su cuenta.");
         finishCallSoon(ctx, "Sin respuesta", 1600);
       }
     }, RING_TIMEOUT_MS);
