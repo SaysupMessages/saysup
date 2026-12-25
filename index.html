@@ -86,6 +86,10 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .btn-accent:active{background:var(--accent-dark);}
   .auth-switch{text-align:center;margin-top:18px;color:var(--muted);font-size:15px;}
   .auth-switch button{color:var(--accent-dark);font-weight:700;padding:8px 6px;}
+  .auth-choice{width:100%;display:flex;align-items:center;gap:12px;background:var(--field);
+    border-radius:18px;padding:13px 16px;margin-bottom:14px;text-align:left;font-weight:600;font-size:15.5px;min-height:52px;}
+  .auth-choice:active{background:var(--pale);}
+  .auth-choice .pick-check{flex:none;}
   .notice{background:var(--warn-pale);color:var(--warn-ink);border-radius:20px;padding:14px 16px;
     font-size:14.5px;line-height:1.5;margin-bottom:16px;}
   .notice strong{display:block;margin-bottom:2px;}
@@ -386,18 +390,18 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .avatar-edit .cam svg{width:18px;height:18px;}
   @media (max-width:600px){
     .auth{padding-top:8px;}
-    .auth-logo{width:48px;height:48px;border-radius:17px;margin-bottom:8px;}
-    .auth-logo svg{width:26px;height:26px;}
+    .auth-logo{display:none;}
     .auth h1{font-size:28px;}
     .auth h1.wordmark{font-size:35px;}
     .auth .sub{margin:4px 0 10px;font-size:14px;}
-    .notice{padding:10px 12px;font-size:13px;margin-bottom:10px;}
+    .notice{padding:9px 12px;font-size:13px;margin-bottom:10px;}
     .card{padding:14px;}
     .field{margin-bottom:8px;}
     .field label{margin-bottom:5px;}
     .field input,.field textarea{min-height:46px;padding:10px 14px;}
     .btn-primary{min-height:50px;padding:12px;}
-    .auth-switch{margin-top:6px;}
+    .auth-switch{margin-top:2px;}
+    .auth-switch button{min-height:36px;padding:5px 6px;}
   }
   /* Teléfono: una columna, barra inferior como las imágenes */
   @media (max-width:759px){
@@ -434,9 +438,11 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
    dryve_* y saysup solo lee saysage_* (prefijo interno de las
    colecciones, se conserva para no romper reglas ni datos).
    Así dryve no ve a los usuarios de saysup ni saysup a los de dryve.
-   El inicio de sesión (Auth) sí es compartido: el mismo correo y
-   contraseña entran en ambas apps, pero cada una crea y muestra
-   su propio perfil por separado.
+   El inicio de sesión (Auth) sí es compartido, pero cada app crea y
+   muestra su propio perfil por separado. El correo es opcional estilo
+   reeds: quien elige «Prefiero no vincular mi correo» entra solo con
+   @usuario y contraseña, y por dentro Firebase usa un correo interno
+   derivado del @usuario que nunca se muestra en la interfaz.
    ============================================================ */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyAGW4T70iuig7Wjv9jRdQSAFCVIP1ECEFw",
@@ -457,6 +463,7 @@ var db = null, auth = null, firebaseReady = false;
 
 var state = {
   user: null, profile: null, tab: "chats", authMode: "login",
+  registerNoEmail: false, loginWithUsername: false,
   conversations: [], statuses: [], calls: [], usersCache: {},
   chatId: null, messages: [], searchQ: "", chatFilter: "all", replyTo: null, editingId: null, unsubs: [], chatUnsub: null, preview: false,
   typingTimer: null, prefs: loadPrefs()
@@ -625,10 +632,10 @@ function firebaseErrorEs(op, err){
   var code = (err && err.code) || "";
   var map = {
     "auth/invalid-email": "ese correo no se ve válido.",
-    "auth/user-not-found": "no existe una cuenta con ese correo.",
+    "auth/user-not-found": "no existe una cuenta con ese usuario o correo.",
     "auth/wrong-password": "la contraseña no es correcta.",
-    "auth/invalid-credential": "el correo o la contraseña no son correctos.",
-    "auth/email-already-in-use": "ya hay una cuenta con ese correo. Inicia sesión.",
+    "auth/invalid-credential": "el usuario o la contraseña no son correctos.",
+    "auth/email-already-in-use": "ya hay una cuenta con ese correo. Inicia sesión o usa otro correo.",
     "auth/weak-password": "la contraseña es muy corta: usa al menos 6 caracteres.",
     "auth/too-many-requests": "demasiados intentos seguidos. Espera un momento y vuelve a intentar.",
     "auth/network-request-failed": "no hay conexión a internet en este momento.",
@@ -740,24 +747,38 @@ function renderAuth(){
     : "";
   var form = "";
   if (mode === "register"){
+    var noEmail = state.registerNoEmail;
     form =
       '<div class="field"><label for="f-name">Tu nombre</label><input id="f-name" autocomplete="name" maxlength="50" placeholder="Cómo te verán los demás" /></div>' +
-      '<div class="field"><label for="f-user">@usuario</label><input id="f-user" autocomplete="username" maxlength="24" placeholder="ejemplo: emir" /><div class="hint">Solo minúsculas, números, puntos y guiones bajos. De 3 a 24 caracteres y único para ti.</div></div>' +
-      '<div class="field"><label for="f-email">Correo</label><input id="f-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" /></div>' +
+      '<div class="field"><label for="f-user">@usuario</label><input id="f-user" autocomplete="username" maxlength="24" placeholder="ejemplo: emir" /><div class="hint">Solo minúsculas, números, puntos y guiones bajos. De 3 a 24 caracteres y único para ti. Si no vinculas correo, entrarás con este usuario; si vinculas uno, entrarás con tu correo.</div></div>' +
       '<div class="field"><label for="f-pass">Contraseña</label><input id="f-pass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" /></div>' +
+      (noEmail
+        ? '<div class="notice"><strong>Sin correo vinculado</strong>Entrarás solo con tu @usuario y tu contraseña. Ojo: sin correo no se puede recuperar la contraseña si la olvidas, así que guárdala bien.</div>'
+        : '<div class="field"><label for="f-email">Correo (opcional)</label><input id="f-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" /><div class="hint">Si lo vinculas, entrarás con este correo y podrás recuperar tu contraseña si la olvidas. Si prefieres entrar solo con tu @usuario, toca la opción de abajo.</div></div>') +
+      '<button class="auth-choice" id="toggle-no-email" aria-pressed="' + noEmail + '">' +
+        '<span class="pick-check' + (noEmail ? " on" : "") + '">' + (noEmail ? icon("check") : "") + "</span>" +
+        "<span>Prefiero no vincular mi correo</span></button>" +
       '<button class="btn-primary" id="auth-submit">Crear mi cuenta</button>' +
       '<div class="auth-switch">¿Ya tienes cuenta? <button id="to-login">Inicia sesión</button></div>';
   } else if (mode === "reset"){
     form =
-      '<div class="field"><label for="f-email">Correo de tu cuenta</label><input id="f-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" /><div class="hint">Te enviaremos un enlace para crear una contraseña nueva.</div></div>' +
+      '<div class="field"><label for="f-email">Correo vinculado a tu cuenta</label><input id="f-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" /><div class="hint">Esto solo funciona si vinculaste un correo al crear tu cuenta: te enviaremos un enlace para crear una contraseña nueva. Si entras solo con @usuario, sin correo no hay forma de recuperar la contraseña.</div></div>' +
       '<button class="btn-primary" id="auth-submit">Enviar enlace de recuperación</button>' +
       '<div class="auth-switch"><button id="to-login">Volver a iniciar sesión</button></div>';
-  } else {
+  } else if (state.loginWithUsername){
     form =
-      '<div class="field"><label for="f-email">Correo</label><input id="f-email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" /></div>' +
+      '<div class="field"><label for="f-login">@usuario</label><input id="f-login" autocomplete="username" maxlength="24" placeholder="ejemplo: emir" /><div class="hint">Para cuentas sin correo vinculado: entra solo con tu usuario y tu contraseña.</div></div>' +
       '<div class="field"><label for="f-pass">Contraseña</label><input id="f-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña" /></div>' +
       '<button class="btn-primary" id="auth-submit">Entrar</button>' +
-      '<div class="auth-switch"><button id="to-reset">Olvidé mi contraseña</button></div>' +
+      '<div class="auth-switch"><button id="to-email-login">Tengo un correo vinculado, usar correo</button></div>' +
+      '<div class="auth-switch">¿Todavía no tienes cuenta? <button id="to-register">Créala aquí</button></div>';
+  } else {
+    form =
+      '<div class="field"><label for="f-login">Correo o @usuario</label><input id="f-login" autocomplete="username" placeholder="tucorreo@ejemplo.com o tuusuario" /><div class="hint">Si vinculaste un correo, entra con tu correo; si no vinculaste ninguno, entra con tu @usuario.</div></div>' +
+      '<div class="field"><label for="f-pass">Contraseña</label><input id="f-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña" /></div>' +
+      '<button class="btn-primary" id="auth-submit">Entrar</button>' +
+      '<div class="auth-switch"><button id="to-user-login">No tengo un correo vinculado, usar nombre de usuario</button></div>' +
+      '<div class="auth-switch"><button id="to-reset">Olvidé mi contraseña (solo cuentas con correo)</button></div>' +
       '<div class="auth-switch">¿Todavía no tienes cuenta? <button id="to-register">Créala aquí</button></div>';
   }
   app.innerHTML =
@@ -781,56 +802,161 @@ function renderAuth(){
   });
   var bind = function(id, m){ var el = document.getElementById(id); if (el) el.addEventListener("click", function(){ state.authMode = m; renderAuth(); }); };
   bind("to-login", "login"); bind("to-register", "register"); bind("to-reset", "reset");
+  var toggleNoEmail = document.getElementById("toggle-no-email");
+  if (toggleNoEmail) toggleNoEmail.addEventListener("click", function(){
+    /* Conserva lo ya escrito al mostrar u ocultar el campo de correo */
+    var keep = { name: val("f-name"), user: val("f-user"), pass: val("f-pass"), email: val("f-email") };
+    state.registerNoEmail = !state.registerNoEmail;
+    renderAuth();
+    var setVal = function(id, v){ var el = document.getElementById(id); if (el && v) el.value = v; };
+    setVal("f-name", keep.name); setVal("f-user", keep.user); setVal("f-pass", keep.pass); setVal("f-email", keep.email);
+  });
+  var switchLoginKind = function(withUsername){
+    var keepId = val("f-login"), keepPass = val("f-pass");
+    state.loginWithUsername = withUsername;
+    renderAuth();
+    var idEl = document.getElementById("f-login"), passEl = document.getElementById("f-pass");
+    if (idEl && keepId && !looksLikeEmail(keepId)) idEl.value = keepId;
+    if (passEl && keepPass) passEl.value = keepPass;
+  };
+  var toUserLogin = document.getElementById("to-user-login");
+  if (toUserLogin) toUserLogin.addEventListener("click", function(){ switchLoginKind(true); });
+  var toEmailLogin = document.getElementById("to-email-login");
+  if (toEmailLogin) toEmailLogin.addEventListener("click", function(){ switchLoginKind(false); });
 }
 function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
 function validUsername(u){ return /^[a-z0-9._]{3,24}$/.test(u); }
+function cleanUsername(raw){ return String(raw || "").trim().replace(/^@+/, "").toLowerCase(); }
+function looksLikeEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+/* Correo interno para cuentas sin correo vinculado: se deriva del
+   @usuario, nunca se muestra y nadie tiene que escribirlo. Los
+   usuarios con puntos o guiones bajos al borde se codifican en
+   hexadecimal para que el correo interno siempre sea válido y único. */
+function internalEmailFor(username){
+  if (/^[a-z0-9][a-z0-9_]*[a-z0-9]$/.test(username) || /^[a-z0-9]{3}$/.test(username))
+    return username + "@saysup.internal";
+  var hex = "";
+  for (var i = 0; i < username.length; i++)
+    hex += ("0" + username.charCodeAt(i).toString(16)).slice(-2);
+  return "x-" + hex + "@saysup.internal";
+}
+function isInternalEmail(email){
+  return typeof email === "string" && /@saysup\.internal$/i.test(email);
+}
+function linkedEmailText(){
+  if (state.preview) return "Sin conectar todavía";
+  var email = state.user && state.user.email;
+  return (email && !isInternalEmail(email)) ? email : "Sin correo vinculado";
+}
 
 function handleAuthSubmit(){
   var mode = state.authMode;
   var op = mode === "register" ? "crear tu cuenta" : mode === "reset" ? "enviar el correo de recuperación" : "iniciar sesión";
   if (!requireFirebase(op)) return;
-  var email = val("f-email"), pass = val("f-pass");
   var btn = document.getElementById("auth-submit");
-  if (!email){ toast("No se pudo " + op + ": escribe tu correo."); return; }
-  btn.disabled = true; btn.textContent = "Un momento…";
-  var done = function(){ btn.disabled = false; renderAuth(); };
+  var btnLabel = btn ? btn.textContent : "";
+  var busy = function(){ if (btn){ btn.disabled = true; btn.textContent = "Un momento\u2026"; } };
+  var done = function(){ if (btn){ btn.disabled = false; btn.textContent = btnLabel; } };
+  var pass = val("f-pass");
 
   if (mode === "reset"){
-    auth.sendPasswordResetEmail(email).then(function(){
+    var resetEmail = val("f-email");
+    if (!looksLikeEmail(resetEmail) || isInternalEmail(resetEmail)){
+      toast("No se pudo " + op + ": escribe el correo que vinculaste a tu cuenta. Si tu cuenta no tiene correo vinculado, no se puede recuperar la contraseña.");
+      return;
+    }
+    busy();
+    auth.sendPasswordResetEmail(resetEmail).then(function(){
       state.authMode = "login"; renderAuth();
-      toast("Listo: te enviamos un enlace a " + email + " para crear una contraseña nueva.");
+      toast("Listo: te enviamos un enlace a " + resetEmail + " para crear una contraseña nueva.");
     }).catch(function(err){ done(); toast(firebaseErrorEs(op, err)); });
     return;
   }
-  if (!pass){ btn.disabled = false; renderAuth(); toast("No se pudo " + op + ": escribe tu contraseña."); return; }
+  if (!pass){ toast("No se pudo " + op + ": escribe tu contraseña."); return; }
 
   if (mode === "login"){
-    auth.signInWithEmailAndPassword(email, pass).catch(function(err){
+    var loginId = val("f-login");
+    if (!loginId){
+      toast("No se pudo iniciar sesión: escribe tu " +
+        (state.loginWithUsername ? "@usuario." : "correo o tu @usuario."));
+      return;
+    }
+    var loginEmail;
+    if (!state.loginWithUsername && looksLikeEmail(loginId)){
+      /* Cuenta heredada o con correo vinculado: entra con su correo */
+      loginEmail = loginId;
+    } else {
+      var loginUser = cleanUsername(loginId);
+      if (!validUsername(loginUser)){
+        toast("No se pudo iniciar sesión: revisa tu @usuario (de 3 a 24 caracteres, minúsculas, números, puntos y guiones bajos), o escribe tu correo completo si vinculaste uno.");
+        return;
+      }
+      loginEmail = internalEmailFor(loginUser);
+    }
+    busy();
+    auth.signInWithEmailAndPassword(loginEmail, pass).catch(function(err){
       done(); toast(firebaseErrorEs(op, err));
     });
     return;
   }
-  /* Registro */
-  var name = val("f-name"), username = val("f-user").toLowerCase();
-  if (!name){ done(); toast("No se pudo crear tu cuenta: escribe tu nombre."); return; }
+
+  /* Registro: nombre, @usuario y contraseña; correo solo si quiere vincularlo */
+  var name = val("f-name"), username = cleanUsername(val("f-user"));
+  if (!name){ toast("No se pudo crear tu cuenta: escribe tu nombre."); return; }
   if (!validUsername(username)){
-    done();
     toast("No se pudo crear tu cuenta: el @usuario debe tener de 3 a 24 caracteres, solo minúsculas, números, puntos y guiones bajos.");
     return;
   }
-  auth.createUserWithEmailAndPassword(email, pass).then(function(cred){
+  if (pass.length < 6){
+    toast("No se pudo crear tu cuenta: la contraseña es muy corta, usa al menos 6 caracteres.");
+    return;
+  }
+  var registerEmail;
+  if (state.registerNoEmail){
+    registerEmail = internalEmailFor(username);
+  } else {
+    var typedEmail = val("f-email");
+    if (!typedEmail){
+      toast("No se pudo crear tu cuenta: escribe un correo para vincularlo, o toca \u00abPrefiero no vincular mi correo\u00bb para entrar solo con tu @usuario.");
+      return;
+    }
+    if (!looksLikeEmail(typedEmail) || isInternalEmail(typedEmail)){
+      toast("No se pudo crear tu cuenta: ese correo no se ve válido. Revísalo, o toca \u00abPrefiero no vincular mi correo\u00bb.");
+      return;
+    }
+    registerEmail = typedEmail;
+  }
+  busy();
+  /* Si el @usuario ya existe, avisar antes de crear la cuenta de Auth */
+  db.collection("saysage_usernames").doc(username).get().then(function(snap){
+    if (snap.exists) throw { code: "username-taken-early" };
+  }).catch(function(err){
+    if (err && err.code === "username-taken-early") throw err;
+    /* Si las reglas no dejan leerlo sin sesión, se sigue y claimProfile decide */
+  }).then(function(){
+    return auth.createUserWithEmailAndPassword(registerEmail, pass);
+  }).then(function(cred){
     return claimProfile(cred.user.uid, name, username);
   }).then(function(){
     toast("¡Cuenta creada! Bienvenido a saysup, " + name + ".");
     /* onAuthStateChanged / loadProfileAndStart se encargan; si el perfil ya existe, recargar */
     if (auth.currentUser) loadProfileAndStart(auth.currentUser);
   }).catch(function(err){
+    if (err && err.code === "username-taken-early"){
+      done();
+      toast("No se pudo crear tu cuenta: el @usuario @" + username + " ya lo tiene otra persona. Elige otro.");
+      return;
+    }
     if (err && err.code === "username-taken" && auth.currentUser){
       renderFinishProfile(auth.currentUser);
       toast("Tu cuenta se creó, pero el @usuario @" + username + " ya lo tiene otra persona. Elige otro para terminar tu perfil.");
       return;
     }
     done();
+    if (err && err.code === "auth/email-already-in-use" && isInternalEmail(registerEmail)){
+      toast("No se pudo crear tu cuenta: el @usuario @" + username + " ya está en uso. Si es tuyo, inicia sesión con tu usuario y tu contraseña.");
+      return;
+    }
     toast(firebaseErrorEs(op, err));
   });
 }
@@ -865,7 +991,14 @@ function renderFinishProfile(user){
     var name = val("f-name"), username = val("f-user").toLowerCase();
     if (!name){ toast("No se pudo terminar tu perfil: escribe tu nombre."); return; }
     if (!validUsername(username)){ toast("No se pudo terminar tu perfil: revisa el @usuario (3 a 24 caracteres, minúsculas, números, puntos y guiones bajos)."); return; }
-    claimProfile(user.uid, name, username).then(function(){
+    /* Cuenta sin correo vinculado: el correo interno sigue al @usuario
+       elegido, para que pueda entrar con ese usuario y su contraseña. */
+    var alignInternal = (isInternalEmail(user.email) && internalEmailFor(username) !== user.email)
+      ? user.updateEmail(internalEmailFor(username))
+      : Promise.resolve();
+    alignInternal.then(function(){
+      return claimProfile(user.uid, name, username);
+    }).then(function(){
       loadProfileAndStart(user);
     }).catch(function(err){
       if (err && err.code === "username-taken") toast("No se pudo terminar tu perfil: el @usuario @" + username + " ya lo tiene otra persona.");
@@ -3076,7 +3209,7 @@ function openSettings(){
       '<div class="set-group">' +
         '<button class="set-item" id="set-logout">' + icon("logout") +
           '<span class="t">' + (state.preview ? "Salir de la vista previa" : "Cerrar sesión") +
-          "<small>" + esc(state.preview ? "Volver a la pantalla de inicio" : (state.user.email || "")) + "</small></span></button>" +
+          "<small>" + esc(state.preview ? "Volver a la pantalla de inicio" : ("@" + (state.profile.username || ""))) + "</small></span></button>" +
       "</div>" +
     "</div>";
   app.appendChild(overlay);
@@ -3219,7 +3352,7 @@ function openDevices(){
     '<div class="card" style="margin-bottom:14px">' +
       '<div class="kv"><b>' + device + '</b><span>Sesión actual</span></div>' +
       '<div class="kv"><b>Cuenta</b><span>@' + esc(state.profile.username) + "</span></div>" +
-      '<div class="kv"><b>Correo</b><span>' + esc(state.preview ? "Sin conectar todavía" : (state.user.email || "")) + "</span></div>" +
+      '<div class="kv"><b>Correo</b><span>' + esc(linkedEmailText()) + "</span></div>" +
     "</div>" +
     '<p style="color:var(--muted);line-height:1.55;margin:0 4px 16px">saysup muestra solo este dispositivo, porque es la única sesión que esta app puede ver con seguridad. Si entraste en otro lugar, cierra sesión allí.</p>' +
     '<button class="btn-primary" id="dev-logout">Cerrar sesión en este dispositivo</button>'
@@ -3240,7 +3373,14 @@ function openPrivacy(){
     '<div class="set-item" style="cursor:default">' + icon("checks") +
       '<span class="t">Confirmaciones de lectura<small>El doble check verde cuando lees un mensaje. Si lo apagas, tampoco verás el de los demás en tus chats</small></span>' +
       '<button class="switch' + (p.privacyReadReceipts !== false ? " on" : "") + '" id="pv-receipts" aria-label="Confirmaciones de lectura"></button></div>' +
-    '<p style="color:var(--muted);line-height:1.55;margin:6px 4px 0">Tu @usuario es <b>@' + esc(p.username) + "</b>. Cualquiera con cuenta puede buscarte por ese usuario para escribirte o llamarte.</p>"
+    '<p style="color:var(--muted);line-height:1.55;margin:6px 4px 0">Tu @usuario es <b>@' + esc(p.username) + "</b>. Cualquiera con cuenta puede buscarte por ese usuario para escribirte o llamarte.</p>" +
+    '<p style="color:var(--muted);line-height:1.55;margin:10px 4px 0">' +
+      (state.preview
+        ? "En la vista previa no hay cuenta ni correo vinculado."
+        : (linkedEmailText() === "Sin correo vinculado"
+          ? "No tienes un correo vinculado: entras solo con tu @usuario y tu contraseña. Sin correo no se puede recuperar la contraseña si la olvidas."
+          : "Correo vinculado: <b>" + esc(linkedEmailText()) + "</b>. Sirve para recuperar tu contraseña si la olvidas.")) +
+    "</p>"
   );
   var wire = function(id, field, label){
     var el = sheet.querySelector(id);
