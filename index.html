@@ -18,7 +18,7 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
 <meta name="description" content="Yo!Up es una app de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://saysupmessages.github.io/saysup/" />
-<meta name="theme-color" content="#e2ebdd" />
+<meta name="theme-color" content="#c4f4d8" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -35,25 +35,26 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Yo!Up","url":"https://saysupmessages.github.io/saysup/","applicationCategory":"CommunicationApplication","operatingSystem":"Web","description":"App de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video."}</script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* Paleta tomada del logo: menta del fondo y verde vivo del círculo */
   :root{
-    --bg:#dce8d4; --screen:#ffffff; --pale:#e2ebdd; --pale2:#d3e2c9; --pale3:#eef4ea;
-    --accent:#4c9a5f; --accent-dark:#2e6b3e; --logo:#000000; --ink:#101613; --muted:#6f7a70; --line:#e6eee2;
-    --danger:#b3261e; --danger-bg:#c62f27; --danger-pale:#f6dedb; --warn-pale:#e2ebdd; --warn-ink:#2e6b3e;
-    --field:#ffffff; --pressed:#c2d8b6; --checks:#8aa58d; --wave:#7fa383; --switch-off:#cfdcc9;
-    --seg-active:#ffffff; --day-ink:#43544a; --toast-bg:#14201a; --toast-ink:#ffffff;
-    --inverse-bg:#14201a; --inverse-ink:#ffffff; --ring-seen:#c4d6c7; --pick-border:#b9cfbd;
-    --scrim:rgba(20,32,26,.38); --on-accent:#ffffff; --bubble-mine:#d3e2c9; --quote-bg:rgba(255,255,255,.6); --poll-fill:#c2d8b6;
+    --bg:#a9e9c5; --screen:#ffffff; --pale:#c4f4d8; --pale2:#8feab6; --pale3:#e0fbe9;
+    --accent:#0da35e; --accent-pressed:#087a45; --accent-dark:#067647; --logo:#000000; --ink:#0b1f14; --muted:#4c6a58; --line:#c9eed8;
+    --danger:#b3261e; --danger-bg:#c62f27; --danger-pale:#f6dedb; --warn-pale:#c4f4d8; --warn-ink:#05603a;
+    --field:#ffffff; --pressed:#63df9c; --checks:#4da373; --wave:#25a866; --switch-off:#b9ecd0;
+    --seg-active:#ffffff; --day-ink:#05603a; --toast-bg:#07351f; --toast-ink:#ffffff;
+    --inverse-bg:#07351f; --inverse-ink:#ffffff; --ring-seen:#9fe3bc; --pick-border:#5ed39a;
+    --scrim:rgba(7,53,31,.38); --on-accent:#ffffff; --bubble-mine:#7fe9ae; --bubble-meta:#2c5c40; --quote-bg:rgba(255,255,255,.55); --poll-fill:#63df9c;
     --radius:26px; --chat-font:16px; --chat-bg:#ffffff;
     color-scheme:light;
   }
   :root[data-theme="dark"]{
-    --bg:#060a07; --screen:#0f1711; --pale:#1d2b1f; --pale2:#2b422e; --pale3:#162118;
-    --accent:#62b877; --accent-dark:#a8dcb2; --logo:#ffffff; --ink:#eef5ef; --muted:#a3b5a7; --line:#243327;
-    --danger:#f08a82; --danger-bg:#c62f27; --danger-pale:#3a2320; --warn-pale:#1d2b21; --warn-ink:#8fd6a8;
-    --field:#223529; --pressed:#38573d; --checks:#7d927f; --wave:#5f8268; --switch-off:#3a4d3f;
-    --seg-active:#2c4a36; --day-ink:#c7d8ca; --toast-bg:#e8f3ea; --toast-ink:#14201a;
-    --inverse-bg:#eef5ef; --inverse-ink:#14201a; --ring-seen:#3a4d3f; --pick-border:#43584a;
-    --scrim:rgba(0,0,0,.55); --on-accent:#ffffff; --chat-bg:#0f1711; --bubble-mine:#2b422e; --quote-bg:rgba(0,0,0,.28); --poll-fill:#38573d;
+    --bg:#04120a; --screen:#0a1a10; --pale:#123524; --pale2:#1d5c38; --pale3:#0f2a1a;
+    --accent:#0da35e; --accent-pressed:#087a45; --accent-dark:#5eeaa5; --logo:#ffffff; --ink:#eafff2; --muted:#a9cbb4; --line:#1c3d29;
+    --danger:#f08a82; --danger-bg:#c62f27; --danger-pale:#3a2320; --warn-pale:#123524; --warn-ink:#5eeaa5;
+    --field:#173d27; --pressed:#256b45; --checks:#5eeaa5; --wave:#3fae74; --switch-off:#24543a;
+    --seg-active:#1d5c38; --day-ink:#a7f3c9; --toast-bg:#e0fbe9; --toast-ink:#07351f;
+    --inverse-bg:#e0fbe9; --inverse-ink:#07351f; --ring-seen:#24543a; --pick-border:#2f7d52;
+    --scrim:rgba(0,0,0,.55); --on-accent:#ffffff; --chat-bg:#0a1a10; --bubble-mine:#175c36; --bubble-meta:#a9cbb4; --quote-bg:rgba(0,0,0,.28); --poll-fill:#256b45;
     color-scheme:dark;
   }
   html,body{height:100%;}
@@ -83,21 +84,23 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .field input,.field textarea{width:100%;background:var(--field);border:2px solid transparent;border-radius:18px;
     padding:14px 16px;font-size:16px;min-height:52px;}
   .field textarea{min-height:84px;resize:vertical;}
-  .field input:focus,.field textarea:focus{border-color:var(--pale2);}
+  .field input:focus,.field textarea:focus{border-color:var(--accent);}
   .field .hint{font-size:13px;color:var(--muted);margin:6px 4px 0;}
-  .btn-primary{width:100%;background:var(--pale2);color:var(--accent-dark);font-weight:700;font-size:17px;
+  .btn-primary{width:100%;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:17px;
     border-radius:20px;padding:15px;min-height:56px;}
-  .btn-primary:active{background:var(--pressed);}
+  .btn-primary:active{background:var(--accent-pressed);}
   .btn-primary:disabled{opacity:.55;cursor:default;}
   .btn-accent{background:var(--accent);color:var(--on-accent);}
   .btn-danger{background:var(--danger-bg);color:#ffffff;}
   .btn-danger:active{background:var(--danger);}
   .confirm-actions{display:flex;gap:10px;margin-top:20px;}
   .confirm-actions .btn-primary{flex:1;}
+  .confirm-actions #confirm-cancel{background:var(--pale);color:var(--ink);}
+  .confirm-actions #confirm-cancel:active{background:var(--pale2);}
   .unblock-btn{flex:none;background:var(--pale2);color:var(--accent-dark);font-weight:700;
     border-radius:999px;padding:9px 16px;min-height:40px;font-size:14.5px;}
   .unblock-btn:active{background:var(--pressed);}
-  .btn-accent:active{background:var(--accent-dark);}
+  .btn-accent:active{background:var(--accent-pressed);}
   .auth-switch{text-align:center;margin-top:18px;color:var(--muted);font-size:15px;}
   .auth-switch button{color:var(--accent-dark);font-weight:700;padding:8px 6px;}
   .auth-choice{width:100%;display:flex;align-items:center;gap:12px;background:var(--field);
@@ -324,6 +327,7 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .msg-row.mine .bubble{background:var(--bubble-mine);}
   .bubble .sender{font-size:13px;font-weight:700;color:var(--accent-dark);margin-bottom:3px;}
   .bubble .meta{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:11.5px;color:var(--muted);margin-top:3px;}
+  .msg-row.mine .bubble .meta{color:var(--bubble-meta);}
   .bubble .meta>svg{width:13px;height:13px;}
   .bubble img.photo{max-width:100%;border-radius:16px;display:block;margin:2px 0 4px;}
   .voice{display:flex;align-items:center;gap:10px;min-width:210px;padding:2px 0;}
@@ -751,7 +755,7 @@ function isDarkTheme(){
   return false;
 }
 var BUBBLE_THEMES = [
-  { id: "verde", name: "Verde", light: "#d3e2c9", dark: "#2b422e" },
+  { id: "verde", name: "Verde", light: "#7fe9ae", dark: "#175c36" },
   { id: "azul", name: "Azul", light: "#d3e4f5", dark: "#27435e" },
   { id: "rosa", name: "Rosa", light: "#f6dde3", dark: "#57303c" },
   { id: "amarillo", name: "Amarillo", light: "#f7ecc8", dark: "#574a24" },
@@ -768,7 +772,7 @@ function applyPrefs(){
   document.documentElement.style.setProperty("--chat-font", state.prefs.bigText ? "18.5px" : "16px");
   document.documentElement.style.setProperty("--bubble-mine", dark ? bubbleTheme().dark : bubbleTheme().light);
   document.documentElement.style.setProperty("--chat-bg",
-    state.prefs.paleChatBg ? (dark ? "#14231a" : "#f4f8f1") : (dark ? "#0f1711" : "#ffffff"));
+    state.prefs.paleChatBg ? (dark ? "#0d2417" : "#e9fbef") : (dark ? "#0a1a10" : "#ffffff"));
 }
 applyPrefs();
 if (window.matchMedia){
@@ -3812,7 +3816,7 @@ function renderRecordingBar(){
 
 /* ---------------- Estados ---------------- */
 var STATUS_COLORS = [
-  { name: "Verde pálido", bg: "#d3e2c9", ink: "#17351f" },
+  { name: "Verde menta", bg: "#5be59a", ink: "#04240f" },
   { name: "Blanco", bg: "#ffffff", ink: "#101613" },
   { name: "Azul", bg: "#cfe2f3", ink: "#16324a" },
   { name: "Rosa", bg: "#f6d3dc", ink: "#4a1f2b" },
@@ -4357,7 +4361,7 @@ function openChatSettings(){
     '<div class="field"><label>Color de tus burbujas</label><div id="cs-bubble">' + swatchesHtml() + "</div></div>" +
     '<div class="field"><label>Fondo del chat</label><div class="seg" id="cs-bg">' +
       '<button data-v="white"' + (!state.prefs.paleChatBg ? ' class="active"' : "") + ">Normal</button>" +
-      '<button data-v="pale"' + (state.prefs.paleChatBg ? ' class="active"' : "") + ">Verde pálido</button></div></div>" +
+      '<button data-v="pale"' + (state.prefs.paleChatBg ? ' class="active"' : "") + ">Verde menta</button></div></div>" +
     '<div class="set-item" style="cursor:default;margin-top:6px">' + icon("send") +
       '<span class="t">Enviar con Enter<small>Si lo apagas, Enter hace un salto de línea</small></span>' +
       '<button class="switch' + (state.prefs.enterToSend !== false ? " on" : "") + '" id="cs-enter" aria-label="Enviar con Enter"></button></div>' +
