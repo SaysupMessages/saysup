@@ -3,35 +3,35 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark light" />
 <script>
 try{var _tp=JSON.parse(localStorage.getItem("saysup-prefs")||localStorage.getItem("sayup-prefs")||localStorage.getItem("saysage-prefs")||localStorage.getItem("hiwhy-prefs")||localStorage.getItem("mensajes-prefs")||"{}");
-if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";}catch(e){}
+if(_tp.theme==="dark"||(_tp.theme!=="light"&&_tp.theme!=="auto")||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";}catch(e){document.documentElement.dataset.theme="dark";}
 </script>
 <link rel="icon" id="favicon" href="data:," />
 <link rel="apple-touch-icon" id="apple-touch-icon" href="data:," />
-<meta name="theme-color" content="#c4f4d8" />
+<meta name="theme-color" content="#0E0F14" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..900&display=swap" rel="stylesheet" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="Yo!Up" />
+<meta name="apple-mobile-web-app-title" content="¡YoUp" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>Yo!Up — mensajes, estados y llamadas</title>
-<meta name="description" content="Yo!Up es una app de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video." />
+<title>¡YoUp — mensajes, estados y llamadas</title>
+<meta name="description" content="¡YoUp es una app de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://saysupmessages.github.io/saysup/" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Yo!Up" />
-<meta property="og:title" content="Yo!Up — mensajes, estados y llamadas" />
-<meta property="og:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Yo!Up." />
+<meta property="og:site_name" content="¡YoUp" />
+<meta property="og:title" content="¡YoUp — mensajes, estados y llamadas" />
+<meta property="og:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en ¡YoUp." />
 <meta property="og:url" content="https://saysupmessages.github.io/saysup/" />
 <meta property="og:image" content="https://saysupmessages.github.io/saysup/icon.jpg" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Yo!Up — mensajes, estados y llamadas" />
-<meta name="twitter:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en Yo!Up." />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Yo!Up","url":"https://saysupmessages.github.io/saysup/","applicationCategory":"CommunicationApplication","operatingSystem":"Web","description":"App de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video."}</script>
+<meta name="twitter:title" content="¡YoUp — mensajes, estados y llamadas" />
+<meta name="twitter:description" content="Chats, estados, encuestas, comunidades y llamadas de voz y video en ¡YoUp." />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"¡YoUp","url":"https://saysupmessages.github.io/saysup/","applicationCategory":"CommunicationApplication","operatingSystem":"Web","description":"App de mensajería con chats, estados, encuestas, comunidades y llamadas de voz y video."}</script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   /* Paleta tomada del logo: menta del fondo y verde vivo del círculo */
@@ -441,7 +441,7 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
     .set-group{margin:18px 14px 0;}
   }
 
-  /* ---------- Icono de Yo!Up (el de Emir) ---------- */
+  /* ---------- Icono de ¡YoUp (el de Emir) ---------- */
   .auth-logo{overflow:hidden;padding:0;background:transparent;}
   .auth-logo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);}
   .app-icon{display:block;background:transparent;}
@@ -661,7 +661,7 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
   .composer .comp-btn{width:45px;height:45px;}
 
   /* ============================================================
-     Material 3 Expressive (concepto de Kikato280 aplicado a Yo!Up)
+     Material 3 Expressive (concepto de Kikato280 aplicado a ¡YoUp)
      Píldoras, squircle, insignias flor, colores dinámicos.
      Sin degradados: todo color plano.
      ============================================================ */
@@ -845,6 +845,564 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
     .btn-primary{min-height:50px;}
     .auth-choice{min-height:48px;}
   }
+
+  /* ============================================================
+     CONCEPTO KIKATO280 — RONDA FUERTE (WhatsApp Material Expressive
+     adaptado a ¡YoUp, según las capturas de Emir).
+     Fondo menta, pestañas subrayadas, FABs squircle apilados,
+     burbujas verde/teal (oscuro: magenta/mostaza), compositor con
+     píldora interior y micrófono squircle, llamada oscura con
+     avatar en flor. Todo color plano, sin degradados.
+     El logo de ¡YoUp sigue centrado arriba.
+     ============================================================ */
+  :root{
+    --bg:#b9f0cd; --screen:#eafff1; --pale:#c9f5d8; --pale2:#8feab6; --pale3:#dcfbe7;
+    --accent:#0da35e; --accent-pressed:#087a45; --accent-dark:#067647; --logo:#000000;
+    --ink:#0a1f14; --muted:#52705f; --line:#c4ecd2; --field:#ffffff; --card:#ffffff;
+    --pressed:#63df9c; --checks:#0a7a4b; --wave:#35d95f; --switch-off:#b9ecd0;
+    --seg-active:#ffffff; --toast-bg:#06351d; --toast-ink:#eafff1;
+    --inverse-bg:#06351d; --inverse-ink:#eafff1; --ring-seen:#9fe3bc; --pick-border:#5ed39a;
+    --scrim:rgba(6,53,29,.38); --on-accent:#ffffff; --quote-bg:rgba(255,255,255,.45);
+    --poll-fill:rgba(255,255,255,.5); --warn-pale:#c9f5d8; --warn-ink:#05603a;
+    --danger:#d61f45; --danger-bg:#fb3b5c; --danger-pale:#ffe0e7;
+    --fab-main:#35d95f; --fab-main-ink:#06351d;
+    --fab-secondary:#2fd4c4; --fab-secondary-ink:#04382e;
+    --nav-bg:#d9f9e5; --nav-pill:#63e68f;
+    --badge-bg:#22c55e; --badge-ink:#ffffff;
+    --search-bg:#c6f4d6; --search-ink:#234d36;
+    --composer-bar:#4fe07f; --composer-inner:#ffffff; --composer-ink:#06351d;
+    --mic-bg:#075e3a; --mic-ink:#ffffff;
+    --bubble-theirs:#63d8c6; --bubble-theirs-ink:#04382e;
+    --bubble-mine-ink:#06351d; --bubble-mine-meta:#0a5c36; --bubble-theirs-meta:#0a5c4d;
+    --day-bg:#5fd6c0; --day-ink:#04382e;
+    --voice-bar:#075e3a; --voice-ink:#eafff1; --voice-play:#35d95f;
+    --voice-play-ink:#06351d; --voice-wave:#7df0a8;
+    --head-pill:#c9f5d8; --filter-underline:#22c55e;
+  }
+  :root[data-theme="dark"]{
+    --bg:#04060f; --screen:#0d1020; --pale:#1d2447; --pale2:#2c3768; --pale3:#151a33;
+    --accent:#8ea8ff; --accent-pressed:#6f8bf0; --accent-dark:#aebfff; --logo:#ffffff;
+    --ink:#f2f4ff; --muted:#a7b0d8; --line:#232a4d; --field:#1a2040; --card:#151a33;
+    --pressed:#46579c; --checks:#ffb3d1; --wave:#ff7ab8; --switch-off:#2c3768;
+    --seg-active:#2c3768; --toast-bg:#dbe4ff; --toast-ink:#131a36;
+    --inverse-bg:#dbe4ff; --inverse-ink:#131a36; --ring-seen:#2c3768; --pick-border:#5a6db3;
+    --scrim:rgba(2,4,14,.62); --on-accent:#0e1530; --quote-bg:rgba(0,0,0,.18);
+    --poll-fill:rgba(255,255,255,.28); --warn-pale:#1d2447; --warn-ink:#c9d4ff;
+    --danger:#ff8fab; --danger-bg:#fb3b5c; --danger-pale:#47202e;
+    --fab-main:#a9bfff; --fab-main-ink:#16204d;
+    --fab-secondary:#8b5cf6; --fab-secondary-ink:#ffffff;
+    --nav-bg:#12162c; --nav-pill:#2c3a7a;
+    --badge-bg:#7b5cc9; --badge-ink:#ffffff;
+    --search-bg:#1d2342; --search-ink:#c9d4ff;
+    --composer-bar:#7a154d; --composer-inner:#240a1c; --composer-ink:#ffd7ea;
+    --mic-bg:#f72585; --mic-ink:#ffffff;
+    --bubble-theirs:#e8a33d; --bubble-theirs-ink:#2a1802;
+    --bubble-mine-ink:#ffffff; --bubble-mine-meta:#ffd7ea; --bubble-theirs-meta:#6b4210;
+    --day-bg:#e8a33d; --day-ink:#2a1802;
+    --voice-bar:#6d1145; --voice-ink:#ffe3f1; --voice-play:#f72585;
+    --voice-play-ink:#ffffff; --voice-wave:#ff9ec7;
+    --head-pill:#0a0a12; --filter-underline:#8ea8ff;
+  }
+  .app{background:var(--screen);}
+  .list-pane{background:var(--screen);}
+  .chat-pane{background:var(--chat-bg);}
+  .sheet{background:var(--card);}
+  .sheet-back{z-index:70;}
+  .toast{z-index:80;}
+  .card{background:var(--card);box-shadow:0 10px 28px rgba(6,53,29,.10);}
+  .set-item,.set-card,.my-status,.idea-row{background:var(--card);
+    box-shadow:0 6px 18px rgba(6,53,29,.07);}
+  .set-item:active,.set-card:active,.my-status:active,.idea-row:active{background:var(--pale3);}
+  .drawer{background:var(--screen);}
+  .app-menu-head{background:var(--card);}
+  .notif-banner{background:var(--card);border-color:var(--line);}
+
+  /* ---------- Barra superior: logo centrado, iconos planos ---------- */
+  .topbar{padding:16px 14px 6px;gap:6px;}
+  .topbar h1{font-size:32px;color:var(--accent-dark);font-weight:800;}
+  .topbar .brand-lockup .app-icon{width:46px;height:46px;}
+  .app-menu-btn{width:48px;height:48px;border-radius:50%;background:transparent;}
+  .app-menu-btn:active{background:var(--pale);}
+  .topbar .icon-btn{width:48px;height:48px;border-radius:50%;}
+  .topbar .icon-btn:active{background:var(--pale);}
+
+  /* ---------- Buscador en píldora menta, texto centrado ---------- */
+  .search{margin:8px 16px 6px;background:var(--search-bg);min-height:56px;
+    padding:4px 20px 4px 18px;gap:10px;}
+  .search:focus-within{background:var(--search-bg);box-shadow:inset 0 0 0 2.5px var(--filter-underline);}
+  .search .s-ico{color:var(--search-ink);}
+  .search input{text-align:center;color:var(--ink);font-weight:550;min-height:48px;}
+  .search input::placeholder{color:var(--search-ink);opacity:.85;}
+
+  /* ---------- Todos / No leídos: pestañas de texto subrayadas ---------- */
+  .filter-tabs{display:flex;padding:2px 10px 0;}
+  .filter-tab{flex:1;position:relative;background:transparent;border:0;
+    font-size:16.5px;font-weight:550;color:var(--muted);min-height:50px;
+    padding:12px 6px 14px;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .filter-tab::after{content:"";position:absolute;left:50%;bottom:4px;width:64px;height:4px;
+    border-radius:99px;background:var(--filter-underline);
+    transform:translateX(-50%) scaleX(0);transition:transform .28s cubic-bezier(.25,1.2,.35,1);}
+  .filter-tab.active{color:var(--ink);font-weight:750;}
+  .filter-tab.active::after{transform:translateX(-50%) scaleX(1);}
+  .filter-tab:active{transform:none;color:var(--ink);}
+  .filter-count{background:var(--badge-bg);color:var(--badge-ink);font-size:12px;font-weight:800;
+    min-width:24px;height:24px;padding:0 7px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;}
+  .filter-more{display:flex;gap:4px;padding:2px 16px 8px;flex-wrap:wrap;}
+  .filter-more-btn{background:transparent;border:0;color:var(--muted);font-size:14px;
+    font-weight:600;min-height:40px;padding:8px 12px;border-radius:999px;position:relative;}
+  .filter-more-btn.active{color:var(--ink);font-weight:800;background:var(--pale);}
+  .filter-more-btn:active{background:var(--pale);transform:scale(.95);}
+
+  /* ---------- Lista de chats limpia sobre menta ---------- */
+  .list{padding:2px 10px 210px;}
+  .row{border-radius:26px;padding:12px 12px;min-height:80px;gap:15px;}
+  .row:active{background:var(--pale3);}
+  .row.selected{background:var(--pale);}
+  .avatar{width:58px;height:58px;background:var(--pale2);color:var(--accent-dark);}
+  .row-name{font-size:17.5px;font-weight:680;}
+  .row-sub{font-size:14.5px;color:var(--muted);}
+  .row-time{font-size:13px;color:var(--muted);}
+  .row-time.unread{color:var(--accent-dark);font-weight:800;}
+  .badge{min-width:30px;width:30px;height:30px;font-size:12.5px;margin-top:5px;}
+  .checks{color:var(--checks);}
+  .checks.read{color:var(--accent-dark);}
+  .empty .e-ico{background:var(--pale);border-radius:38%;}
+  .section-label{color:var(--accent-dark);}
+
+  /* ---------- FABs squircle apilados ---------- */
+  .fab-stack{right:18px;gap:14px;
+    bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .fab{width:78px;height:78px;border-radius:27px;background:var(--fab-main);
+    box-shadow:0 12px 26px rgba(6,53,29,.22);}
+  .fab svg{width:34px;height:34px;color:var(--fab-main-ink);stroke-width:2.1;}
+  .fab:active{background:var(--fab-main);transform:scale(.92);}
+  .fab-secondary{width:60px;height:60px;border-radius:21px;background:var(--fab-secondary);
+    box-shadow:0 10px 22px rgba(6,53,29,.18);}
+  .fab-secondary svg{width:28px;height:28px;color:var(--fab-secondary-ink);stroke-width:2.1;}
+  .fab-secondary:active{background:var(--fab-secondary);transform:scale(.92);}
+
+  /* ---------- Barra inferior tonal con píldora activa ---------- */
+  .bottomnav{background:var(--nav-bg);padding:10px 14px
+    calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .tab{color:var(--muted);font-size:13.5px;min-height:60px;}
+  .tab svg{width:25px;height:25px;stroke-width:2.15;}
+  .tab-ico{width:68px;height:37px;}
+  .tab-pill{top:14px;width:68px;height:37px;background:var(--nav-pill);}
+  .tab.active{color:var(--ink);}
+  .tab-badge{min-width:26px;width:26px;height:26px;top:-8px;right:-4px;}
+
+  /* ---------- Cabecera de conversación del concepto ---------- */
+  .chat-head.concept-head{position:relative;align-items:center;min-height:0;
+    padding:12px 14px 8px;gap:10px;background:var(--chat-bg);}
+  .concept-head .head-round{width:47px;height:47px;background:var(--head-pill);}
+  .concept-head .head-round:active{background:var(--pale2);}
+  .head-who{flex:1;min-width:0;display:flex;align-items:center;gap:12px;
+    text-align:left;padding:2px;min-height:52px;border-radius:999px;}
+  .head-who:active{transform:scale(.98);}
+  .head-who .avatar{width:52px;height:52px;font-size:20px;flex:none;}
+  .head-who-text{display:flex;flex-direction:column;min-width:0;}
+  .head-who .n{font-weight:700;font-size:17.5px;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .head-who .s{font-size:13px;color:var(--muted);line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .head-who .s.typing{color:var(--accent-dark);font-weight:650;}
+  .concept-head .head-actions-pill{background:var(--head-pill);padding:5px;gap:1px;}
+  .concept-head .head-actions-pill .icon-btn{width:44px;height:44px;border-radius:50%;}
+  .concept-head .head-actions-pill .icon-btn:active{background:var(--pale2);}
+  .chat-banner{background:var(--pale);}
+
+  /* ---------- Conversación: HOY, burbujas verde/teal ---------- */
+  .messages{background:var(--chat-bg);padding:14px 16px 12px;}
+  .day-pill{margin:16px 0 14px;}
+  .day-pill span{background:var(--day-bg);color:var(--day-ink);padding:7px 20px;
+    font-size:12.5px;font-weight:800;letter-spacing:.1em;}
+  .bubble{background:var(--bubble-theirs);color:var(--bubble-theirs-ink);
+    border-radius:24px 24px 24px 8px;padding:12px 16px 8px;font-size:16.5px;}
+  .msg-row.mine .bubble{background:var(--bubble-mine);color:var(--bubble-mine-ink);
+    border-radius:24px 24px 8px 24px;}
+  .bubble .meta{color:var(--bubble-theirs-meta);}
+  .msg-row.mine .bubble .meta{color:var(--bubble-mine-meta);}
+  .bubble .meta .checks{color:inherit;}
+  .bubble .sender{color:inherit;opacity:.75;}
+  .quote{background:var(--quote-bg);}
+  .quote b{color:inherit;}
+  .quote span{color:inherit;opacity:.8;}
+  .sys-note span{background:var(--card);color:var(--muted);}
+  .reaction-chip{background:var(--card);border-color:var(--line);color:var(--ink);}
+
+  /* Nota de voz: botón squircle + barra oscura con avatar y onda */
+  .bubble.voice-bubble{background:transparent;color:var(--ink);
+    padding:2px 0 0;max-width:min(88%,460px);}
+  .msg-row.mine .bubble.voice-bubble{background:transparent;}
+  .voice{display:flex;align-items:center;gap:10px;min-width:250px;padding:0;}
+  .voice .play{width:58px;height:58px;border-radius:20px;background:var(--voice-play);
+    color:var(--voice-play-ink);flex:none;box-shadow:0 8px 18px rgba(6,53,29,.18);}
+  .voice .play svg{width:24px;height:24px;color:var(--voice-play-ink);}
+  .voice .play:active{transform:scale(.92);}
+  .voice-bar{flex:1;min-width:0;display:flex;align-items:center;gap:10px;
+    background:var(--voice-bar);color:var(--voice-ink);
+    border-radius:20px;padding:9px 14px 9px 9px;min-height:58px;}
+  .voice-bar .avatar{width:40px;height:40px;font-size:15px;flex:none;
+    background:var(--voice-play);color:var(--voice-play-ink);}
+  .voice-bar .wave{height:32px;}
+  .voice-bar .wave i{background:var(--voice-wave);opacity:.45;}
+  .voice-bar .wave i.played{background:var(--voice-wave);opacity:1;}
+  .voice-bar .dur{color:var(--voice-ink);font-size:12.5px;font-weight:650;flex:none;}
+  .bubble.voice-bubble .meta{color:var(--muted);padding:4px 6px 0;}
+  .bubble.voice-bubble .meta .checks{color:var(--checks);}
+
+  /* ---------- Compositor: barra verde, píldora interior blanca ---------- */
+  #composer-wrap{background:var(--chat-bg);}
+  .composer{gap:10px;padding:8px 12px
+    calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:transparent;align-items:flex-end;}
+  .composer .box{flex:1;min-width:0;background:var(--composer-bar);border-radius:999px;
+    min-height:62px;padding:6px 8px 6px 6px;gap:2px;align-items:flex-end;box-shadow:none;}
+  .box-inner{flex:1;min-width:0;background:var(--composer-inner);border-radius:999px;
+    display:flex;align-items:flex-end;padding:3px 6px 3px 4px;gap:1px;}
+  .composer textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;
+    font-size:16.5px;line-height:1.4;padding:11px 4px;max-height:118px;min-height:44px;
+    color:var(--ink);}
+  .composer textarea::placeholder{color:var(--muted);}
+  :root[data-theme="dark"] .composer textarea{color:var(--composer-ink);}
+  .composer .comp-btn{width:46px;height:46px;border-radius:50%;flex:none;color:var(--composer-ink);}
+  .composer .comp-btn svg{width:24px;height:24px;stroke-width:2;}
+  .composer .comp-btn:active{background:rgba(255,255,255,.35);transform:scale(.9);}
+  .box-inner .comp-btn{color:var(--muted);}
+  .box-inner .comp-btn:active{background:var(--pale3);}
+  .composer .send-btn,.send-btn{width:62px;height:62px;border-radius:22px;
+    background:var(--mic-bg);box-shadow:0 10px 22px rgba(6,53,29,.20);}
+  .composer .send-btn svg,.send-btn svg{width:27px;height:27px;color:var(--mic-ink);stroke-width:2.1;}
+  .composer .send-btn.has-text{background:var(--mic-bg);}
+  .composer .send-btn.has-text svg{color:var(--mic-ink);}
+  .composer .send-btn:active{background:var(--mic-bg);transform:scale(.92);}
+  .composer-bar{background:var(--card);border-radius:24px;margin:8px 12px 0;
+    box-shadow:0 6px 18px rgba(6,53,29,.08);}
+  .emoji-row{display:flex;gap:2px;padding:8px 14px 0;flex-wrap:wrap;background:transparent;}
+  .emoji-row button{font-size:26px;width:48px;height:48px;border-radius:16px;
+    display:flex;align-items:center;justify-content:center;padding:0;}
+  .emoji-row button:active{background:var(--pale);transform:scale(.9);}
+  .rec-bar{background:var(--composer-inner);color:var(--ink);border-radius:999px;
+    min-height:62px;padding:8px 10px 8px 20px;}
+  .rec-bar .comp-btn{color:var(--danger);}
+
+  /* ---------- Llamada: fondo oscuro, avatar en flor, nombre verde ---------- */
+  .call-screen{background:#07130d;color:#ffffff;
+    padding:calc(34px + env(safe-area-inset-top,0px)) 22px
+      calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .call-top{display:flex;flex-direction:column;align-items:center;width:100%;position:relative;z-index:2;}
+  .call-handle-line{display:flex;align-items:center;gap:7px;color:#e8f5ec;
+    font-size:15px;font-weight:600;margin-bottom:26px;}
+  .call-handle-line svg{width:17px;height:17px;}
+  .call-blob{width:min(64vw,262px);aspect-ratio:1;background:#16414f;flex:none;
+    clip-path:polygon(99.7% 50.0%,98.6% 53.4%,95.8% 56.4%,92.5% 59.0%,89.9% 61.5%,89.0% 64.2%,89.6% 67.7%,90.8% 71.7%,91.3% 75.8%,90.2% 79.2%,87.3% 81.3%,83.3% 82.1%,79.0% 82.3%,75.6% 82.7%,73.2% 84.4%,71.7% 87.6%,70.3% 91.6%,68.2% 95.2%,65.4% 97.3%,61.8% 97.3%,58.0% 95.5%,54.5% 93.2%,51.5% 91.5%,48.5% 91.5%,45.5% 93.2%,42.0% 95.5%,38.2% 97.3%,34.6% 97.3%,31.8% 95.2%,29.7% 91.6%,28.3% 87.6%,26.8% 84.4%,24.4% 82.7%,21.0% 82.3%,16.7% 82.1%,12.7% 81.3%,9.8% 79.2%,8.7% 75.8%,9.2% 71.7%,10.4% 67.7%,11.0% 64.2%,10.1% 61.5%,7.5% 59.0%,4.2% 56.4%,1.4% 53.4%,0.3% 50.0%,1.4% 46.6%,4.2% 43.6%,7.5% 41.0%,10.1% 38.5%,11.0% 35.8%,10.4% 32.3%,9.2% 28.3%,8.7% 24.2%,9.8% 20.8%,12.7% 18.7%,16.7% 17.9%,21.0% 17.7%,24.4% 17.3%,26.8% 15.6%,28.3% 12.4%,29.7% 8.4%,31.8% 4.8%,34.6% 2.7%,38.2% 2.7%,42.0% 4.5%,45.5% 6.8%,48.5% 8.5%,51.5% 8.5%,54.5% 6.8%,58.0% 4.5%,61.8% 2.7%,65.4% 2.7%,68.2% 4.8%,70.3% 8.4%,71.7% 12.4%,73.2% 15.6%,75.6% 17.3%,79.0% 17.7%,83.3% 17.9%,87.3% 18.7%,90.2% 20.8%,91.3% 24.2%,90.8% 28.3%,89.6% 32.3%,89.0% 35.8%,89.9% 38.5%,92.5% 41.0%,95.8% 43.6%,98.6% 46.6%);}
+  .call-blob .avatar{width:100%;height:100%;border-radius:0;
+    background:#1d5c4d;color:#bff5d2;font-size:88px;}
+  .call-ringing .call-blob{animation:callBlobPulse 1.9s ease-in-out infinite;}
+  @keyframes callBlobPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  .call-screen .state{color:#ffffff;font-weight:550;font-size:16.5px;
+    margin:30px 0 2px;min-height:24px;}
+  .call-screen h2{color:#5be584;font-size:clamp(44px,13vw,64px);font-weight:800;
+    letter-spacing:-.02em;margin:0;line-height:1.08;max-width:100%;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .call-screen .from,.call-screen .handle{display:none;}
+  .call-actions{display:block;text-align:center;margin-top:auto;width:100%;position:relative;z-index:2;}
+  .call-incoming-actions{display:flex;justify-content:center;gap:26px;width:100%;}
+  .call-big-btn{width:min(38vw,152px);height:138px;border-radius:32px;flex:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+    color:#ffffff;font-size:16.5px;font-weight:650;}
+  .call-big-btn svg{width:42px;height:42px;stroke-width:2.1;}
+  .call-big-btn.decline{background:#fb3b5c;}
+  .call-big-btn.decline svg{transform:rotate(135deg);}
+  .call-big-btn.answer{background:#35d95f;color:#ffffff;}
+  .call-big-btn:active{transform:scale(.94);}
+  .call-ringing .call-big-btn.answer{animation:answerBreathe 1.5s ease-in-out infinite;}
+  .call-leave-msg{display:block;margin:26px auto 0;color:#ffffff;font-size:16.5px;
+    font-weight:550;padding:10px 18px;min-height:48px;}
+  .call-leave-msg:active{opacity:.65;transform:scale(.96);}
+  .call-premute-chip{display:inline-flex;align-items:center;gap:8px;margin-top:8px;
+    background:#0e2c1e;color:#bff5d2;border-radius:999px;padding:10px 18px;
+    font-size:14.5px;font-weight:650;min-height:46px;}
+  .call-premute-chip svg{width:20px;height:20px;}
+  .call-premute-chip.off{background:#ffffff;color:#07130d;}
+  .call-premute-chip:active{transform:scale(.94);}
+  .call-grid{display:grid;width:min(94vw,392px);margin:0 auto;
+    grid-template-columns:1.3fr 1fr .95fr;grid-template-rows:78px 78px;gap:12px;}
+  .call-ctl{border-radius:26px;background:#0b4d33;color:#5be584;
+    display:flex;align-items:center;justify-content:center;min-height:0;padding:0;}
+  .call-ctl svg{width:30px;height:30px;stroke-width:2.1;}
+  .call-ctl:active{transform:scale(.93);}
+  .call-ctl.speaker{background:#ffffff;color:#07130d;border-radius:999px;}
+  .call-ctl.speaker.off{background:#0b4d33;color:#5be584;}
+  .call-ctl.off{background:#eafff1;color:#07130d;}
+  .call-ctl.hangup{background:#fb3b5c;color:#ffffff;grid-row:span 2;border-radius:30px;}
+  .call-ctl.hangup svg{width:36px;height:36px;transform:rotate(135deg);}
+  .call-more-pill{display:flex;align-items:center;justify-content:center;
+    width:96px;height:46px;border-radius:999px;background:#8ff0c8;color:#06351d;
+    margin:18px auto 0;padding:0;}
+  .call-more-pill svg{width:30px;height:30px;}
+  .call-more-pill:active{transform:scale(.92);}
+  .call-screen.video{background:#07130d;}
+  .call-screen.video .call-top{margin-top:8px;}
+  .call-screen.video .state{margin-top:6px;}
+  .video-local{border-color:#eafff1;}
+
+  @media (max-width:759px){
+    .search{margin:8px 14px 6px;}
+    .list{padding:2px 6px 210px;}
+    .fab-stack{right:16px;}
+    .messages{padding:12px 12px 10px;}
+    .composer{padding:8px 10px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+    .voice{min-width:0;width:100%;}
+    .bubble.voice-bubble{width:min(92%,460px);}
+    .call-big-btn{height:128px;}
+  }
+  @media (min-width:760px){
+    .messages{padding:20px 34px 14px;}
+    .composer{padding-left:26px;padding-right:26px;}
+  }
+
+  /* ============================================================
+     ¡YoUp — COPIA DEL CONCEPTO (Kikato280), hex muestreados píxel
+     a píxel de las capturas de Emir. Claro: lista blanca, buscador
+     y barra #DFF6DC, logo #45AF42, FAB #60E25C / #57DCAA, chat
+     #E3FEDF, burbujas #61E25C / #74DFBC, HOY #75DEBD, voz
+     #158249 sobre #023919, compositor #5FE35A con píldora
+     #E3FEDF y micrófono #063E35, insignia flor #69DC64.
+     Oscuro (tema predeterminado): lista #0E0F14, logo #3D64B8, buscador/barra #1F2437,
+     píldora #89ABF5, FAB #89A9F2 / #B158DB, insignia #4979ED,
+     chat #160D12, burbujas #8E1E50 / #F5AF4F, HOY #F4AF50, voz
+     #CB2A70 sobre #410741, compositor #8E1E50, micrófono #FE01B3.
+     Llamada: fondo #0F1513, nombre #72EC79, Rechazar #F33A5A,
+     Contestar #4CD969, controles #004D35 con iconos #6FED76,
+     píldora #88F1CB, avatar en flor #194755. Todo plano.
+     ============================================================ */
+  :root{
+    --bg:#DFF6DC; --screen:#FFFFFF; --pale:#DFF6DC; --pale2:#93F190; --pale3:#E3FEDF;
+    --accent:#53AE50; --accent-pressed:#3E9640; --accent-dark:#53AE50; --wordmark:#45AF42;
+    --ink:#111711; --muted:#5F7263; --line:#DFF6DC; --field:#FFFFFF; --card:#E3FEDF;
+    --pressed:#93F190; --checks:#53AE50; --wave:#61E25C; --switch-off:#C9EBC9;
+    --seg-active:#FFFFFF; --toast-bg:#063E35; --toast-ink:#E3FEDF;
+    --inverse-bg:#063E35; --inverse-ink:#E3FEDF; --ring-seen:#C9EBC9; --pick-border:#57DCAA;
+    --scrim:rgba(6,62,53,.38); --on-accent:#FFFFFF; --quote-bg:rgba(255,255,255,.45);
+    --poll-fill:rgba(255,255,255,.5); --warn-pale:#DFF6DC; --warn-ink:#063E35;
+    --danger:#D61F45; --danger-bg:#F33A5A; --danger-pale:#FFE0E7;
+    --fab-main:#60E25C; --fab-main-ink:#063E35;
+    --fab-secondary:#57DCAA; --fab-secondary-ink:#063E35;
+    --nav-bg:#DFF6DC; --nav-pill:#93F190; --nav-pill-ink:#063E35;
+    --badge-bg:#69DC64; --badge-ink:#FFFFFF; --tab-badge-bg:#5EDCAD; --tab-badge-ink:#063E35;
+    --search-bg:#DFF6DC; --search-ink:#3D5A44;
+    --composer-bar:#5FE35A; --composer-inner:#E3FEDF; --composer-ink:#063E35;
+    --mic-bg:#063E35; --mic-ink:#74DFBC;
+    --bubble-theirs:#74DFBC; --bubble-theirs-ink:#063E35;
+    --bubble-mine-ink:#0B2E12; --bubble-mine-meta:#2E6B34; --bubble-theirs-meta:#0A5C4D;
+    --day-bg:#75DEBD; --day-ink:#063E35;
+    --voice-bar:#023919; --voice-ink:#E3FEDF; --voice-play:#158249;
+    --voice-play-ink:#FFFFFF; --voice-wave:#74DFBC;
+    --head-pill:#FFFFFF; --filter-underline:#53AE50; --time-unread:#53AE50; --avatar-ink:#063E35;
+    --name-ink:#1f3a24;
+  }
+  :root[data-theme="dark"]{
+    --bg:#05060A; --screen:#0E0F14; --pale:#1F2437; --pale2:#2A3350; --pale3:#171C2B;
+    --accent:#89ABF5; --accent-pressed:#6E93E8; --accent-dark:#89ABF5; --wordmark:#3D64B8;
+    --ink:#F2F3F7; --muted:#9AA3C7; --line:#1F2437; --field:#1F2437; --card:#1F2437;
+    --pressed:#2A3350; --checks:#F5AF4F; --wave:#FE01B3; --switch-off:#2A3350;
+    --seg-active:#2A3350; --toast-bg:#E3FEDF; --toast-ink:#0E0F14;
+    --inverse-bg:#E3FEDF; --inverse-ink:#0E0F14; --ring-seen:#2A3350; --pick-border:#4761AB;
+    --scrim:rgba(0,0,0,.62); --on-accent:#0E0F14; --quote-bg:rgba(0,0,0,.20);
+    --poll-fill:rgba(255,255,255,.28); --warn-pale:#1F2437; --warn-ink:#B9C8FF;
+    --danger:#FF8FAB; --danger-bg:#F33A5A; --danger-pale:#47202E;
+    --fab-main:#89A9F2; --fab-main-ink:#0E0F14;
+    --fab-secondary:#B158DB; --fab-secondary-ink:#FFFFFF;
+    --nav-bg:#1F2437; --nav-pill:#89ABF5; --nav-pill-ink:#0E0F14;
+    --badge-bg:#4979ED; --badge-ink:#FFFFFF; --tab-badge-bg:#AD5CD4; --tab-badge-ink:#FFFFFF;
+    --search-bg:#1F2437; --search-ink:#9AA3C7;
+    --composer-bar:#8E1E50; --composer-inner:#160D12; --composer-ink:#FFD7EA;
+    --mic-bg:#FE01B3; --mic-ink:#FFFFFF;
+    --bubble-theirs:#F5AF4F; --bubble-theirs-ink:#2A1802;
+    --bubble-mine-ink:#FFFFFF; --bubble-mine-meta:#FFD7EA; --bubble-theirs-meta:#6B4210;
+    --day-bg:#F4AF50; --day-ink:#2A1802;
+    --voice-bar:#410741; --voice-ink:#FFE3F1; --voice-play:#CB2A70;
+    --voice-play-ink:#FFFFFF; --voice-wave:#FE01B3;
+    --head-pill:#000000; --filter-underline:#89ABF5; --time-unread:#89ABF5; --avatar-ink:#E3FEDF;
+    --name-ink:#e8f5ec;
+  }
+  .app,.list-pane,.drawer,.overlay{background:var(--screen);}
+  .chat-pane,.messages,#composer-wrap{background:var(--chat-bg);}
+  .sheet{background:var(--screen);}
+  .card{background:var(--pale);box-shadow:none;}
+  .set-item,.set-card,.my-status,.idea-row,.app-menu-head{background:var(--card);box-shadow:none;}
+  .set-item:active,.set-card:active,.my-status:active,.idea-row:active{background:var(--pale);}
+  .field input,.field textarea{background:var(--field);}
+  :root[data-theme="dark"] .field input,:root[data-theme="dark"] .field textarea{background:var(--field);}
+  .auth-choice{background:var(--field);}
+  .menu-item>svg{background:var(--pale);color:var(--ink);}
+  .notif-banner{background:var(--screen);border-color:var(--line);}
+  .seg{background:var(--pale);}
+  .empty .e-ico{background:var(--pale);color:var(--accent-dark);}
+  .avatar{background:var(--pale2);color:var(--avatar-ink);}
+  .status-viewer{background:#0F1513;}
+
+  /* Isotipo de ¡YoUp: burbuja verde con avión de papel blanco,
+     sin fondo (transparente) y sin letra. Va centrado en la barra
+     superior, en la entrada y en el menú lateral. */
+  .brand-logo{display:inline-block;vertical-align:middle;flex:none;background:transparent;}
+  .brand-logo svg{display:block;width:100%;height:100%;}
+  .topbar{padding:16px 14px 6px;gap:4px;align-items:center;}
+  .topbar h1{flex:1;text-align:left;font-size:32px;font-weight:610;
+    letter-spacing:-.035em;color:var(--accent-dark);line-height:1.05;margin:0;}
+  .topbar h1.topbar-logo{display:flex;align-items:center;justify-content:center;text-align:center;}
+  .app-menu-btn{width:44px;height:44px;border-radius:50%;background:transparent;color:var(--ink);}
+  .app-menu-btn svg{width:26px;height:26px;}
+  .app-menu-btn:active{background:var(--pale);}
+  .topbar .icon-btn{width:44px;height:44px;border-radius:50%;color:var(--ink);}
+  .topbar .icon-btn svg{width:26px;height:26px;}
+  .topbar .icon-btn:active{background:var(--pale);}
+  .auth h1{text-align:center;margin:10px 0 4px;}
+  .drawer-brand{justify-content:center;padding:2px 6px 14px;}
+  .chat-empty .brand-logo{display:inline-block;}
+  .nb-logo{flex:none;}
+  .overlay-head h2{font-size:28px;font-weight:850;letter-spacing:-.03em;color:var(--accent-dark);}
+  .sheet h2{font-size:24px;font-weight:800;letter-spacing:-.02em;}
+
+  /* Buscador, pestañas y lista como el concepto */
+  .search{margin:8px 14px 4px;min-height:50px;padding:3px 18px 3px 16px;gap:10px;}
+  .search input{min-height:44px;font-size:16px;}
+  .search .s-ico{color:var(--search-ink);}
+  .search .s-ico svg{width:24px;height:24px;}
+  .filter-tabs{padding:0 8px;}
+  .filter-tab{min-height:46px;padding:10px 6px 12px;font-size:16px;}
+  .filter-tab::after{width:54px;height:4px;bottom:3px;}
+  .filter-more{padding:0 14px 6px;}
+  .list{padding:0 8px 200px;}
+  .row{min-height:74px;padding:10px;border-radius:24px;gap:14px;}
+  .row:active,.row.selected{background:var(--pale3);}
+  .avatar{width:54px;height:54px;font-size:20px;}
+  /* Nombres de contacto: tipografía exacta que dio Emir (delgada,
+     como el concepto); en oscuro solo cambia el color. */
+  .row-name,.head-who .n{font-family:'Google Sans','Roboto','Inter',system-ui,-apple-system,sans-serif;
+    font-weight:400;font-size:1.25rem;letter-spacing:-0.01em;color:var(--name-ink);
+    -webkit-font-smoothing:antialiased;}
+  .row-sub{font-size:14px;}
+  .row-sub svg{width:18px;height:18px;}
+  .row-time{font-size:12.5px;}
+  .row-time.unread{color:var(--time-unread);font-weight:800;}
+  .checks svg{width:20px;height:20px;}
+  .checks,.checks.read{color:var(--checks);}
+  .badge{width:29px;height:29px;min-width:29px;font-size:12px;}
+  .section-label{color:var(--accent-dark);}
+
+  /* FABs squircle apilados, tamaños del concepto */
+  .fab-stack{right:16px;gap:12px;
+    bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .fab{width:72px;height:72px;border-radius:24px;}
+  .fab svg{width:34px;height:34px;}
+  .fab-secondary{width:54px;height:54px;border-radius:19px;}
+  .fab-secondary svg{width:29px;height:29px;}
+
+  /* Barra inferior tonal con píldora activa */
+  .bottomnav{padding:8px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .tab{min-height:56px;font-size:13px;gap:3px;}
+  .tab svg{width:26px;height:26px;}
+  .tab-ico{width:62px;height:34px;}
+  .tab-pill{top:12px;width:62px;height:34px;}
+  .tab.active{color:var(--ink);font-weight:800;}
+  .tab.active .tab-ico{color:var(--nav-pill-ink);}
+  .tab-badge{background:var(--tab-badge-bg);color:var(--tab-badge-ink);
+    width:25px;height:25px;min-width:25px;top:-7px;right:-3px;}
+
+  /* Conversación del concepto */
+  /* Cabecera SIN CUADRO detrás: ningún fondo, franja ni banda tras los
+     botones. La cabecera flota invisible sobre el chat y los mensajes
+     pasan COMPLETOS por detrás de los botones (se ven a través, nada
+     los corta); solo se ven la flecha, la foto grande, el nombre y la
+     píldora blanca (negra en oscuro) de video/teléfono/puntos.
+     .messages lleva arriba un espacio igual al alto de la cabecera
+     para que el primer mensaje nazca completo debajo de ella. */
+  :root{--chat-head-h:76px;}
+  .chat-pane{position:relative;min-height:0;}
+  .chat-head.concept-head{position:absolute;top:0;left:0;right:0;z-index:5;
+    height:var(--chat-head-h);padding:10px 12px 6px;gap:8px;
+    background:transparent;box-shadow:none;border:0;margin:0;}
+  .concept-head .head-who{background:transparent;box-shadow:none;border:0;}
+  .concept-head .head-round{width:44px;height:44px;background:var(--head-pill);color:var(--ink);}
+  .concept-head .head-round svg{width:24px;height:24px;}
+  .head-who{gap:11px;min-height:60px;}
+  .head-who .avatar{width:60px;height:60px;font-size:23px;}
+  .concept-head .head-actions-pill{background:var(--head-pill);padding:4px;}
+  .concept-head .head-actions-pill .icon-btn{width:40px;height:40px;color:var(--ink);}
+  .concept-head .head-actions-pill .icon-btn svg{width:24px;height:24px;}
+  @media (max-width:420px){
+    :root{--chat-head-h:68px;}
+    .chat-head.concept-head{padding:8px 8px 4px;gap:5px;}
+    .concept-head .head-round{width:42px;height:42px;}
+    .head-who{gap:8px;min-height:56px;}
+    .head-who .avatar{width:56px;height:56px;font-size:22px;}
+    .concept-head .head-actions-pill .icon-btn{width:37px;height:37px;}
+  }
+  /* El primer mensaje completo bajo la cabecera flotante; al hacer
+     scroll los mensajes suben y se ven enteros detrás de los botones,
+     sin cuadro que los tape. */
+  .chat-pane .messages{flex:1 1 auto;min-height:0;
+    padding:calc(var(--chat-head-h) + 8px) 14px 10px;
+    scroll-padding-top:calc(var(--chat-head-h) + 8px);}
+  .chat-pane .chat-banner{margin-top:calc(var(--chat-head-h) + 4px);flex:none;}
+  .chat-pane:has(.chat-banner) .messages{padding-top:10px;scroll-padding-top:10px;}
+  .day-pill{margin:14px 0 12px;}
+  .day-pill span{padding:6px 18px;font-size:12px;}
+  .bubble{border-radius:23px 23px 23px 8px;padding:11px 15px 7px;font-size:16px;}
+  .msg-row.mine .bubble{border-radius:23px 23px 8px 23px;}
+  .voice .play{width:54px;height:54px;border-radius:19px;}
+  .voice .play svg{width:25px;height:25px;}
+  .voice-bar{min-height:54px;border-radius:19px;}
+  .composer{gap:9px;padding:8px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .composer .box{min-height:58px;padding:5px 7px 5px 5px;}
+  .box-inner{padding:2px 4px 2px 2px;}
+  .composer textarea{font-size:16px;padding:10px 2px;min-height:42px;}
+  .composer .comp-btn{width:44px;height:44px;}
+  .composer .comp-btn svg{width:25px;height:25px;}
+  .composer .send-btn,.send-btn{width:58px;height:58px;border-radius:20px;}
+  .composer .send-btn svg,.send-btn svg{width:28px;height:28px;}
+  .rec-bar{min-height:58px;}
+
+  /* Llamada del concepto, hex muestreados */
+  .call-screen{background:#0F1513;}
+  .call-blob{background:#194755;width:min(62vw,248px);}
+  .call-blob .avatar{background:#194755;color:#E3FEDF;}
+  .call-screen h2{color:#72EC79;font-size:clamp(42px,12vw,58px);font-weight:850;}
+  .call-big-btn{width:min(36vw,128px);height:124px;border-radius:28px;gap:14px;}
+  .call-big-btn svg{width:40px;height:40px;}
+  .call-big-btn.decline{background:#F33A5A;}
+  .call-big-btn.answer{background:#4CD969;}
+  .call-grid{grid-template-rows:72px 72px;gap:11px;}
+  .call-ctl{background:#004D35;color:#6FED76;border-radius:24px;}
+  .call-ctl svg{width:31px;height:31px;}
+  .call-ctl.speaker{background:#FFFFFF;color:#0F1513;}
+  .call-ctl.speaker.off{background:#004D35;color:#6FED76;}
+  .call-ctl.off{background:#E3FEDF;color:#0F1513;}
+  .call-ctl.hangup{background:#F33A5A;color:#FFFFFF;border-radius:28px;}
+  .call-more-pill{background:#88F1CB;color:#063E35;width:92px;height:44px;}
+  .call-premute-chip{background:#004D35;color:#88F1CB;}
+  .call-premute-chip.off{background:#FFFFFF;color:#0F1513;}
+  .call-handle-line svg{width:18px;height:18px;}
+  @media (min-width:760px){
+    .chat-pane .messages{padding:calc(var(--chat-head-h) + 10px) 32px 12px;}
+    .composer{padding-left:24px;padding-right:24px;}
+  }
+
+  /* Barra inferior en píldora flotante: despegada de los bordes,
+     totalmente redondeada y con sombra; la lista pasa por detrás
+     y su padding inferior deja el último renglón libre de la
+     píldora y de los FAB. En tablet flota dentro de la columna
+     de la lista. La píldora activa de adentro no cambia. */
+  .bottomnav{position:absolute;left:16px;right:16px;z-index:6;
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--nav-bg);border:0;border-radius:999px;
+    padding:8px 12px;
+    box-shadow:0 14px 34px rgba(0,0,0,.20),0 3px 10px rgba(0,0,0,.12);}
+  .fab-stack{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  .list{padding-bottom:252px;}
 </style>
 </head>
 <body>
@@ -856,11 +1414,11 @@ if(_tp.theme==="dark"||(_tp.theme==="auto"&&window.matchMedia&&matchMedia("(pref
 <script>
 "use strict";
 /* ============================================================
-   FIREBASE — Yo!Up usa el mismo proyecto que dryve (dryve-ab8aa),
+   FIREBASE — ¡YoUp usa el mismo proyecto que dryve (dryve-ab8aa),
    pero cada app vive en sus propias colecciones: dryve solo lee
-   dryve_* y Yo!Up solo lee saysage_* (prefijo interno de las
+   dryve_* y ¡YoUp solo lee saysage_* (prefijo interno de las
    colecciones, se conserva para no romper reglas ni datos).
-   Así dryve no ve a los usuarios de Yo!Up ni Yo!Up a los de dryve.
+   Así dryve no ve a los usuarios de ¡YoUp ni ¡YoUp a los de dryve.
    El inicio de sesión (Auth) sí es compartido, pero cada app crea y
    muestra su propio perfil por separado. El correo es opcional estilo
    reeds: quien elige «Prefiero no vincular mi correo» entra solo con
@@ -881,29 +1439,26 @@ var AVATAR_LIMIT = 200000;     /* caracteres máximos de foto de perfil */
 var STATUS_HOURS = 24;
 var RING_TIMEOUT_MS = 45000;
 
-/* Icono de Yo!Up: la imagen exacta que eligió Emir (cuadrado menta,
+/* Icono de ¡YoUp: la imagen exacta que eligió Emir (cuadrado menta,
    burbuja verde con colita y avión de papel blanco), incrustada para que
    funcione igual en el Space y en el enlace público de un solo archivo.
    Se usa como favicon / icono de pantalla de inicio; como marca en
-   pantalla va solo, sin letra, la versión transparente de appIconHtml(). */
+   pantalla va solo, sin letra, el logo tipográfico. */
 var APP_ICON = "data:image/jpeg;base64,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";
-/* Logo de Yo!Up, con fondo TRANSPARENTE y sin letra: solo la burbuja
-   verde con su colita y el avión blanco, sin el cuadrado menta detrás,
-   para que se funda con el fondo claro u oscuro. SVG plano incrustado. */
-function appIconHtml(size){
-  var s = size || 36;
-  return '<svg class="app-icon" width="' + s + '" height="' + s + '" viewBox="0 0 100 100" ' +
-    'aria-hidden="true" focusable="false">' +
-    '<path fill="#3cb96e" d="M30 60 L17 88 Q14.8 93.4 20 92 L50 84 Z"/>' +
-    '<circle cx="54" cy="49" r="37" fill="#35d07f"/>' +
-    '<path fill="#ffffff" d="M31.5 50.8 Q30.6 47.2 34.6 45.8 L64.8 35.6 Q69.6 34 68.6 39.4 ' +
-    'L60.8 63.6 Q59.4 68 55.2 64.9 L48.4 59.9 L43.6 64.4 Q41 66.8 41.4 62.8 L42.7 54.2 ' +
-    'L58.6 43.2 L38.8 52.6 Q33.2 55.2 31.5 50.8 Z"/>' +
-    '</svg>';
-}
-function brandLockupHtml(iconSize){
-  return '<span class="brand-lockup" role="img" aria-label="Yo!Up">' +
-    appIconHtml(iconSize) + "</span>";
+/* Isotipo de ¡YoUp: burbuja verde con colita y avión de papel blanco,
+   transparente, sin cuadro detrás y sin letra. Es la marca en pantalla
+   (centrado en la barra superior, la entrada y el menú lateral); el
+   nombre ¡YoUp se queda en el título y en los textos. La imagen de
+   Emir sigue como favicon / icono de pantalla de inicio (APP_ICON). */
+function brandLogoHtml(size){
+  var px = size || 44;
+  return '<span class="brand-logo" role="img" aria-label="¡YoUp" style="width:' + px + 'px;height:' + px + 'px">' +
+    '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+      '<path d="M33 64 L15 89 Q12 96 20 94 L50 83 Z" fill="#2FBF7F"/>' +
+      '<circle cx="55" cy="44" r="38" fill="#35D68A"/>' +
+      '<path d="M28 50 L75 31 L63 69 L49 59 L38 68 L40 54 L61 41 L43 55 Z" ' +
+        'fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>' +
+    "</svg></span>";
 }
 (function applyAppIcon(){
   var f = document.getElementById("favicon");
@@ -930,7 +1485,7 @@ function loadPrefs(){
 function savePrefs(){ try { localStorage.setItem("saysup-prefs", JSON.stringify(state.prefs)); } catch(e){} }
 function themePref(){
   var t = state.prefs.theme;
-  return (t === "dark" || t === "auto") ? t : "light";
+  return (t === "light" || t === "auto") ? t : "dark";
 }
 function isDarkTheme(){
   var t = themePref();
@@ -940,7 +1495,7 @@ function isDarkTheme(){
   return false;
 }
 var BUBBLE_THEMES = [
-  { id: "verde", name: "Verde", light: "#7fe9ae", dark: "#175c36" },
+  { id: "verde", name: "Verde", light: "#61E25C", dark: "#8E1E50" },
   { id: "azul", name: "Azul", light: "#d3e4f5", dark: "#27435e" },
   { id: "rosa", name: "Rosa", light: "#f6dde3", dark: "#57303c" },
   { id: "amarillo", name: "Amarillo", light: "#f7ecc8", dark: "#574a24" },
@@ -956,8 +1511,10 @@ function applyPrefs(){
   else delete document.documentElement.dataset.theme;
   document.documentElement.style.setProperty("--chat-font", state.prefs.bigText ? "18.5px" : "16px");
   document.documentElement.style.setProperty("--bubble-mine", dark ? bubbleTheme().dark : bubbleTheme().light);
+  var mt = document.querySelector('meta[name="theme-color"]');
+  if (mt) mt.setAttribute("content", dark ? "#0E0F14" : "#FFFFFF");
   document.documentElement.style.setProperty("--chat-bg",
-    state.prefs.paleChatBg ? (dark ? "#171d38" : "#e9fbef") : (dark ? "#101426" : "#ffffff"));
+    state.prefs.paleChatBg ? (dark ? "#1E0F18" : "#DFF6DC") : (dark ? "#160D12" : "#E3FEDF"));
 }
 applyPrefs();
 if (window.matchMedia){
@@ -971,58 +1528,68 @@ if (window.matchMedia){
   else if (wideQuery.addListener) wideQuery.addListener(onWideChange);
 }
 
-/* ---------------- Icons (SVG en línea, cero emojis) ---------------- */
+/* ---------------- Iconos (SVG en línea, cero emojis) ----------------
+   Material Symbols Rounded de Google, rellenos y peso 600, como los
+   del concepto: un solo estilo y tamaño óptico en toda la app (antes
+   se mezclaban iconos de contorno finos con rellenos). Solo el menú
+   de 2 rayas de Emir va dibujado, en la misma retícula de 960. */
 var ICONS = {
-  chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/>',
-  status: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/>',
-  phone: '<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
-  video: '<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
-  gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>',
-  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>',
-  pencil: '<path d="M17 3.5a2.8 2.8 0 1 1 4 4L8 20.5 3 22l1.5-5Z"/>',
-  people: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.6a3.5 3.5 0 0 1 0 5.8M18.5 14.2a6.5 6.5 0 0 1 3 5.8"/>',
-  back: '<path d="m14.5 5-7 7 7 7"/>',
-  chevR: '<path d="m9.5 5 7 7-7 7"/>',
-  chevUp: '<path d="m5 14.5 7-7 7 7"/>',
-  close: '<path d="M6 6l12 12M18 6L6 18"/>',
-  check: '<path d="m4 12.5 5 5L20 6.5"/>',
-  checks: '<path d="m2.5 13 4 4L15 8.5M11 17l1.5 1.5L21 10"/>',
-  send: '<path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8Z"/>',
-  mic: '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
-  micOff: '<path d="M4 4l16 16"/><path d="M9 9.5V5a3 3 0 0 1 6 0v5.5M5.5 11a6.5 6.5 0 0 0 10.6 4.9M12 17.5V21"/>',
-  camOff: '<path d="M4 4l16 16"/><path d="M10.5 6h5A2.5 2.5 0 0 1 18 8.5v2l3.5-2v7M5 6.5A2.5 2.5 0 0 0 2.5 9v6A2.5 2.5 0 0 0 5 17.5h8"/>',
-  camera: '<path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.5"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4.5 18 5-5 3.5 3.5L16.5 13l3 3.5"/>',
-  play: '<path d="M7 4.5v15l13-7.5Z" fill="currentColor" stroke="none"/>',
-  pause: '<path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor" stroke="none"/>',
-  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
-  laptop: '<rect x="4.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 19h19"/>',
-  storage: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-  logout: '<path d="M14 4h5a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20h-5M10 8l-4 4 4 4M6 12h11"/>',
-  trash: '<path d="M4 7h16M9.5 7V4h5v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>',
-  dots: '<circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>',
-  menu: '<path d="M4 9h16M4 15h16"/>',
-  block: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
-  eye: '<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/>',
-  callIn: '<path d="M12 3v10M7.5 8.5 12 13l4.5-4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>',
-  callOut: '<path d="M12 13V3M7.5 7.5 12 3l4.5 4.5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/>',
-  pin: '<path d="M9 4h6l-1 7 3 3v2H7v-2l3-3Z"/><path d="M12 16v5"/>',
-  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1 2.1h-5c0-1.1-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/>',
-  archive: '<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11A1.5 1.5 0 0 0 19 18.5V9M10 13.5h4"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-  reply: '<path d="M9 17 4 12l5-5"/><path d="M4 12h9a7 7 0 0 1 7 7v1"/>',
-  copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6"/>',
-  poll: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
-  music: '<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
-  shield: '<path d="M12 3l7 2.5V11c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V5.5Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>',
-  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
-  bellOff: '<path d="M4 4l16 16"/><path d="M6 16v-5a6 6 0 0 1 3.2-5.3M18 11v5l1.5 3h-11M10 21a2.2 2.2 0 0 0 4 0"/>'
+  chat: '<path d="m225.869-225.869-92.043 92.043q-19.087 19.087-43.522 8.958t-24.435-36.176v-653.869q0-32.74 23.356-56.262 23.355-23.521 55.862-23.521h669.826q32.74 0 56.262 23.521 23.521 23.522 23.521 56.262v509.826q0 32.507-23.521 55.862-23.522 23.356-56.262 23.356H225.869Zm-26-79.218h615.044v-509.826H145.087v570.607l54.782-60.781Zm-54.782 0v-509.826 509.826ZM270-399h253q12.75 0 21.375-8.675 8.625-8.676 8.625-21.5 0-12.825-8.625-21.325T523-459H270q-12.75 0-21.375 8.675-8.625 8.676-8.625 21.5 0 12.825 8.625 21.325T270-399Zm0-130h420q12.75 0 21.375-8.675 8.625-8.676 8.625-21.5 0-12.825-8.625-21.325T690-589H270q-12.75 0-21.375 8.675-8.625 8.676-8.625 21.5 0 12.825 8.625 21.325T270-529Zm0-130h420q12.75 0 21.375-8.675 8.625-8.676 8.625-21.5 0-12.825-8.625-21.325T690-719H270q-12.75 0-21.375 8.675-8.625 8.676-8.625 21.5 0 12.825 8.625 21.325T270-659Z"/>',
+  status: '<path d="M480-294q78 0 132-54t54-132q0-78-54-132t-132-54q-78 0-132 54t-54 132q0 78 54 132t132 54Zm.078 228.131q-85.469 0-161.006-32.395-75.536-32.395-131.975-88.833-56.438-56.439-88.833-131.897-32.395-75.459-32.395-160.928 0-86.469 32.395-162.006 32.395-75.536 88.745-131.504 56.349-55.968 131.849-88.616 75.5-32.648 161.017-32.648 86.516 0 162.12 32.604 75.603 32.604 131.529 88.497t88.549 131.452Q894.696-566.584 894.696-480q0 85.547-32.648 161.075-32.648 75.527-88.616 131.896-55.968 56.37-131.426 88.765-75.459 32.395-161.928 32.395Z"/>',
+  phone: '<path d="M796.13-105.869q-119.391 0-242.435-57.13-123.043-57.131-227.739-161.827-105.261-105.261-162.674-228.587-57.413-123.326-57.413-242.152 0-24.653 16.957-41.892 16.956-17.239 41.609-17.239h140q23.609 0 38.979 13.674 15.37 13.674 21.065 37.718l27 116.956q3.131 20.783-1.065 37.087-4.196 16.305-16.718 27.696l-102.261 97.609q23.739 39.478 50.478 74.086 26.739 34.609 60.044 66.348 34.739 36.304 71.499 64.695 36.761 28.392 76.109 49l97.826-99.696q13.957-14.956 31.479-20.087 17.521-5.13 36.739-.869l107.695 24.304q24.044 6.826 37.718 23.348 13.674 16.522 13.674 40.001v138.391q0 24.653-17.239 41.609-17.239 16.957-41.327 16.957Z"/>',
+  video: '<path d="M145.087-145.869q-32.507 0-55.862-23.356-23.356-23.355-23.356-55.862v-509.826q0-32.74 23.356-56.262 23.355-23.521 55.862-23.521h509.826q32.74 0 56.262 23.521 23.521 23.522 23.521 56.262V-525l125.522-125.521q8.695-9.261 21.587-4.419 12.891 4.843 12.891 17.81v314.26q0 12.967-12.891 17.81-12.892 4.842-21.587-4.419L734.696-435v209.913q0 32.507-23.521 55.862-23.522 23.356-56.262 23.356H145.087Z"/>',
+  gear: '<path d="M410.043-65.869q-14.956 0-26.283-9.26-11.326-9.262-13.326-24.218l-15.435-97.044q-15.608-5.304-34.065-15.891-18.456-10.587-31.63-21.326l-89.043 41.87q-13.826 6.13-28.783 1.5-14.957-4.631-22.652-19.022L78.869-334.174q-8.261-13.391-4.413-27.783 3.848-14.391 15.674-23.652l82.608-60.174q-1.434-7.304-1.934-17.108-.5-9.805-.5-17.109 0-7.304.5-17.109.5-9.804 1.934-17.108L90.13-574.391q-11.826-9.261-15.674-23.652-3.848-14.392 4.413-27.783l69.957-124.348q7.695-13.827 22.652-18.74 14.957-4.913 28.783 1.218l90.174 41.304q12.608-10.174 30.782-20.478 18.174-10.304 33.782-15.174l15.435-99.174q2-14.391 13.326-23.935 11.327-9.543 26.283-9.543h139.914q14.956 0 26.283 9.543 11.326 9.544 13.326 23.935l15.435 98.174q15.608 5.87 34.282 15.674 18.674 9.804 31.413 20.978l89.043-41.304q13.826-6.131 28.783-1.218t22.652 18.74l70.522 123.348q7.696 13.391 4.348 28.283-3.348 14.891-16.739 24.152l-82.609 58.174q1.435 8.304 2.218 18.108.782 9.805.782 18.109 0 8.304-.782 17.609-.783 9.304-2.218 17.608l82.609 59.174q12.391 9.261 16.239 23.652 3.848 14.392-3.848 27.783l-71.087 125.479q-7.696 14.391-22.37 18.739-14.674 4.348-28.5-1.782l-89.609-41.87q-13.173 10.739-30.847 21.543-17.674 10.805-34.282 15.674l-15.435 97.043q-2 14.957-13.326 24.218-11.327 9.261-26.283 9.261H410.043ZM478.87-350q54 0 92-38t38-92q0-54-38-92t-92-38q-54 0-92 38t-38 92q0 54 38 92t92 38Z"/>',
+  sun: '<path d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM70-440.391q-16.707 0-28.158-11.501-11.451-11.502-11.451-28.283 0-16.782 11.451-28.108T70-519.609h100q16.707 0 28.158 11.501 11.451 11.502 11.451 28.283 0 16.782-11.451 28.108T170-440.391H70Zm720 0q-16.707 0-28.158-11.501-11.451-11.502-11.451-28.283 0-16.782 11.451-28.108T790-519.609h100q16.707 0 28.158 11.501 11.451 11.502 11.451 28.283 0 16.782-11.451 28.108T890-440.391H790Zm-310.175-310q-16.782 0-28.108-11.451T440.391-790v-100q0-16.707 11.501-28.158 11.502-11.451 28.283-11.451 16.782 0 28.108 11.451T519.609-890v100q0 16.707-11.501 28.158-11.502 11.451-28.283 11.451Zm0 720q-16.782 0-28.108-11.451T440.391-70v-100q0-16.707 11.501-28.158 11.502-11.451 28.283-11.451 16.782 0 28.108 11.451T519.609-170v100q0 16.707-11.501 28.158-11.502 11.451-28.283 11.451ZM233.217-670.652l-57-56q-11.826-11.826-11.455-28.386.37-16.56 11.352-28.848 11.722-11.723 28-11.723 16.277 0 28.669 11.826l56.565 57q10.826 11.826 10.826 27.783t-10.826 27.283q-11.391 11.326-27.848 11.891-16.457.566-28.283-10.826Zm494 494.435-56.565-57q-10.826-11.826-10.826-27.875t11.326-27.691q11.326-11.826 27.565-11.826 16.24 0 28.066 11.826l57 55.435q11.826 11.826 11.456 28.386-.371 16.56-11.353 28.848-11.722 11.723-28 11.723-16.277 0-28.669-11.826Zm-56-494.435q-11.826-11.826-11.826-28.065 0-16.24 11.826-28.066l55.435-57q11.826-11.826 28.386-11.456 16.56.371 28.848 11.353 11.723 11.722 11.723 28 0 16.277-11.826 28.669l-57 56.565q-10.826 10.826-27.147 10.826-16.32 0-28.419-10.826ZM176.114-176.114q-11.723-11.722-11.723-28 0-16.277 11.826-28.669l57-56.565q11.626-11.826 27.4-11.826t27.775 11.826q12.217 11.826 12.217 28.065 0 16.24-11.826 28.066l-55.435 57q-11.826 11.826-28.386 11.455-16.56-.37-28.848-11.352Z"/>',
+  moon: '<path d="M480.565-113.782q-155.087 0-260.935-105.566Q113.782-324.913 113.782-480q0-128.217 70.174-221.934 70.173-93.718 196.347-129.196 25.087-7.261 42.761-4.392 17.674 2.87 28.501 13.87 10.826 10.565 13.152 27.261 2.326 16.695-3.978 40.652-3.348 21.304-6.369 41.065-3.022 19.761-3.022 39.108 0 92.826 65.261 158.087t158.653 65.261q19.912 0 39.456-1.673 19.543-1.674 39.282-5.152 25.391-5.739 42.805-2.761 17.413 2.978 27.413 13.805 9.434 10.826 11.304 28.652 1.869 17.826-5.392 43.348-35.478 114.217-127.217 187.217-91.739 73-222.348 73Z"/>',
+  search: '<path d="M374.609-319.391q-112.119 0-189.864-77.826Q106.999-475.043 106.999-585t77.827-187.783q77.826-77.826 188.283-77.826 110.456 0 187.782 77.826 77.327 77.826 77.327 187.933 0 43.98-13.152 83.133-13.153 39.152-39.457 73.587l238.609 236.608q11.826 11.947 11.826 28.843 0 16.897-11.826 28.723-12.128 12.391-29.156 12.391t-28.41-12.391L529.043-370.999q-29.434 24.26-69.111 37.934-39.676 13.674-85.323 13.674Zm-.801-79.218q77.659 0 131.425-54.533Q558.999-507.674 558.999-585q0-77.326-53.849-131.858-53.849-54.533-131.342-54.533-78.326 0-132.958 54.533Q186.218-662.326 186.218-585q0 77.326 54.549 131.858 54.549 54.533 133.041 54.533Z"/>',
+  pencil: '<path d="M145.478-105.869q-16.957 0-28.283-11.326t-11.326-28.283v-82.044q0-15.957 6.413-31.131t17.239-26l550.217-549.782q8.566-9.131 20.979-14.196 12.413-5.065 25.543-5.065 12.131 0 24.261 5.065 12.131 5.065 22.827 13.63l62.653 60.958q9.565 10.695 14.13 23.109 4.565 12.413 4.565 25.108 0 12.696-5.065 25.327-5.065 12.63-13.63 21.761L285.784-129.521q-11.392 10.826-26.283 17.239-14.892 6.413-30.849 6.413h-83.174Zm584.478-581.522 40-39.435-41.565-42.13-40.565 40 42.13 41.565Z"/>',
+  people: '<path d="M25-247.782q0-38.957 19.978-70.566t55.935-47.87q74.13-32 134.326-46.565 60.196-14.565 123.891-14.565 64.827 0 124.24 14.282 59.413 14.283 133.543 46.848 35.957 15.696 56.436 47.305 20.478 31.609 20.478 71.131v30.043q0 32.913-23.153 56.066-23.152 23.152-56.631 23.152H104.218q-32.914 0-56.066-23.152-23.153-23.153-23.153-56.066v-30.043Zm705.783 109.261q9.522-18.956 16.283-38.261 6.761-19.305 6.761-40.957v-26.652q0-65.826-29-109.696-29-43.87-93.218-74.392 66.174 8.566 128.022 23.696 61.848 15.131 99.848 34.565 34.695 19 55.109 51.522 20.413 32.522 20.413 73.74v27.217q0 32.913-23.153 56.066-23.152 23.152-56.066 23.152H730.783ZM359.13-488.348q-69.391 0-113.087-43.696-43.695-43.696-43.695-113.652 0-69.392 43.695-113.088 43.696-43.695 113.087-43.695 69.392 0 113.37 43.695 43.979 43.696 43.979 113.088 0 69.956-43.979 113.652-43.978 43.696-113.37 43.696Zm380.915-157.348q0 69.391-43.979 113.369-43.978 43.979-113.37 43.979-11.565 0-24.5-1.783-12.934-1.782-25.63-6.348 25.13-26.13 37.63-64.043 12.5-37.913 12.5-85.174 0-46.696-12.5-82.892t-37.63-65.761q11.565-3.565 24.783-5.848 13.217-2.282 25.347-2.282 69.392 0 113.37 43.978 43.979 43.978 43.979 112.805Z"/>',
+  back: '<path d="m297.175-440.391 210.608 210.608q11.826 11.878 12.109 28.091.282 16.214-11.544 28.286-11.826 12.146-28.245 11.863-16.419-.283-28.451-12.109l-278-278q-6.079-6.224-9.235-13.501-3.157-7.277-3.157-14.91t3.157-14.865q3.156-7.233 9.235-13.42l278.565-278.565q12.674-11.827 28.49-11.827 15.815 0 27.641 11.827 11.826 12.391 11.826 28.31 0 15.919-11.826 27.821L297.175-519.609h477.347q16.886 0 28.53 11.326 11.644 11.326 11.644 28.283t-11.644 28.283q-11.644 11.326-28.53 11.326H297.175Z"/>',
+  chevR: '<path d="M516.434-481 346.217-651.217Q334.391-663.043 334.891-679t12.326-27.783q11.826-11.826 28.283-11.826t28.283 11.826l197.435 197.435q6.13 6.13 9.261 13.391 3.13 7.261 3.13 14.957 0 7.696-3.13 14.957-3.131 7.261-9.261 13.391L402.783-254.217Q390.957-242.391 375-242.891t-27.783-12.326q-11.826-11.826-11.826-28.283t11.826-28.283L516.434-481Z"/>',
+  chevUp: '<path d="M480-540.434 310.783-371.217Q298.957-359.391 283-359.891t-27.783-12.326q-11.826-11.826-11.826-28.283t11.826-28.283l196.435-196.435q11.826-11.826 28.348-11.826t28.348 11.826l197.435 197.435q11.826 11.826 11.826 27.783t-11.826 27.783q-11.826 11.826-28.283 11.826t-28.283-11.826L480-540.434Z"/>',
+  close: '<path d="M480-424.434 276.783-221.217Q264.957-209.391 249-209.391t-27.783-11.826Q209.391-233.043 209.391-249t11.826-27.783L424.434-480 221.217-683.217Q209.391-695.043 209.391-711t11.826-27.783q11.826-11.826 27.783-11.826t27.783 11.826L480-535.566l203.217-203.217q11.826-11.826 27.783-11.826t27.783 11.826q11.826 11.826 11.826 27.783t-11.826 27.783L535.566-480l203.217 203.217q11.826 11.826 11.826 27.783t-11.826 27.783Q726.957-209.391 711-209.391t-27.783-11.826L480-424.434Z"/>',
+  check: '<path d="m378-346.696 355.652-355.087q11.968-11.826 28.354-11.826 16.385 0 28.212 11.879 11.826 11.879 11.826 28.452 0 16.574-11.826 28.626l-383.87 383.87q-12.032 11.826-28.451 11.826t-28.245-11.826l-180.87-180.87q-11.826-12.119-11.609-28.712.218-16.593 12.097-28.419t28.452-11.826q16.574 0 28.626 11.826L378-346.696Z"/>',
+  checks: '<path d="M266.217-243.216 84.782-424.651q-11.826-11.826-11.609-28.283.218-16.457 12.044-28.283t28.283-11.826q16.457 0 28.283 11.826L294-328l56.566 56.566-27.653 28.218q-12.391 12.391-28.63 12.108-16.24-.282-28.066-12.108Zm169.435-13.566-182-182q-11.826-11.827-11.326-28.283.5-16.457 12.891-28.848 11.826-11.261 28.283-11.261t27.718 11.261L464-342.131l355.652-355.087q11.261-11.826 27.718-12.109 16.456-.282 28.848 11.544 11.826 11.826 11.826 28.566 0 16.739-11.826 28.565l-383.87 383.87Q480.522-244.956 464-244.956t-28.348-11.826ZM464-412.565l-56.001-56.566 229.217-229.217q11.827-11.826 28.283-11.826 16.457 0 28.283 11.826 11.261 11.826 11.261 28.283 0 16.456-11.261 27.717L464-412.565Z"/>',
+  send: '<path d="M162.565-170.652q-20.087 8.261-37.826-3.065-17.74-11.326-17.74-32.413v-187L428.218-480l-321.219-88.87v-185q0-21.087 17.74-32.413 17.739-11.326 37.826-3.63l647.478 272.869q24.218 10.261 24.218 37.044 0 26.783-24.218 37.044L162.565-170.652Z"/>',
+  mic: '<path d="M480-403.782q-49.783 0-83.305-35.438-33.522-35.439-33.522-86.389v-248.173q0-47.885 33.963-81.856t82.805-33.971q48.842 0 83.147 33.971 34.304 33.971 34.304 81.856v248.173q0 50.95-33.804 86.389-33.805 35.438-83.588 35.438Zm-36.218 273v-100.912q-102.217-11-176.392-82.022-74.174-71.022-86.869-174.675-2.566-15.114 7.723-26.166 10.288-11.052 26.022-11.052 15.733 0 26.494 10.979 10.761 10.978 13.892 26.804 13.696 82.696 78.385 134.479 64.689 51.782 146.609 51.782 83.615 0 147.811-51.782 64.195-51.783 78.456-134.479 2.566-15.826 13.502-26.804 10.937-10.979 26.587-10.979 15.651 0 25.564 11.335 9.913 11.334 7.913 26.448-13.261 102.088-86.652 173.61-73.392 71.522-176.609 82.522v100.912q0 15.577-10.654 26.18t-25.739 10.603q-15.086 0-25.564-10.603-10.479-10.603-10.479-26.18Z"/>',
+  micOff: '<path d="m712.567-354.782-53.175-53.175q14.739-16.608 22.326-37.499 7.587-20.892 11.022-42.935 2.565-15.261 13.043-26.239 10.479-10.979 26.305-10.979 15.261 0 25.457 10.979 10.195 10.978 7.63 26.239-5 36.87-17.869 70.804-12.87 33.935-34.739 62.805ZM577.784-488.435 352.826-713.393v-80.303q5.652-39.174 37.696-67.544 32.043-28.369 75.739-28.369 48.783 0 83.088 34.022 34.304 34.022 34.304 82.805v247.173q0 6.87-1.217 19.153-1.218 12.282-4.652 18.021ZM430.043-130.782V-232.26q-102.217-11.565-176.392-82.022-74.174-70.456-86.869-174.109-2.566-15.261 7.63-26.239 10.196-10.979 26.022-10.979 15.826 0 26.305 10.979 10.478 10.978 13.609 26.804 14.261 82.131 79.022 134.196 64.76 52.065 146.891 52.065 42.391 0 80.283-14.761 37.891-14.761 69.152-40.152l52.61 52.609q-33.827 30.522-75.783 48.283-41.957 17.761-90.044 23.326v101.478q0 15.827-10.479 26.305-10.478 10.478-25.739 10.478-15.826 0-26.022-10.478-10.196-10.478-10.196-26.305Zm378 51.13L55-832.13q-8.565-8.566-8.848-20.979-.282-12.413 8.848-21.543 8.565-8.566 20.978-8.566 12.413 0 21.544 8.566L850-121.609q8.565 8.565 8.848 20.696.282 12.13-8.848 21.26-8.565 8.566-20.978 8.566-12.413 0-20.979-8.566Z"/>',
+  camOff: '<path d="M860.218-309.479 734.696-435v117.218L237.782-814.696h417.131q32.478 0 56.131 23.652 23.652 23.653 23.652 56.131V-525l125.522-125.521q8.695-9.261 21.587-4.348 12.891 4.913 12.891 17.739v314.26q0 12.826-12.891 17.739-12.892 4.913-21.587-4.348ZM830.957-42.348 53.782-820.087q-10.13-10.131-10.413-23.261-.282-13.131 10.413-23.261 10.13-10.696 23.261-10.696 13.13 0 23.261 10.696l778.305 777.74q10.131 10.695 9.848 23.826-.283 13.13-10.413 23.26-10.696 10.131-23.826 10.131-13.131 0-23.261-10.695ZM152.782-814.696l580.784 581.348v19q-3.392 28.522-26.196 48.501-22.805 19.978-52.457 19.978H145.087q-32.478 0-55.848-23.37-23.37-23.37-23.37-55.848v-509.826q0-29.652 19.978-52.457 19.979-22.804 48.501-26.196l18.434-1.13Z"/>',
+  camera: '<path d="M480-263.609q73.696 0 123.544-49.847 49.847-49.848 49.847-123.261 0-74.413-49.847-124.044-49.848-49.63-123.261-49.63-74.413 0-124.044 49.583-49.63 49.583-49.63 123.808 0 73.696 49.583 123.544Q405.775-263.609 480-263.609Zm0-71.304q-44.609 0-73.348-29.239-28.739-29.239-28.739-72.848 0-44.609 28.739-73.63 28.739-29.022 73.348-29.022 43.609 0 73.13 29.022 29.522 29.021 29.522 73.63 0 43.609-29.522 72.848-29.521 29.239-73.13 29.239ZM145.087-105.869q-32.507 0-55.862-23.356-23.356-23.355-23.356-55.862v-502.826q0-31.74 23.356-55.762 23.355-24.021 55.862-24.021h134.565l55.565-62.609q10.826-12.696 25.653-18.544 14.826-5.847 31.652-5.847h175.521q16.191 0 31.052 5.847 14.862 5.848 25.688 18.544l56.13 62.609h134q31.74 0 55.762 24.021 24.021 24.022 24.021 55.762v502.826q0 32.507-24.021 55.862-24.022 23.356-55.762 23.356H145.087Z"/>',
+  image: '<path d="M185.087-105.869q-32.507 0-55.862-23.356-23.356-23.355-23.356-55.862v-589.826q0-32.74 23.356-56.262 23.355-23.521 55.862-23.521h589.826q32.74 0 56.262 23.521 23.521 23.522 23.521 56.262v589.826q0 32.507-23.521 55.862-23.522 23.356-56.262 23.356H185.087Zm82.609-166.044h425.608q12.674 0 17.664-10.614 4.989-10.614-1.707-21.299l-115.304-156q-6.305-7.696-16.044-7.979-9.739-.282-15.87 7.979L446-310.479l-76.478-105.347q-6.87-8.261-16.609-7.979-9.739.283-15.87 7.979l-84.304 112q-7.696 10.685-2.707 21.299 4.99 10.614 17.664 10.614Z"/>',
+  play: '<path d="M305.869-250.087v-465.826q0-18.522 11.866-29.349 11.867-10.826 27.501-10.826 5.241 0 10.72 1.283 5.479 1.282 11.106 4.373l366.504 234.519q8.978 6.13 13.75 14.391T752.088-483q0 10.261-4.772 18.522t-13.75 14.391l-366.504 234.52q-5.627 3.09-11.12 4.09-5.492 1-10.747 1-15.674 0-27.5-10.417-11.826-10.416-11.826-29.193Z"/>',
+  pause: '<path d="M627.806-173.999q-32.839 0-56.214-23.436-23.375-23.437-23.375-56.347v-452.436q0-32.91 23.385-56.347 23.385-23.436 56.224-23.436h55q32.838 0 56.116 23.436 23.277 23.437 23.277 56.347v452.436q0 32.91-23.287 56.347-23.288 23.436-56.126 23.436h-55Zm-350.437 0q-32.838 0-56.213-23.436-23.375-23.437-23.375-56.347v-452.436q0-32.91 23.385-56.347 23.385-23.436 56.223-23.436h55q32.839 0 56.116 23.436 23.278 23.437 23.278 56.347v452.436q0 32.91-23.288 56.347-23.287 23.436-56.126 23.436h-55Z"/>',
+  lock: '<path d="M225.087-67q-32.677 0-55.948-23.27-23.27-23.27-23.27-55.948v-423.825q0-32.911 23.27-56.347 23.271-23.437 55.948-23.437h58.695v-83.564q0-82.434 57.166-140.174 57.166-57.74 139.022-57.74t139.052 57.74q57.196 57.74 57.196 140.174v83.564h58.695q32.91 0 56.347 23.437 23.436 23.436 23.436 56.347v423.825q0 32.678-23.436 55.948Q767.823-67 734.913-67H225.087Zm255.081-214.13q31.832 0 54.332-22.032Q557-325.193 557-356.13q0-30-22.668-54.5t-54.5-24.5q-31.832 0-54.332 24.5t-22.5 55q0 30.5 22.668 52.5t54.5 22ZM363.001-649.827h233.998v-83.434q0-49.964-33.792-84.112-33.793-34.148-82.956-34.148-49.164 0-83.207 34.148-34.043 34.148-34.043 84.112v83.434Z"/>',
+  laptop: '<path d="M63.218-139.086q-26.46 0-44.839-19.545Q0-178.177 0-205.869h146.087q-32.507 0-55.862-23.356-23.356-23.355-23.356-55.862v-489.826q0-32.74 23.356-56.262 23.355-23.521 55.862-23.521h667.826q32.74 0 56.262 23.521 23.521 23.522 23.521 56.262v489.826q0 32.507-23.521 55.862-23.522 23.356-56.262 23.356H960q0 27.826-19.379 47.305-19.38 19.478-46.839 19.478H63.218ZM480-182q14 0 24-10t10-24q0-14-10-24t-24-10q-14 0-24 10t-10 24q0 14 10 24t24 10Z"/>',
+  storage: '<path d="M187.782-127.216q-35.887 0-61.444-25.747-25.556-25.748-25.556-61.904 0-35.527 25.556-61.221 25.557-25.694 61.444-25.694h584.436q36.121 0 61.843 25.779 25.723 25.779 25.723 61.589t-25.723 61.504q-25.722 25.694-61.843 25.694H187.782Zm0-531.002q-35.887 0-61.444-25.747-25.556-25.748-25.556-61.904 0-35.527 25.556-61.221 25.557-25.694 61.444-25.694h584.436q36.121 0 61.843 25.779 25.723 25.779 25.723 61.589t-25.723 61.504q-25.722 25.694-61.843 25.694H187.782Zm0 265.219q-35.887 0-61.444-25.617-25.556-25.617-25.556-61.589 0-35.972 25.556-61.384 25.557-25.412 61.444-25.412h584.436q36.121 0 61.843 25.617 25.723 25.617 25.723 61.589 0 35.972-25.723 61.384-25.722 25.412-61.843 25.412H187.782Zm31.399-313.393q17.132 0 28.367-11.024 11.235-11.025 11.235-27.875 0-16.849-11.024-28.367-11.025-11.517-28.157-11.517-17.132 0-28.367 11.264Q180-762.646 180-745.994q0 17.132 11.024 28.367 11.025 11.235 28.157 11.235Zm0 265.783q17.132 0 28.367-11.024t11.235-28.156q0-17.133-11.024-28.368-11.025-11.234-28.157-11.234-17.132 0-28.367 11.024T180-480.211q0 17.133 11.024 28.368 11.025 11.234 28.157 11.234Zm0 265.219q17.132 0 28.367-11.024 11.235-11.025 11.235-27.874 0-16.85-11.024-28.368-11.025-11.517-28.157-11.517-17.132 0-28.367 11.264Q180-231.644 180-214.992q0 17.132 11.024 28.367 11.025 11.235 28.157 11.235Z"/>',
+  logout: '<path d="M185.087-105.869q-32.507 0-55.862-23.356-23.356-23.355-23.356-55.862v-589.826q0-32.74 23.356-56.262 23.355-23.521 55.862-23.521h257.695q16.707 0 28.158 11.833 11.451 11.834 11.451 28.566t-11.451 28.058q-11.451 11.326-28.158 11.326H185.087v589.826h257.695q16.707 0 28.158 11.501 11.451 11.502 11.451 28.283 0 16.782-11.451 28.108t-28.158 11.326H185.087Zm517.868-334.522H396.218q-16.707 0-28.158-11.501-11.451-11.502-11.451-28.283 0-16.782 11.451-28.108t28.158-11.326h304.737L629.565-591q-11.827-11.945-11.327-28.125t12.327-27.724q11.826-12.108 28.086-11.826 16.26.283 28.479 12.109l139.783 139.783q11.261 12.032 11.261 27.886t-11.261 27.68L688.13-312.434q-11.626 11.826-27.682 11.609-16.057-.218-28.275-12.044-11.435-11.826-11.741-28.212-.306-16.386 12.133-28.354l70.39-70.956Z"/>',
+  trash: '<path d="M256.478-105.869q-33.49 0-56.637-22.981-23.147-22.98-23.147-56.237v-560.391h-11q-16.706 0-28.158-11.502-11.451-11.501-11.451-28.283 0-16.781 11.451-28.107 11.452-11.326 28.158-11.326h172.697q0-16.957 11.451-28.566 11.451-11.609 28.158-11.609h203.435q16.706 0 28.158 11.769 11.451 11.77 11.451 28.406h173.262q16.706 0 28.158 11.501 11.451 11.502 11.451 28.283 0 16.782-11.451 28.108-11.452 11.326-28.158 11.326h-11v560.391q0 33.257-23.147 56.237-23.147 22.981-56.637 22.981H256.478Zm138.154-160.696q14.803 0 24.716-10.116t9.913-24.406v-329.956q0-14.291-10.166-24.406-10.167-10.116-24.531-10.116-15.086 0-24.999 10.116-9.913 10.115-9.913 24.406v329.956q0 14.29 10.088 24.406 10.089 10.116 24.892 10.116Zm171.479 0q14.411 0 24.607-10.116 10.195-10.116 10.195-24.406v-329.956q0-14.291-10.311-24.406-10.312-10.116-24.892-10.116t-24.775 10.116q-10.196 10.115-10.196 24.406v329.956q0 14.29 10.48 24.406 10.481 10.116 24.892 10.116Z"/>',
+  plus: '<path d="M440.391-440.391H225.478q-16.707 0-28.158-11.501-11.451-11.502-11.451-28.283 0-16.782 11.451-28.108t28.158-11.326h214.913v-214.913q0-16.636 11.501-28.405 11.502-11.769 28.283-11.769 16.782 0 28.108 11.769t11.326 28.405v214.913h214.913q16.636 0 28.405 11.501 11.769 11.502 11.769 28.283 0 16.782-11.769 28.108t-28.405 11.326H519.609v214.913q0 16.707-11.501 28.158-11.502 11.451-28.283 11.451-16.782 0-28.108-11.451t-11.326-28.158v-214.913Z"/>',
+  dots: '<path d="M480.281-140.782q-22.542 0-38.52-15.968-15.979-15.968-15.979-38.391 0-21.893 15.927-38.267 15.927-16.374 38.293-16.374 22.824 0 38.52 16.445 15.696 16.445 15.696 38.522 0 22.077-15.698 38.055-15.697 15.978-38.239 15.978Zm0-285q-22.542 0-38.52-15.927-15.979-15.927-15.979-38.293 0-22.824 15.927-38.52 15.927-15.696 38.293-15.696 22.824 0 38.52 15.698 15.696 15.697 15.696 38.239 0 22.542-15.698 38.52-15.697 15.979-38.239 15.979Zm0-284.436q-22.542 0-38.52-16.14-15.979-16.14-15.979-38.804 0-22.665 15.927-38.643 15.927-15.979 38.293-15.979 22.824 0 38.52 16.12 15.696 16.12 15.696 38.785 0 22.665-15.698 38.663-15.697 15.998-38.239 15.998Z"/>',
+  menu: '<path d="M180-600h600M180-360h600" fill="none" stroke="currentColor" stroke-width="110" stroke-linecap="round"/>',
+  block: '<path d="M480-65.869q-85.826 0-161.37-32.63-75.543-32.631-131.804-88.892-56.261-56.261-88.61-131.804Q65.87-394.739 65.87-481.13q0-85.261 32.63-160.805 32.631-75.544 88.609-131.522 55.979-55.978 131.522-88.609 75.544-32.63 161.37-32.63 85.826 0 161.37 32.63 75.543 32.631 131.522 88.609 55.978 55.978 88.891 131.522 32.913 75.544 32.913 160.805 0 86.391-32.63 161.935-32.631 75.543-88.892 131.804-56.261 56.261-131.804 88.892Q565.826-65.87 480-65.87Zm0-79.218q57.622 0 111.571-18.239 53.95-18.239 96.689-55.544L217.739-688.26q-35.174 43.739-53.913 97.081-18.739 53.343-18.739 110.049 0 140.679 97.4 238.361Q339.886-145.087 480-145.087Zm261.826-128.348q33.044-43.305 53.065-96.689 20.022-53.385 20.022-111.006 0-139.549-97.4-236.666Q620.114-814.913 480-814.913q-57.271 0-110.048 18.457Q317.174-778 272.87-742.391l468.956 468.956Z"/>',
+  eye: '<path d="M480.118-330Q551-330 600.5-379.618q49.5-49.617 49.5-120.5Q650-571 600.382-620.5q-49.617-49.5-120.5-49.5Q409-670 359.5-620.382q-49.5 49.617-49.5 120.5Q310-429 359.618-379.5q49.617 49.5 120.5 49.5Zm-.22-67.044q-42.941 0-72.898-30.059-29.956-30.058-29.956-72.999 0-42.941 30.059-72.898 30.058-29.956 72.999-29.956 42.941 0 72.898 30.059 29.956 30.058 29.956 72.999 0 42.941-30.059 72.898-30.058 29.956-72.999 29.956ZM480-186.999q-137.826 0-250.841-76.665-113.015-76.664-180.638-197.292-5.13-9.268-7.695-19.176-2.566-9.909-2.566-19.892 0-9.984 2.566-19.836 2.565-9.852 7.695-19.184 67.623-120.628 180.638-197.292Q342.174-813.001 480-813.001q137.826 0 250.841 76.665 113.015 76.664 180.638 197.292 5.13 9.268 7.695 19.176 2.566 9.909 2.566 19.892 0 9.984-2.566 19.836-2.565 9.852-7.695 19.184-67.623 120.628-180.638 197.292Q617.826-186.999 480-186.999Z"/>',
+  callIn: '<path d="M226.609-185.869q-16.707 0-28.158-11.451-11.452-11.451-11.452-28.723v-336q0-16.707 11.502-28.158t28.283-11.451q16.781 0 28.107 11.451 11.327 11.451 11.327 28.158v240.825l465.13-464.565q11.826-11.826 27.5-11.826t28.065 11.826Q798.74-773.957 798.74-758t-11.827 27.783L321.784-265.652h240.825q16.706 0 28.157 11.501 11.452 11.502 11.452 28.283 0 17.347-11.452 28.673-11.451 11.326-28.157 11.326h-336Z"/>',
+  callOut: '<path d="M693.782-638.782 229.218-174.217q-12.392 11.826-28.066 11.826t-27.5-11.826Q161.26-186.043 161.26-202t12.392-27.783l464.564-464.565H397.391q-16.706 0-28.157-11.501-11.452-11.502-11.452-28.848 0-16.782 11.452-28.108 11.451-11.326 28.157-11.326h336q16.707 0 28.158 11.451 11.452 11.451 11.452 28.158v336q0 17.272-11.502 28.723t-28.283 11.451q-16.781 0-28.107-11.451-11.327-11.451-11.327-28.723v-240.26Z"/>',
+  pin: '<path d="m648.696-462.696 86 77v79.783H519.609v239.305L480-27l-39.609-39.61v-239.304H225.869v-79.783l80-77v-322.261h-50v-79.218h442.827v79.218h-50v322.261Z"/>',
+  bulb: '<path d="M479.98-53.999q-35.676 0-60.871-26.326-25.196-26.326-25.196-64.848h172.174q0 38.522-25.216 64.848-25.215 26.326-60.891 26.326ZM347.397-210.565q-14.644 0-23.999-9.458-9.355-9.457-9.355-23.874 0-14.175 9.475-23.813 9.475-9.638 23.917-9.638H613.13q14.202 0 23.514 9.641 9.313 9.64 9.313 23.82t-9.313 23.751q-9.312 9.571-23.514 9.571H347.397Zm-28.354-131.174Q249.652-387 207.76-455.057q-41.891-68.058-41.891-153.812 0-127.512 93.073-220.822t220.892-93.31q127.818 0 221.34 93.31t93.522 220.821q0 85.522-41.391 153.696Q711.913-387 640.957-341.739H319.043Z"/>',
+  archive: '<path d="M185.087-105.869q-33.257 0-56.237-22.981-22.981-22.98-22.981-56.237v-508.651q0-13.274 4.413-25.842t12.674-23.159l63.87-82.87q10.685-13.846 26.523-21.467 15.838-7.62 33.347-7.62h466.173q16.925 0 32.77 7.62 15.845 7.621 26.535 21.467l65.435 82.87q7.696 10.591 12.392 23.159 4.695 12.568 4.695 25.842v508.651q0 33.257-23.146 56.237-23.147 22.981-56.637 22.981H185.087Zm26.609-623.609h535.608l-36.409-46H247.696l-36 46Zm268.019 151.304q-14.976 0-25.172 10.399-10.195 10.398-10.195 25.254v144.998l-54.696-54.695q-9.668-9.695-23.377-9.413-13.71.283-23.971 10.684-9.695 9.835-9.413 23.667.283 13.833 9.979 23.541l108.782 109.348q11.826 11.826 28.065 11.826 16.24 0 28.066-11.826l109.913-109.913q9.695-9.669 9.695-23.661t-10.118-24.253q-9.276-9.695-23.253-9.695t-23.672 9.695l-54.696 54.695v-144.998q0-14.856-10.48-25.254-10.48-10.399-25.457-10.399Z"/>',
+  clock: '<path d="M519.218-495.648v-158.873q0-15.643-10.254-25.93-10.253-10.288-25.845-10.288-15.592 0-25.964 10.288-10.373 10.287-10.373 25.93v173.391q0 7.695 2.566 14.31 2.565 6.615 7.695 12.907L594.26-311.696Q605.672-300 621.358-300.5q15.685-.5 26.946-11.196 11.261-10.695 11.261-26.522 0-15.826-11.261-27.087L519.218-495.648Zm-39.14 429.78q-85.469 0-160.943-32.556-75.473-32.555-131.802-88.863-56.33-56.308-88.897-131.753-32.567-75.444-32.567-160.898 0-85.453 32.678-160.99 32.677-75.536 88.833-131.692 56.156-56.156 131.639-89.116T480-894.696q85.498 0 160.981 32.96 75.483 32.96 131.639 89.116 56.156 56.156 89.116 131.639T894.696-480q0 85.498-32.96 160.981-32.96 75.483-89.116 131.639-56.156 56.156-131.614 88.833-75.459 32.678-160.928 32.678Z"/>',
+  reply: '<path d="m258.045-484.391 125.607 125.608q11.261 11.826 11.044 27.783-.217 15.957-11.478 27.783-11.827 11.826-28.566 11.826-16.739 0-28-11.826l-193-192.435Q121.826-507.478 121.826-524t11.826-28.348l194-193.435q11.826-11.826 28.283-11.826 16.456 0 28.283 11.826 11.261 11.826 11.261 28.283t-11.261 27.718L258.045-563.609h388.477q88.957 0 148.566 59.609 59.608 59.609 59.608 148v130.522q0 16.957-11.608 28.283-11.609 11.326-28.566 11.326t-28.283-11.326q-11.326-11.326-11.326-28.283V-356q0-56.609-35.891-92.5-35.892-35.891-92.5-35.891H258.045Z"/>',
+  copy: '<path d="M314.696-195.478q-32.507 0-55.862-23.356-23.356-23.355-23.356-55.862v-549.826q0-32.74 23.356-56.262 23.355-23.522 55.862-23.522h429.826q32.74 0 56.262 23.522t23.522 56.262v549.826q0 32.507-23.522 55.862-23.522 23.356-56.262 23.356H314.696ZM175.478-55.694q-32.74 0-56.262-23.522t-23.522-56.262v-589.435q0-16.957 11.327-28.283 11.326-11.326 28.565-11.326 17.24 0 28.566 11.326t11.326 28.283v589.435h469.435q16.957 0 28.283 11.326t11.326 28.566q0 17.24-11.326 28.565-11.326 11.327-28.283 11.327H175.478Z"/>',
+  poll: '<path d="M737.825-145.869q-31.936 0-54.315-21.975-22.38-21.976-22.38-54.087v-147.555q0-32.111 22.545-54.421 22.544-22.311 54.587-22.311 32.043 0 54.239 22.311 22.195 22.31 22.195 54.421v147.555q0 32.111-22.351 54.087-22.351 21.975-54.52 21.975Zm-257.914 0q-31.737 0-53.933-22.258t-22.196-54.115v-515.516q0-31.857 22.002-54.398 22.002-22.54 54.305-22.54 31.737 0 53.933 22.608t22.196 54.175v515.661q0 31.867-22.002 54.125t-54.305 22.258Zm-257.608 0q-32.043 0-54.238-21.975-22.196-21.976-22.196-54.143v-315.842q0-32.167 22.284-54.517t54.327-22.35q32.043 0 54.216 22.35 22.174 22.35 22.174 54.517v315.842q0 32.167-22.262 54.143-22.262 21.975-54.305 21.975Z"/>',
+  music: '<path d="M388.478-104.173q-66.688 0-113.149-46.461-46.46-46.46-46.46-113.148 0-66.689 46.46-113.149 46.461-46.46 113.149-46.46 25.092 0 45.089 6.586 19.998 6.587 35.302 18.326v-417.739q0-16.886 11.326-28.53 11.326-11.644 28.283-11.644h183.609q16.957 0 28.283 11.644t11.326 28.53v75q0 16.957-11.326 28.283t-28.283 11.326h-144v437.827q0 66.688-46.46 113.148-46.461 46.461-113.149 46.461Z"/>',
+  shield: '<path d="m439-446.522-77.304-77.304q-9.566-9.565-23.979-9.565-14.413 0-24.543 10.13-9.565 9.565-9.565 23.696 0 14.13 9.565 24.261l94.478 95.478q11.826 12.391 28.348 12.391t28.348-12.391l180.913-180.913q10.13-9.565 10.13-23.478 0-13.913-10.13-23.044-9.131-9.13-23.544-8.63t-22.978 9.63L439-446.522Zm41 376.088q-6.696 0-12.891-1.283-6.196-1.282-12.327-3.848-141.826-47-225.37-173.587Q145.869-375.739 145.869-523v-192.043q0-25.218 14.109-46.088t37.326-29.565l254.913-95.305q13.826-5.13 27.783-5.13t27.783 5.13l254.913 95.305q23.217 8.695 37.609 29.565 14.391 20.87 14.391 46.088V-523q0 147.261-83.826 273.848-83.826 126.587-225.652 173.587-6.131 2.566-12.327 3.848-6.195 1.283-12.891 1.283Z"/>',
+  bell: '<path d="M185.478-185.869q-16.957 0-28.283-11.326t-11.326-28.283q0-16.957 11.326-28.283t28.283-11.326h35.304v-289.869q0-88.914 51.478-160.588 51.478-71.674 138.131-90.369v-18.609q0-29.475 20.185-49.825 20.185-20.349 49.424-20.349t49.424 20.349q20.185 20.35 20.185 49.825v18.609q86.653 18.13 138.414 90 51.761 71.87 51.761 160.957v289.869h34.738q16.886 0 28.53 11.326 11.644 11.326 11.644 28.283t-11.644 28.283q-11.644 11.326-28.53 11.326H185.478ZM480.283-60.782q-34.979 0-59.892-24.863-24.913-24.864-24.913-60.224h169.609q0 35.261-24.913 60.174-24.913 24.913-59.891 24.913Z"/>',
+  bellOff: '<path d="M685.218-185.869h-499.74q-16.957 0-28.283-11.326t-11.326-28.283q0-16.957 11.326-28.283t28.283-11.326h35.304v-289.869q0-38.653 9.978-75.74 9.978-37.087 31.5-70.609l6.825 146.349h47.48L86.956-784q-10.13-10.13-9.848-23.261.283-13.13 10.413-23.261 10.13-9.565 23.261-9.565 13.131 0 23.261 9.565l699.262 700.827q10.13 10.13 10.13 23.261 0 13.13-10.13 23.26-10.131 10.131-23.261 10.131-13.131 0-23.261-10.13L685.218-185.87Zm54.566-132.391L306.043-751.001q22.435-20.739 48.239-34.891 25.805-14.152 56.109-20.021v-18.609q0-29.522 20.326-49.848T480-894.696q28.957 0 49.283 20.326t20.326 49.848v18.609q86.653 17.565 138.414 89.717 51.761 72.153 51.761 161.24v236.696ZM480.565-60.782q-35.261 0-60.174-24.913-24.913-24.913-24.913-60.174h169.609q0 35.261-24.913 60.174-24.913 24.913-59.609 24.913Z"/>',
+  smile: '<path d="M479.725-261q54.651 0 102.985-23.587 48.333-23.587 77.899-68.891 9.13-12.131 2.065-25.826Q655.609-393 641.478-393q-9.48 0-16.501 4.348-7.021 4.348-13.151 10.913-22.928 30.24-57.716 45.881-34.788 15.64-73.253 15.64-38.466 0-73.636-14.64-35.171-14.641-58.047-45.881-5.13-6.565-12.734-11.413Q328.837-393 319.87-393q-14.184 0-20.114 15.044-5.93 15.043 3.766 29.174 30.054 43.717 76.659 65.749Q426.786-261 479.725-261Zm142.884-268.609q23.63 0 40.511-16.88Q680-563.37 680-587q0-23.63-16.88-40.511-16.881-16.88-40.794-16.88-23.348 0-39.946 16.813-16.598 16.815-16.598 40.511 0 23.697 16.551 40.578 16.551 16.88 40.276 16.88Zm-284.935 0q23.348 0 39.946-16.813 16.598-16.815 16.598-40.511 0-23.697-16.551-40.578-16.551-16.88-40.276-16.88-23.63 0-40.511 16.88Q280-610.63 280-587q0 23.63 16.88 40.511 16.881 16.88 40.794 16.88Zm142.404 463.74q-85.904 0-161.448-32.348-75.543-32.348-131.804-88.609-56.261-56.261-88.61-131.726-32.347-75.466-32.347-161.37 0-85.904 32.348-161.448 32.348-75.543 88.52-131.834t131.679-88.892q75.507-32.6 161.459-32.6 85.951 0 161.562 32.557 75.61 32.557 131.859 88.772 56.248 56.216 88.824 131.782Q894.696-566.018 894.696-480q0 85.982-32.6 161.517-32.601 75.534-88.892 131.726-56.291 56.192-131.756 88.54-75.466 32.348-161.37 32.348ZM480-480Zm0 334.913q140.114 0 237.513-97.4 97.4-97.399 97.4-237.513t-97.4-237.513q-97.399-97.4-237.513-97.4t-237.513 97.4q-97.4 97.399-97.4 237.513t97.4 237.513q97.399 97.4 237.513 97.4Z"/>',
+  clip: '<path d="M460.051-64.173q-97.834 0-166.856-67.336Q224.173-198.844 224.173-296v-436.218q0-69.596 49.012-118.581 49.011-48.985 118.459-48.985 70.447 0 119.206 48.985t48.759 119.581v396.827q0 41.956-28.826 71.282-28.826 29.327-71.066 29.327-42.239 0-70.783-31.044-28.543-31.044-28.543-74.565V-708q0-11.109 7.978-18.663 7.979-7.555 18.805-7.555t18.522 7.555q7.695 7.554 7.695 18.663v371.609q0 20.798 13.543 35.486 13.542 14.687 33.126 14.687 19.583 0 33.066-14.187 13.483-14.188 13.483-33.986v-397.827q0-48-33.5-81t-81.5-33q-48 0-81.5 33t-33.5 81v438.023q0 74.875 53.777 126.231 53.778 51.355 129.544 51.355 76.766 0 130.114-51.798Q643.391-220.205 643.391-296v-412q0-11.109 7.555-18.663 7.554-7.555 18.545-7.555 10.99 0 18.946 7.555 7.955 7.554 7.955 18.663v411q0 97.156-69.254 164.991-69.254 67.836-167.087 67.836Z"/>',
+  speaker: '<path d="M791.305-481q0-92.87-52.217-167.587-52.218-74.717-136.653-109.848-13.13-5.235-18.13-17.248-5-12.013 1.13-24.435 5.566-13.404 18.914-18.469 13.347-5.065 27.478.421 102.13 42.775 163.913 133.806 61.783 91.031 61.783 203.261 0 112.229-61.783 203.36-61.783 91.13-163.913 133.905-14.131 5.486-27.478.421-13.348-5.065-18.914-18.356-6.13-12.316-1.13-24.645 5-12.328 18.13-17.716 84.435-34.566 136.653-109.283Q791.305-388.13 791.305-481ZM270.687-345.869H142.652q-17.522 0-28.848-11.326-11.327-11.326-11.327-28.283v-189.044q0-16.886 11.327-28.53 11.326-11.644 28.848-11.644h128.035l152.661-151.827q18.522-19.087 43.239-9.043 24.718 10.043 24.718 36.261v518.045q0 26.889-24.718 36.879-24.717 9.991-43.239-9.096L270.687-345.869ZM677.523-480q0 52.565-26.848 95.413t-75.544 65.978q-9.13 4.566-16.478-1-7.348-5.565-7.348-15.211v-291.36q0-9.646 7.348-14.929 7.348-5.282 16.478-.717 48.696 23.13 75.544 66.696 26.848 43.565 26.848 95.13Z"/>',
+  share: '<path d="M225.087-23.043q-32.507 0-55.862-23.521-23.356-23.522-23.356-56.262v-480.173q0-31.913 23.356-55.566 23.355-23.652 55.862-23.652h114.695q16.706 0 28.158 11.502 11.451 11.501 11.451 28.283 0 16.781-11.451 28.107-11.452 11.326-28.158 11.326H225.087v480.173h509.826v-480.173H618.784q-17.272 0-28.724-11.501-11.451-11.502-11.451-28.283 0-16.782 11.451-28.108 11.452-11.326 28.724-11.326h116.129q32.74 0 56.262 23.652 23.521 23.653 23.521 55.566v480.173q0 32.74-23.521 56.262-23.522 23.521-56.262 23.521H225.087Zm214.304-761.173-60.217 60.217q-11.826 11.826-27.999 12.131-16.173.305-27.845-11.543-11.548-11.849-11.548-28.306t11.982-28.439l126.888-128.453q12.032-11.826 28.451-11.826t28.245 11.826L635.392-780q11.826 11.968 11.826 28.011 0 16.044-11.566 27.713-11.692 11.668-28.03 11.668t-28.231-11.826l-60.782-59.782v412.303q0 16.707-11.501 28.158-11.502 11.451-28.283 11.451-16.782 0-28.108-11.451t-11.326-28.158v-412.303Z"/>',
+  chatPlus: '<path d="m225.869-225.869-92.043 92.043q-19.087 19.087-43.522 8.958t-24.435-36.176v-653.869q0-32.74 23.356-56.262 23.355-23.521 55.862-23.521h669.826q32.74 0 56.262 23.521 23.521 23.522 23.521 56.262v509.826q0 32.507-23.521 55.862-23.522 23.356-56.262 23.356H225.869Zm220.74-300.74V-430q0 14.191 9.41 23.791t24.156 9.6q14.747 0 23.982-9.359 9.234-9.36 9.234-24.23v-96.411H610q14.191 0 23.791-9.41t9.6-24.156q0-14.747-9.359-23.982-9.36-9.234-24.23-9.234h-96.411V-690q0-14.191-9.41-23.791t-24.156-9.6q-14.747 0-23.982 9.359-9.234 9.36-9.234 24.23v96.411H350q-14.191 0-23.791 9.41t-9.6 24.156q0 14.747 9.359 23.982 9.36 9.234 24.23 9.234h96.411Z"/>',
+  dotsH: '<path d="M194.815-425.782q-22.077 0-38.055-15.927-15.978-15.927-15.978-38.293 0-22.824 15.968-38.52 15.968-15.696 38.391-15.696 21.893 0 38.267 15.698 16.374 15.697 16.374 38.239 0 22.542-16.445 38.52-16.445 15.979-38.522 15.979Zm285.466 0q-22.542 0-38.52-15.927-15.979-15.927-15.979-38.293 0-22.824 15.927-38.52 15.927-15.696 38.293-15.696 22.824 0 38.52 15.698 15.696 15.697 15.696 38.239 0 22.542-15.698 38.52-15.697 15.979-38.239 15.979Zm284.598 0q-22.665 0-38.663-15.927-15.998-15.927-15.998-38.293 0-22.824 16.14-38.52 16.14-15.696 38.804-15.696 22.665 0 38.643 15.698 15.979 15.697 15.979 38.239 0 22.542-16.12 38.52-16.12 15.979-38.785 15.979Z"/>',
 };
 function icon(name, cls){
-  return '<svg class="' + (cls||"") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name]||"") + "</svg>";
+  return '<svg class="' + (cls||"") + '" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">' + (ICONS[name]||"") + "</svg>";
 }
 function esc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -1060,7 +1627,7 @@ function toast(msg){
    Aviso del sistema si la pestaña no se ve; banner dentro de la app
    si está en otra pantalla; sonido corto y vibración si el
    dispositivo lo permite. Sin push con la app cerrada: eso exige
-   servidor, y en iPad además añadir Yo!Up a la pantalla de inicio. */
+   servidor, y en iPad además añadir ¡YoUp a la pantalla de inicio. */
 function notifSupported(){ return typeof Notification !== "undefined"; }
 function notifEnabled(){
   return state.prefs.notif !== false && notifSupported() && Notification.permission === "granted";
@@ -1113,14 +1680,14 @@ function updateDocTitle(){
     n = state.conversations.filter(function(c){ return !isCommunity(c); })
       .reduce(function(sum, c){ return sum + unreadCount(c); }, 0);
   } catch(e){}
-  document.title = (n > 0 ? "(" + n + ") " : "") + "Yo!Up";
+  document.title = (n > 0 ? "(" + n + ") " : "") + "¡YoUp";
 }
 function showNotifBanner(title, body, avatarProfile, onTap){
   var old = app.querySelector(".notif-banner"); if (old) old.remove();
   var b = document.createElement("button");
   b.className = "notif-banner";
-  b.innerHTML = (avatarProfile ? avatarHtml(avatarProfile, "sm") : appIconHtml(44)) +
-    '<span class="nb-main"><span class="nb-app">YO!UP · AHORA</span>' +
+  b.innerHTML = (avatarProfile ? avatarHtml(avatarProfile, "sm") : '<span class="nb-logo">' + brandLogoHtml(38) + "</span>") +
+    '<span class="nb-main"><span class="nb-app">¡YoUp · AHORA</span>' +
     '<span class="nb-title" style="display:block">' + esc(title) + "</span>" +
     '<span class="nb-body" style="display:block">' + esc(body) + "</span></span>";
   var dismiss = function(){
@@ -1190,7 +1757,7 @@ function notifyIncomingCall(call, caller){
   vibrate([220, 120, 220, 120, 320]);
   if (document.visibilityState !== "visible")
     systemNotify("Llamada entrante de " + caller.displayName,
-      call.type === "video" ? "Videollamada de Yo!Up" : "Llamada de voz de Yo!Up",
+      call.type === "video" ? "Videollamada de ¡YoUp" : "Llamada de voz de ¡YoUp",
       "saysup-call-" + call.id, function(){ try { window.focus(); } catch(e){} });
 }
 
@@ -1248,12 +1815,12 @@ function firebaseErrorEs(op, err){
 }
 function requireFirebase(op){
   if (firebaseReady) return true;
-  toast("No se pudo " + op + ": no hay conexión con Firebase en este momento. Revisa tu internet y vuelve a abrir Yo!Up.");
+  toast("No se pudo " + op + ": no hay conexión con Firebase en este momento. Revisa tu internet y vuelve a abrir ¡YoUp.");
   return false;
 }
 function previewBlock(op){
   if (!state.preview) return false;
-  toast("Vista previa del diseño: para " + op + " entra con tu cuenta de Yo!Up. Nada se guardó.");
+  toast("Vista previa del diseño: para " + op + " entra con tu cuenta de ¡YoUp. Nada se guardó.");
   return true;
 }
 function enterPreview(){
@@ -1289,7 +1856,7 @@ function boot(){
     toast("No se pudo conectar con Firebase: " + e.message);
     return;
   }
-  renderLoading("Abriendo Yo!Up…");
+  renderLoading("Abriendo ¡YoUp…");
   auth.onAuthStateChanged(function(user){
     teardownListeners();
     state.user = user;
@@ -1345,7 +1912,7 @@ document.addEventListener("visibilitychange", function(){
 function renderAuth(){
   var mode = state.authMode;
   var notConnected = !firebaseReady
-    ? '<div class="notice"><strong>Sin conexión con Firebase</strong>No se pudo cargar la conexión. Revisa tu internet y vuelve a abrir Yo!Up; mientras tanto puedes recorrer el diseño sin cuenta.</div>'
+    ? '<div class="notice"><strong>Sin conexión con Firebase</strong>No se pudo cargar la conexión. Revisa tu internet y vuelve a abrir ¡YoUp; mientras tanto puedes recorrer el diseño sin cuenta.</div>'
     : "";
   var form = "";
   if (mode === "register"){
@@ -1385,7 +1952,7 @@ function renderAuth(){
   }
   app.innerHTML =
     '<div class="auth"><div class="auth-inner">' +
-      '<h1>' + brandLockupHtml(52) + "</h1>" +
+      '<h1>' + brandLogoHtml(78) + "</h1>" +
       '<p class="sub">Conversaciones, estados y llamadas con las personas que tú elijas.</p>' +
       notConnected +
       '<div class="card">' + form + "</div>" +
@@ -1539,7 +2106,7 @@ function handleAuthSubmit(){
   }).then(function(cred){
     return claimProfile(cred.user.uid, name, username);
   }).then(function(){
-    toast("¡Cuenta creada! Bienvenido a Yo!Up, " + name + ".");
+    toast("¡Cuenta creada! Bienvenido a ¡YoUp, " + name + ".");
     /* onAuthStateChanged / loadProfileAndStart se encargan; si el perfil ya existe, recargar */
     if (auth.currentUser) loadProfileAndStart(auth.currentUser);
   }).catch(function(err){
@@ -1579,7 +2146,7 @@ function claimProfile(uid, name, username){
 function renderFinishProfile(user){
   app.innerHTML =
     '<div class="auth"><div class="auth-inner">' +
-      '<div style="text-align:center">' + brandLockupHtml(44) + "</div>" +
+      '<div style="text-align:center">' + brandLogoHtml(60) + "</div>" +
       '<h1 style="font-size:28px;margin-top:14px">Casi listo</h1>' +
       '<p class="sub">Tu cuenta existe, pero falta tu nombre y tu @usuario para terminar de crear tu perfil.</p>' +
       '<div class="card">' +
@@ -1780,7 +2347,7 @@ function confirmBlockChat(conv){
   var otherId = otherParticipant(conv);
   var p = profileOf(otherId);
   confirmSheet("¿Bloquear a " + p.displayName + "?",
-    "Este chat se ocultará y no te llegarán sus mensajes ni llamadas en Yo!Up en este dispositivo. " +
+    "Este chat se ocultará y no te llegarán sus mensajes ni llamadas en ¡YoUp en este dispositivo. " +
     "Puedes desbloquearlo cuando quieras en Configuración, en Personas bloqueadas.",
     "Bloquear",
     function(){
@@ -1918,8 +2485,8 @@ function openAppMenu(){
   var back = document.createElement("div");
   back.className = "drawer-back"; back.id = "drawer-back";
   back.innerHTML =
-    '<aside class="drawer" role="dialog" aria-modal="true" aria-label="Menú de Yo!Up">' +
-      '<div class="drawer-brand">' + brandLockupHtml(40) +
+    '<aside class="drawer" role="dialog" aria-modal="true" aria-label="Menú de ¡YoUp">' +
+      '<div class="drawer-brand">' + brandLogoHtml(42) +
         '<button class="drawer-close" id="am-close" aria-label="Cerrar menú">' + icon("close") + "</button>" +
       "</div>" +
       '<button class="app-menu-head drawer-item-in" id="am-profile">' + avatarHtml(p, "lg") +
@@ -1984,7 +2551,7 @@ function openAppMenu(){
       return;
     }
     if (!notifSupported()){
-      toast("Este navegador no permite notificaciones web. En iPad añade Yo!Up a la pantalla de inicio y ábrela desde ahí.");
+      toast("Este navegador no permite notificaciones web. En iPad añade ¡YoUp a la pantalla de inicio y ábrela desde ahí.");
       return;
     }
     if (Notification.permission === "denied"){
@@ -2055,13 +2622,32 @@ function openAppMenu(){
   var closeBtn = drawer.querySelector("#am-close");
   if (closeBtn) closeBtn.focus();
 }
+function openTopMenu(){
+  var primary = state.tab === "status"
+    ? '<button class="menu-item" id="tm-primary">' + icon("pencil") + "<span>Publicar estado</span></button>"
+    : state.tab === "calls"
+    ? '<button class="menu-item" id="tm-primary">' + icon("phone") + "<span>Nueva llamada</span></button>"
+    : '<button class="menu-item" id="tm-primary">' + icon("chatPlus") + "<span>Nuevo chat o grupo</span></button>";
+  var sheet = openSheet(
+    "<h2>" + brandLogoHtml(38) + "</h2>" + primary +
+    '<button class="menu-item" id="tm-menu">' + icon("menu") + "<span>Menú de ¡YoUp</span></button>" +
+    '<button class="menu-item" id="tm-settings">' + icon("gear") + "<span>Configuración</span></button>");
+  sheet.querySelector("#tm-primary").addEventListener("click", function(){
+    closeSheet();
+    if (state.tab === "status") openStatusComposer();
+    else if (state.tab === "calls") openCallPicker();
+    else openNewChatMenu();
+  });
+  sheet.querySelector("#tm-menu").addEventListener("click", function(){ closeSheet(); openAppMenu(); });
+  sheet.querySelector("#tm-settings").addEventListener("click", function(){ closeSheet(); openSettings(); });
+}
 function listPaneHtml(){
-  var titles = { status: "Estados", chats: brandLockupHtml(36), calls: "Llamadas" };
+  var titles = { status: "Estados", chats: brandLogoHtml(46), calls: "Llamadas" };
   var body = state.tab === "status" ? statusListHtml()
            : state.tab === "calls" ? callsListHtml()
            : chatsListHtml();
   var fabMain = state.tab === "chats"
-    ? '<button class="fab" id="fab" aria-label="Nuevo chat o grupo" title="Nuevo chat o grupo">' + icon("people") + "</button>"
+    ? '<button class="fab" id="fab" aria-label="Nuevo chat o grupo" title="Nuevo chat o grupo">' + icon("chatPlus") + "</button>"
     : state.tab === "status"
     ? '<button class="fab" id="fab" aria-label="Publicar estado" title="Publicar estado">' + icon("pencil") + "</button>"
     : '<button class="fab" id="fab" aria-label="Nueva llamada" title="Nueva llamada">' + icon("phone") + "</button>";
@@ -2075,25 +2661,29 @@ function listPaneHtml(){
     var groupN = plain.filter(function(c){ return c.type === "group"; }).length;
     var archN = state.conversations.filter(function(c){ return !isCommunity(c) && isArchived(c.id) && !isBlockedConv(c) && !isDeletedChat(c); }).length;
     var commN = state.conversations.filter(function(c){ return isCommunity(c); }).length;
-    var chip = function(v, label){
+    var ftab = function(v, label, count){
       var on = state.chatFilter === v;
-      return '<button class="chip' + (on ? " active" : "") + '" data-filter="' + v + '"' +
-        (on ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">" +
-        (on ? icon("check") : "") + label + "</button>";
+      return '<button class="filter-tab' + (on ? " active" : "") + '" data-filter="' + v + '"' +
+        (on ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">" + label +
+        (count ? '<span class="filter-count">' + count + "</span>" : "") + "</button>";
     };
-    chips = '<div class="chips">' + chip("all", "Todos") +
-      chip("unread", "No leídos" + (unreadN ? " · " + unreadN : "")) +
-      chip("groups", "Grupos" + (groupN ? " · " + groupN : "")) +
-      chip("archived", "Archivadas" + (archN ? " · " + archN : "")) +
-      chip("communities", "Comunidades" + (commN ? " · " + commN : "")) + "</div>";
+    var fmore = function(v, label, count){
+      var on = state.chatFilter === v;
+      return '<button class="filter-more-btn' + (on ? " active" : "") + '" data-filter="' + v + '"' +
+        (on ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">" + label +
+        (count ? " · " + count : "") + "</button>";
+    };
+    chips = '<div class="filter-tabs" aria-label="Filtrar conversaciones">' +
+      ftab("all", "Todos", 0) + ftab("unread", "No leídos", unreadN) + "</div>" +
+      '<div class="filter-more">' + fmore("groups", "Grupos", groupN) +
+      fmore("archived", "Archivadas", archN) +
+      fmore("communities", "Comunidades", commN) + "</div>";
   }
   return '<div class="list-pane">' +
     '<div class="topbar">' +
-      (state.tab === "chats"
-        ? '<button class="app-menu-btn" id="open-app-menu" aria-label="Abrir menú de Yo!Up" aria-haspopup="dialog" aria-expanded="false" title="Menú">' + icon("menu") + "</button>"
-        : "") +
+      '<button class="app-menu-btn" id="open-app-menu" aria-label="Abrir menú de ¡YoUp" aria-haspopup="dialog" aria-expanded="false" title="Menú">' + icon("menu") + "</button>" +
       "<h1" + (state.tab === "chats" ? ' class="topbar-logo"' : "") + ">" + titles[state.tab] + "</h1>" +
-      '<button class="icon-btn" id="open-settings" aria-label="Configuración" title="Configuración">' + icon("gear") + "</button></div>" +
+      '<button class="icon-btn top-dots" id="open-top-menu" aria-label="Más opciones" aria-haspopup="dialog" title="Más opciones">' + icon("dots") + "</button></div>" +
     (state.tab === "chats"
       ? '<div class="search"><span class="s-ico">' + icon("search") + "</span>" +
         '<input id="search-input" placeholder="Buscar" aria-label="Buscar conversaciones" value="' + esc(state.searchQ) + '" /></div>'
@@ -2103,14 +2693,14 @@ function listPaneHtml(){
     bottomNavHtml() +
   "</div>";
 }
-var TAB_ORDER = ["status", "chats", "calls"];
+var TAB_ORDER = ["chats", "status", "calls"];
 function bottomNavHtml(){
   var from = (typeof state._tabIndex === "number") ? state._tabIndex : TAB_ORDER.indexOf(state.tab);
   return '<nav class="bottomnav" aria-label="Navegación principal">' +
     '<span class="tab-pill" id="tab-pill" data-from="' + from +
       '" data-to="' + TAB_ORDER.indexOf(state.tab) + '"></span>' +
+    tabBtn("chats", "chat", "Chats") +
     tabBtn("status", "status", "Estados") +
-    tabBtn("chats", "chat", "Conversaciones") +
     tabBtn("calls", "phone", "Llamadas") +
   "</nav>";
 }
@@ -2119,8 +2709,8 @@ function placeTabPill(animate){
   if (!pill || !pill.parentElement) return;
   var nav = pill.parentElement;
   var idx = parseInt(animate ? pill.dataset.to : pill.dataset.from, 10) || 0;
-  var tabW = (nav.clientWidth - 28) / 3;
-  var x = 14 + tabW * idx + (tabW - 64) / 2;
+  var tabW = (nav.clientWidth - 24) / 3;
+  var x = 12 + tabW * idx + (tabW - 62) / 2;
   pill.style.transform = "translateX(" + x + "px)";
 }
 function tabBtn(tab, ico, label){
@@ -2137,7 +2727,7 @@ function tabBtn(tab, ico, label){
 }
 function chatPaneHtml(){
   if (!state.chatId){
-    return '<div class="chat-empty"><div>' + brandLockupHtml(56) + "</div>" +
+    return '<div class="chat-empty"><div>' + brandLogoHtml(76) + "</div>" +
       "<p>Elige una conversación de la lista para verla aquí, o empieza una nueva.</p>" +
       '<button class="btn-primary" id="empty-new-chat">Nuevo chat</button></div>';
   }
@@ -2154,18 +2744,16 @@ function chatPaneHtml(){
         "<span>Escudo de privacidad activado en este chat</span></button>" : "");
   var veil = isShielded(conv.id) && conv.type === "direct"
     ? '<div class="shield-veil">' + icon("shield") + "<h2>Chat oculto</h2>" +
-      "<p>El escudo de privacidad escondió esta conversación. Vuelve a Yo!Up para seguir viéndola.</p></div>"
+      "<p>El escudo de privacidad escondió esta conversación. Vuelve a ¡YoUp para seguir viéndola.</p></div>"
     : "";
   var otherP = conv.type === "direct" ? profileOf(otherParticipant(conv)) : null;
   var showOnline = !!(otherP && otherP.online && otherP.privacyLastSeen !== false);
-  return '<div class="chat-head muse-head">' +
+  return '<div class="chat-head concept-head">' +
       '<button class="head-round chat-back-btn" id="chat-back" aria-label="Volver a conversaciones" title="Volver">' + icon("back") + "</button>" +
-      '<div class="head-center">' +
-        '<button class="head-avatar" id="chat-who-avatar" aria-label="Ver información de ' + esc(convTitle(conv)) + '">' +
-          avatarHtml(convAvatarProfile(conv), "lg", showOnline) + "</button>" +
-        '<button class="head-name-pill" id="chat-who"><span class="n">' + esc(convTitle(conv)) + "</span>" +
-          '<span class="s' + (pres.typing ? " typing" : "") + '" id="chat-presence">' + presenceHtml(pres) + "</span></button>" +
-      "</div>" +
+      '<button class="head-who" id="chat-who" aria-label="Ver información de ' + esc(convTitle(conv)) + '">' +
+        avatarHtml(convAvatarProfile(conv), "", showOnline) +
+        '<span class="head-who-text"><span class="n">' + esc(convTitle(conv)) + "</span>" +
+        '<span class="s' + (pres.typing ? " typing" : "") + '" id="chat-presence">' + presenceHtml(pres) + "</span></span></button>" +
       '<div class="head-actions-pill">' +
         (conv.type === "direct"
           ? '<button class="icon-btn" id="chat-video" aria-label="Videollamada" title="Videollamada">' + icon("video") + "</button>" +
@@ -2224,8 +2812,8 @@ function renderMain(keepScroll){
       if (state.chatId && !isWide()) closeChat(); else renderMain();
     });
   });
-  var gear = document.getElementById("open-settings");
-  if (gear) gear.addEventListener("click", openSettings);
+  var topDots = document.getElementById("open-top-menu");
+  if (topDots) topDots.addEventListener("click", openTopMenu);
   var appMenuBtn = document.getElementById("open-app-menu");
   if (appMenuBtn) appMenuBtn.addEventListener("click", openAppMenu);
   var fab = document.getElementById("fab");
@@ -2438,7 +3026,7 @@ function statusListHtml(){
   if (!recent.length && !seen.length)
     html += '<div class="empty"><div class="e-ico">' + icon("status") + "</div><h2>Sin estados todavía</h2>" +
       "<p>Cuando las personas publiquen un estado, aparecerá aquí durante 24 horas. Tú puedes publicar el primero con «Mi estado».</p></div>";
-  return html + '<div style="height:110px"></div>';
+  return html + '<div style="height:252px"></div>';
 }
 function callsListHtml(){
   var visibleCalls = state.calls.filter(function(c){
@@ -2571,7 +3159,7 @@ function wirePeopleSearch(sheet, rowHtml, onBind, emptyMsg){
   var results = sheet.querySelector("#pick-results");
   var run = function(){
     if (state.preview){
-      results.innerHTML = '<div class="empty" style="padding:30px 16px"><h2>Entra con tu cuenta</h2><p>Buscar personas necesita tu cuenta de Yo!Up. Aquí no hay personas inventadas.</p></div>';
+      results.innerHTML = '<div class="empty" style="padding:30px 16px"><h2>Entra con tu cuenta</h2><p>Buscar personas necesita tu cuenta de ¡YoUp. Aquí no hay personas inventadas.</p></div>';
       return;
     }
     searchPeople(input.value).then(function(people){
@@ -2613,7 +3201,7 @@ function openDirectPicker(){
     results.querySelectorAll("[data-person]").forEach(function(el){
       el.addEventListener("click", function(){ createDirectChat(el.dataset.person); });
     });
-  }, "Nadie coincide con esa búsqueda. Revisa el @usuario: la persona necesita tener cuenta en Yo!Up.");
+  }, "Nadie coincide con esa búsqueda. Revisa el @usuario: la persona necesita tener cuenta en ¡YoUp.");
 }
 function createDirectChat(otherUid){
   if (previewBlock("crear la conversación")) return;
@@ -2666,7 +3254,7 @@ function openGroupCreator(){
     var n = Object.keys(selected).length;
     btn.textContent = n ? "Crear grupo con " + n + (n === 1 ? " persona" : " personas") : "Crear grupo";
   };
-  wirePeopleSearch(sheet, rowHtml, bind, "Nadie coincide con esa búsqueda. Las personas necesitan tener cuenta en Yo!Up.");
+  wirePeopleSearch(sheet, rowHtml, bind, "Nadie coincide con esa búsqueda. Las personas necesitan tener cuenta en ¡YoUp.");
   btn.addEventListener("click", function(){
     if (previewBlock("crear el grupo")) return;
     var title = sheet.querySelector("#g-title").value.trim();
@@ -2704,7 +3292,7 @@ function openCallPicker(){
     results.querySelectorAll("[data-cvid]").forEach(function(el){
       el.addEventListener("click", function(){ closeSheet(); startCall(el.dataset.cvid, "video"); });
     });
-  }, "Nadie coincide con esa búsqueda. La persona necesita tener cuenta en Yo!Up.");
+  }, "Nadie coincide con esa búsqueda. La persona necesita tener cuenta en ¡YoUp.");
 }
 
 function openPreviewChat(){
@@ -2734,7 +3322,8 @@ function openPreviewIncomingCall(){
   muteBtn.addEventListener("click", function(){
     ctx.muted = !ctx.muted;
     muteBtn.classList.toggle("off", ctx.muted);
-    muteBtn.innerHTML = icon(ctx.muted ? "micOff" : "mic");
+    muteBtn.innerHTML = icon(ctx.muted ? "micOff" : "mic") +
+      "<span>" + (ctx.muted ? "Contestarás silenciado" : "Silenciar al contestar") + "</span>";
   });
 }
 
@@ -3597,10 +4186,11 @@ function renderMessages(){
         (countsByEmoji[e] > 1 ? "<small>" + countsByEmoji[e] + "</small>" : "") + "</button>";
     }).join("");
     var isNewMsg = !firstPaint && !seenIds[m.id];
+    var isVoice = m.type === "audio" && m.media && !(parsed.meta && parsed.meta.poll);
     html += '<div class="msg-row' + (mine ? " mine" : "") + (isNewMsg ? " msg-new" : "") + '">' +
       '<span class="reply-swipe-ico">' + icon("reply") + "</span>" +
       (!mine && conv && conv.type === "group" ? avatarHtml(profileOf(m.senderId), "sm") : "") +
-      '<div class="msg-col"><div class="bubble" data-msg-id="' + m.id + '">' + inner + "</div>" +
+      '<div class="msg-col"><div class="bubble' + (isVoice ? " voice-bubble" : "") + '" data-msg-id="' + m.id + '">' + inner + "</div>" +
       (reactionChips ? '<div class="reactions">' + reactionChips + "</div>" : "") +
       "</div></div>";
   });
@@ -3696,7 +4286,8 @@ function voiceHtml(m){
   var dur = Math.round(m.duration || 0);
   var durTxt = Math.floor(dur / 60) + ":" + String(dur % 60).padStart(2, "0");
   return '<div class="voice"><button class="play" data-voice="' + esc(m.id) + '" aria-label="Reproducir nota de voz">' + icon("play") + "</button>" +
-    '<span class="wave">' + bars + '</span><span class="dur">' + durTxt + "</span></div>" +
+    '<span class="voice-bar">' + avatarHtml(profileOf(m.senderId), "sm") +
+    '<span class="wave">' + bars + '</span><span class="dur">' + durTxt + "</span></span></div>" +
     (safeAudioSrc(m.media)
       ? '<audio id="audio-' + esc(m.id) + '" src="' + esc(safeAudioSrc(m.media)) + '" preload="none"></audio>'
       : "");
@@ -3770,11 +4361,17 @@ function renderComposer(){
       esc(state.replyTo.name) + '</div><div class="cb-sub">' + esc(state.replyTo.text) + "</div></div>" +
       '<button class="comp-btn" id="composer-bar-cancel" aria-label="Cancelar respuesta">' + icon("close") + "</button></div>";
   }
-  wrap.innerHTML = bar +
+  var emojiRow = '<div class="emoji-row hidden" id="emoji-row" aria-label="Emojis rápidos">' +
+    ["😀","😂","😍","😮","😢","😡","👍","❤️","🔥","🎉","👏","🙏"].map(function(e){
+      return '<button type="button" data-emoji="' + e + '" aria-label="Insertar ' + e + '">' + e + "</button>";
+    }).join("") + "</div>";
+  wrap.innerHTML = bar + emojiRow +
     '<div class="composer">' +
-      '<div class="box"><button class="comp-btn" id="composer-plus" aria-label="Más opciones: foto, encuesta, temporales y colores">' + icon("plus") + "</button>" +
-      '<textarea id="composer-input" rows="1" placeholder="' + (state.editingId ? "Edita tu mensaje…" : "Mensaje") + '"></textarea>' +
-      '<button class="comp-btn" id="composer-photo" aria-label="Enviar una foto">' + icon("camera") + "</button></div>" +
+      '<div class="box"><div class="box-inner">' +
+      '<button class="comp-btn" id="composer-plus" aria-label="Emojis" title="Emojis">' + icon("smile") + "</button>" +
+      '<textarea id="composer-input" rows="1" placeholder="' + (state.editingId ? "Edita tu mensaje…" : "Mensaje") + '"></textarea></div>' +
+      '<button class="comp-btn" id="composer-attach" aria-label="Más opciones: foto, encuesta, temporales y colores" title="Adjuntar">' + icon("clip") + "</button>" +
+      '<button class="comp-btn" id="composer-photo" aria-label="Enviar una foto" title="Foto">' + icon("camera") + "</button></div>" +
       '<button class="send-btn" id="composer-action" aria-label="Grabar nota de voz">' + icon("mic") + "</button>" +
     "</div>";
   var input = document.getElementById("composer-input");
@@ -3806,7 +4403,23 @@ function renderComposer(){
   document.getElementById("composer-photo").addEventListener("click", function(){
     pickImage(function(dataUrl){ sendMedia("image", dataUrl, null); }, MEDIA_LIMIT, "foto");
   });
-  document.getElementById("composer-plus").addEventListener("click", openAttachMenu);
+  document.getElementById("composer-attach").addEventListener("click", openAttachMenu);
+  var emojiRowEl = document.getElementById("emoji-row");
+  document.getElementById("composer-plus").addEventListener("click", function(){
+    emojiRowEl.classList.toggle("hidden");
+    input.focus();
+  });
+  emojiRowEl.querySelectorAll("[data-emoji]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var start = input.selectionStart || input.value.length;
+      var end = input.selectionEnd || input.value.length;
+      input.value = input.value.slice(0, start) + btn.dataset.emoji + input.value.slice(end);
+      var pos = start + btn.dataset.emoji.length;
+      input.focus();
+      try { input.setSelectionRange(pos, pos); } catch(e){}
+      input.dispatchEvent(new Event("input"));
+    });
+  });
   var cancel = document.getElementById("composer-bar-cancel");
   if (cancel) cancel.addEventListener("click", function(){
     var draft = input.value;
@@ -3863,7 +4476,7 @@ function sendText(input){
 function sendMedia(type, dataUrl, duration){
   if (dataUrl.length > MEDIA_LIMIT){
     toast("No se pudo enviar " + (type === "image" ? "la foto" : "la nota de voz") +
-      ": pesa demasiado para el límite de Yo!Up (máximo aproximado de 700 KB por archivo). Prueba con una más corta o más pequeña.");
+      ": pesa demasiado para el límite de ¡YoUp (máximo aproximado de 700 KB por archivo). Prueba con una más corta o más pequeña.");
     return;
   }
   pushMessage({ type: type, text: null, media: dataUrl, duration: duration },
@@ -3947,7 +4560,7 @@ function compressImage(file, limit){
         var dataUrl = canvas.toDataURL("image/jpeg", a.q);
         if (dataUrl.length <= limit){ resolve(dataUrl); return; }
       }
-      reject(new Error("aun comprimida pasa el límite de Yo!Up (máximo aproximado de " +
+      reject(new Error("aun comprimida pasa el límite de ¡YoUp (máximo aproximado de " +
         (limit <= AVATAR_LIMIT ? "150 KB para la foto de perfil" : "700 KB por foto") + "). Prueba con otra imagen."));
     };
     img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("no se pudo leer esa imagen en este dispositivo.")); };
@@ -4104,7 +4717,7 @@ function openStatusComposer(){
     var reader = new FileReader();
     reader.onload = function(){
       if (reader.result.length > MEDIA_LIMIT){
-        toast("No se pudo adjuntar la música: el archivo pasa el límite de Yo!Up (máximo aproximado de 700 KB). Prueba con un clip más corto.");
+        toast("No se pudo adjuntar la música: el archivo pasa el límite de ¡YoUp (máximo aproximado de 700 KB). Prueba con un clip más corto.");
         return;
       }
       audioData = reader.result;
@@ -4128,7 +4741,7 @@ function openStatusComposer(){
 function publishStatus(type, text, media){
   if (previewBlock("publicar tu estado")) return;
   if (media && media.length > MEDIA_LIMIT){
-    toast("No se pudo publicar el estado: el archivo pasa el límite de Yo!Up (máximo aproximado de 700 KB).");
+    toast("No se pudo publicar el estado: el archivo pasa el límite de ¡YoUp (máximo aproximado de 700 KB).");
     return;
   }
   db.collection("saysage_statuses").add({
@@ -4254,7 +4867,7 @@ function themeSubText(){
 }
 function notifStatusText(){
   if (!notifSupported())
-    return "Este navegador no las permite aquí. En iPad, añade Yo!Up a la pantalla de inicio.";
+    return "Este navegador no las permite aquí. En iPad, añade ¡YoUp a la pantalla de inicio.";
   if (Notification.permission === "denied")
     return "Bloqueadas para este sitio: actívalas en los ajustes del navegador.";
   if (notifEnabled()) return "Activadas: aviso del sistema y banner en la app.";
@@ -4276,7 +4889,7 @@ function openSettings(){
           '<span class="t">Dispositivos conectados<small>Este dispositivo y tu sesión actual</small></span>' +
           icon("chevR", "chev") + "</button></div>" +
       '<div class="set-group"><div class="g-label">Apariencia</div>' +
-        '<div class="set-item" style="cursor:default;flex-direction:column;align-items:stretch;gap:14px;background:var(--pale)">' +
+        '<div class="set-item" style="cursor:default;flex-direction:column;align-items:stretch;gap:14px">' +
           '<div style="display:flex;align-items:center;gap:15px">' + icon("moon") +
             '<span class="t">Tema<small id="theme-sub">' + esc(themeSubText()) + "</small></span></div>" +
           '<div class="seg" id="theme-seg" role="group" aria-label="Tema">' +
@@ -4305,10 +4918,10 @@ function openSettings(){
         '<div class="set-item" style="cursor:default">' + icon("music") +
           '<span class="t">Sonido y vibración<small>Un sonido corto y vibración al llegar mensajes o llamadas</small></span>' +
           '<button class="switch' + (notifSoundOn() ? " on" : "") + '" id="set-notif-sound" aria-label="Activar o apagar sonido y vibración"></button></div>' +
-        '<p style="color:var(--muted);line-height:1.55;margin:2px 4px 4px;font-size:14px">En iPad, para que los avisos del sistema funcionen bien añade Yo!Up a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí. Con la app totalmente cerrada no llegan avisos: para eso haría falta un servidor de notificaciones.</p></div>' +
+        '<p style="color:var(--muted);line-height:1.55;margin:2px 4px 4px;font-size:14px">En iPad, para que los avisos del sistema funcionen bien añade ¡YoUp a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde ahí. Con la app totalmente cerrada no llegan avisos: para eso haría falta un servidor de notificaciones.</p></div>' +
       '<div class="set-group"><div class="g-label">Para ti</div>' +
         '<button class="set-item" id="set-ideas">' + icon("bulb") +
-          '<span class="t">Ideas para Yo!Up<small>Toca las que quieras y quedan marcadas</small></span>' + icon("chevR", "chev") + "</button></div>" +
+          '<span class="t">Ideas para ¡YoUp<small>Toca las que quieras y quedan marcadas</small></span>' + icon("chevR", "chev") + "</button></div>" +
       '<div class="set-group">' +
         '<button class="set-item" id="set-logout">' + icon("logout") +
           '<span class="t">' + (state.preview ? "Salir de la vista previa" : "Cerrar sesión") +
@@ -4352,7 +4965,7 @@ function openSettings(){
       return;
     }
     if (!notifSupported()){
-      toast("Este navegador no permite notificaciones web. En iPad añade Yo!Up a la pantalla de inicio y ábrela desde ahí.");
+      toast("Este navegador no permite notificaciones web. En iPad añade ¡YoUp a la pantalla de inicio y ábrela desde ahí.");
       return;
     }
     if (Notification.permission === "denied"){
@@ -4407,8 +5020,8 @@ function refreshSettingsProfile(overlay){
 }
 
 var IDEAS = [
-  { id: "programados", t: "Mensajes programados", s: "Escribir ahora y que Yo!Up lo envíe a la hora que elijas." },
-  { id: "stickers", t: "Stickers de Yo!Up", s: "Pegatinas propias para mandar en los chats." },
+  { id: "programados", t: "Mensajes programados", s: "Escribir ahora y que ¡YoUp lo envíe a la hora que elijas." },
+  { id: "stickers", t: "Stickers de ¡YoUp", s: "Pegatinas propias para mandar en los chats." },
   { id: "voz-texto", t: "Notas de voz a texto", s: "Leer lo que dice una nota de voz sin escucharla." },
   { id: "no-molestar", t: "Modo no molestar", s: "Silenciar llamadas y avisos en un horario, por ejemplo al dormir." },
   { id: "llamadas-grupo", t: "Llamadas de grupo", s: "Llamar a varias personas a la vez, por voz o video." },
@@ -4419,7 +5032,7 @@ var IDEAS = [
 function openIdeas(){
   var votes = state.prefs.ideaVotes || {};
   var sheet = openSheet(
-    "<h2>Ideas para Yo!Up</h2>" +
+    "<h2>Ideas para ¡YoUp</h2>" +
     '<p style="color:var(--muted);line-height:1.55;margin:0 4px 16px">Toca las ideas que quieras. Quedan marcadas en este dispositivo para pedirlas cuando quieras.</p>' +
     IDEAS.map(function(idea){
       var on = !!votes[idea.id];
@@ -4477,7 +5090,7 @@ function openEditProfile(settingsOverlay){
     var bio = sheet.querySelector("#ep-bio").value.trim();
     if (!name){ toast("No se pudo guardar tu perfil: el nombre no puede quedar vacío."); return; }
     if (newAvatar && newAvatar.length > AVATAR_LIMIT){
-      toast("No se pudo guardar tu perfil: la foto pasa el límite de Yo!Up (máximo aproximado de 150 KB).");
+      toast("No se pudo guardar tu perfil: la foto pasa el límite de ¡YoUp (máximo aproximado de 150 KB).");
       return;
     }
     db.collection("saysage_users").doc(state.user.uid).update({
@@ -4500,7 +5113,7 @@ function openDevices(){
       '<div class="kv"><b>Cuenta</b><span>@' + esc(state.profile.username) + "</span></div>" +
       '<div class="kv"><b>Correo</b><span>' + esc(linkedEmailText()) + "</span></div>" +
     "</div>" +
-    '<p style="color:var(--muted);line-height:1.55;margin:0 4px 16px">Yo!Up muestra solo este dispositivo, porque es la única sesión que esta app puede ver con seguridad. Si entraste en otro lugar, cierra sesión allí.</p>' +
+    '<p style="color:var(--muted);line-height:1.55;margin:0 4px 16px">¡YoUp muestra solo este dispositivo, porque es la única sesión que esta app puede ver con seguridad. Si entraste en otro lugar, cierra sesión allí.</p>' +
     '<button class="btn-primary" id="dev-logout">Cerrar sesión en este dispositivo</button>'
   );
   sheet.querySelector("#dev-logout").addEventListener("click", function(){
@@ -4661,7 +5274,7 @@ function incomingListenError(err, uid){
   var changed = callListen.error !== msg;
   callListen.state = "error"; callListen.error = msg;
   paintCallListenStatus();
-  if (changed) toast(msg + " Yo!Up seguirá revisando cada pocos segundos.");
+  if (changed) toast(msg + " ¡YoUp seguirá revisando cada pocos segundos.");
   /* Reintentar el listener; el sondeo sigue mientras tanto */
   clearTimeout(incomingRetryTimer);
   incomingRetryTimer = setTimeout(function(){
@@ -4747,7 +5360,7 @@ function getMedia(type, ctx){
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
     return Promise.reject(new Error("este navegador no permite usar " +
       (type === "video" ? "la cámara y el micrófono" : "el micrófono") +
-      " aquí. Abre Yo!Up en Safari o Chrome con https."));
+      " aquí. Abre ¡YoUp en Safari o Chrome con https."));
   return navigator.mediaDevices.getUserMedia(mediaConstraints(type)).catch(function(err){
     if (type !== "video") throw new Error(mediaErrorEs(type, err));
     if (err && (err.name === "NotAllowedError" || err.name === "SecurityError"))
@@ -5033,7 +5646,7 @@ function startCall(otherId, type){
     ctx.ringTimer = setTimeout(function(){
       if (callCtx === ctx && !ctx.answered && !ctx.finishing){
         updateCallStatus(ctx, "missed");
-        toast(other.displayName + " no contestó. Si no le sonó, que abra Yo!Up y revise que entró con su cuenta.");
+        toast(other.displayName + " no contestó. Si no le sonó, que abra ¡YoUp y revise que entró con su cuenta.");
         finishCallSoon(ctx, "Sin respuesta", 1600);
       }
     }, RING_TIMEOUT_MS);
@@ -5110,7 +5723,8 @@ function showIncomingCall(call){
   muteBtn.addEventListener("click", function(){
     ctx.muted = !ctx.muted;
     muteBtn.classList.toggle("off", ctx.muted);
-    muteBtn.innerHTML = icon(ctx.muted ? "micOff" : "mic");
+    muteBtn.innerHTML = icon(ctx.muted ? "micOff" : "mic") +
+      "<span>" + (ctx.muted ? "Contestarás silenciado" : "Silenciar al contestar") + "</span>";
     toast(ctx.muted ? "Contestarás con el micrófono silenciado." : "Contestarás con el micrófono abierto.");
   });
 }
@@ -5278,34 +5892,57 @@ function showCallScreen(ctx, fromLabel, stateLabel, incoming, ringing){
     ? '<video class="video-remote" id="remote-media" autoplay playsinline></video>' +
       '<video class="video-local" id="local-media" autoplay playsinline muted></video>'
     : '<audio id="remote-media" autoplay playsinline></audio>';
-  var avatarWrap = '<div class="call-avatar-wrap"><span class="ring"></span>' +
-    '<span class="ring r2"></span><span class="ring r3"></span>' +
-    avatarHtml(other, "xl") + "</div>";
-  var top = isVideo && !incoming
-    ? '<div class="call-top"><div class="from">' + esc(fromLabel) + "</div><h2>" + esc(other.displayName) + "</h2>" +
-      '<div class="handle">@' + esc(other.username || "") + '</div><div class="state" id="call-state">' + esc(stateLabel) + "</div></div>"
-    : '<div class="call-top"><div class="from">' + esc(fromLabel) + "</div>" +
-      avatarWrap + "<h2>" + esc(other.displayName) + "</h2>" +
-      '<div class="handle">@' + esc(other.username || "") + '</div><div class="state" id="call-state">' + esc(stateLabel) + "</div></div>";
+  var stateTxt = incoming
+    ? (isVideo ? "Videollamada entrante de ¡YoUp" : "Llamada entrante de ¡YoUp")
+    : stateLabel;
+  var handleLine = '<div class="call-handle-line">' + icon("phone") +
+    "<span>@" + esc(other.username || "") + "</span></div>";
+  var top;
+  if (isVideo && !incoming){
+    top = '<div class="call-top">' + handleLine +
+      '<div class="state" id="call-state">' + esc(stateTxt) + "</div>" +
+      "<h2>" + esc(other.displayName) + "</h2></div>";
+  } else {
+    top = '<div class="call-top">' + handleLine +
+      '<div class="call-blob">' + avatarHtml(other, "xl") + "</div>" +
+      '<div class="state" id="call-state">' + esc(stateTxt) + "</div>" +
+      "<h2>" + esc(other.displayName) + "</h2></div>";
+  }
   var actions;
   if (incoming){
     actions =
       '<div class="call-actions">' +
-        '<div class="call-side"><button class="call-round" id="call-premute" aria-label="Silenciar micrófono al contestar">' + icon("micOff") + '</button><span>Silenciar</span></div>' +
-        '<div class="call-main"><div class="call-pill">' + icon("chevUp", "chev-up") +
-          '<button class="call-answer" id="call-answer" aria-label="Contestar">' + icon("phone") + "</button></div>" +
-          '<span class="call-label">Contestar</span></div>' +
-        '<div class="call-side"><button class="call-round" id="call-message" aria-label="Rechazar y enviar mensaje">' + icon("chat") + '</button><span>Mensaje</span></div>' +
-      "</div>" +
-      '<button class="menu-item danger" id="call-decline" style="justify-content:center;margin-top:18px;position:relative;z-index:2">' + icon("phone") + "<span>Rechazar llamada</span></button>";
+        '<div class="call-incoming-actions">' +
+          '<button class="call-big-btn decline" id="call-decline" aria-label="Rechazar llamada">' +
+            icon("phone") + "<span>Rechazar</span></button>" +
+          '<button class="call-big-btn answer" id="call-answer" aria-label="Contestar llamada">' +
+            icon("phone") + "<span>Contestar</span></button>" +
+        "</div>" +
+        '<button class="call-leave-msg" id="call-message">Dejar un mensaje</button>' +
+        '<div><button class="call-premute-chip' + (ctx.muted ? " off" : "") + '" id="call-premute" ' +
+          'aria-label="Silenciar micrófono al contestar">' + icon(ctx.muted ? "micOff" : "mic") +
+          "<span>" + (ctx.muted ? "Contestarás silenciado" : "Silenciar al contestar") + "</span></button></div>" +
+      "</div>";
   } else {
     actions =
       '<div class="call-actions">' +
-        '<div class="call-side"><button class="call-round' + (ctx.muted ? " off" : "") + '" id="call-mute" aria-label="Silenciar micrófono">' + icon(ctx.muted ? "micOff" : "mic") + '</button><span>Silenciar</span></div>' +
-        '<div class="call-main"><button class="call-hangup" id="call-hangup" aria-label="Colgar">' + icon("phone") + '</button><span class="call-label">Colgar</span></div>' +
-        (isVideo
-          ? '<div class="call-side"><button class="call-round' + (ctx.camOff ? " off" : "") + '" id="call-cam" aria-label="Apagar o encender cámara">' + icon(ctx.camOff ? "camOff" : "video") + '</button><span>Cámara</span></div>'
-          : '<div class="call-side"><button class="call-round" id="call-msg2" aria-label="Enviar mensaje">' + icon("chat") + '</button><span>Mensaje</span></div>') +
+        '<div class="call-grid">' +
+          '<button class="call-ctl speaker' + (ctx.speakerOff ? " off" : "") + '" id="call-speaker" ' +
+            'aria-label="Altavoz" title="Altavoz">' + icon("speaker") + "</button>" +
+          '<button class="call-ctl' + (ctx.muted ? " off" : "") + '" id="call-mute" ' +
+            'aria-label="Silenciar micrófono" title="Silenciar">' + icon(ctx.muted ? "micOff" : "mic") + "</button>" +
+          '<button class="call-ctl hangup" id="call-hangup" aria-label="Colgar" title="Colgar">' +
+            icon("phone") + "</button>" +
+          (isVideo
+            ? '<button class="call-ctl' + (ctx.camOff ? " off" : "") + '" id="call-cam" ' +
+              'aria-label="Apagar o encender cámara" title="Cámara">' + icon(ctx.camOff ? "camOff" : "video") + "</button>"
+            : '<button class="call-ctl" id="call-video-upgrade" aria-label="Videollamada" title="Videollamada">' +
+              icon("video") + "</button>") +
+          '<button class="call-ctl" id="call-share" aria-label="Compartir" title="Compartir">' +
+            icon("share") + "</button>" +
+        "</div>" +
+        '<button class="call-more-pill" id="call-more" aria-label="Más opciones de la llamada" title="Más opciones">' +
+          icon("dotsH") + "</button>" +
       "</div>";
   }
   screen.innerHTML = media + top + actions;
@@ -5330,11 +5967,56 @@ function showCallScreen(ctx, fromLabel, stateLabel, incoming, ringing){
       cam.innerHTML = icon(ctx.camOff ? "camOff" : "video");
       toast(ctx.camOff ? "Cámara apagada." : "Cámara encendida.");
     });
-    var msg2 = screen.querySelector("#call-msg2");
-    if (msg2) msg2.addEventListener("click", function(){
-      var otherId = ctx.otherId;
-      endCall("ended");
-      createDirectChat(otherId);
+    var videoUpgrade = screen.querySelector("#call-video-upgrade");
+    if (videoUpgrade) videoUpgrade.addEventListener("click", function(){
+      toast("Esta es una llamada de voz. Cuélgala y toca el icono de video en el chat para hacer videollamada.");
+    });
+    var speaker = screen.querySelector("#call-speaker");
+    speaker.addEventListener("click", function(){
+      ctx.speakerOff = !ctx.speakerOff;
+      var remote = document.getElementById("remote-media");
+      if (remote) remote.volume = ctx.speakerOff ? 0.3 : 1;
+      speaker.classList.toggle("off", ctx.speakerOff);
+      toast(ctx.speakerOff ? "Altavoz bajo, como auricular." : "Altavoz a todo volumen.");
+    });
+    var doShare = function(){
+      var text = "Estoy en una llamada en ¡YoUp con " + other.displayName + ".";
+      if (navigator.share){
+        navigator.share({ title: "¡YoUp", text: text }).catch(function(){});
+      } else if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          toast("Texto copiado para compartir.");
+        }).catch(function(){ toast(text); });
+      } else toast(text);
+    };
+    screen.querySelector("#call-share").addEventListener("click", doShare);
+    screen.querySelector("#call-more").addEventListener("click", function(){
+      var sheet = openSheet(
+        "<h2>En la llamada</h2>" +
+        '<button class="menu-item" id="cm-msg">' + icon("chat") + "<span>Enviar mensaje<span class=\"sub\">Cuelga y abre el chat con " + esc(other.displayName) + "</span></span></button>" +
+        '<button class="menu-item" id="cm-mute">' + icon(ctx.muted ? "mic" : "micOff") + "<span>" +
+          (ctx.muted ? "Abrir micrófono" : "Silenciar micrófono") + "</span></button>" +
+        '<button class="menu-item" id="cm-share">' + icon("share") + "<span>Compartir</span></button>" +
+        '<button class="menu-item danger" id="cm-hangup">' + icon("phone") + "<span>Colgar</span></button>"
+      );
+      sheet.querySelector("#cm-msg").addEventListener("click", function(){
+        var otherId = ctx.otherId;
+        closeSheet();
+        endCall("ended");
+        createDirectChat(otherId);
+      });
+      sheet.querySelector("#cm-mute").addEventListener("click", function(){
+        closeSheet();
+        mute.click();
+      });
+      sheet.querySelector("#cm-share").addEventListener("click", function(){
+        closeSheet();
+        doShare();
+      });
+      sheet.querySelector("#cm-hangup").addEventListener("click", function(){
+        closeSheet();
+        endCall("ended");
+      });
     });
   }
   return screen;
