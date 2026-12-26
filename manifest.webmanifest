@@ -2,11 +2,11 @@
   "name": "Greetings",
   "short_name": "Greetings",
   "description": "Mensajes, estados y llamadas",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
-  "background_color": "#dceeff",
-  "theme_color": "#dceeff",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icon.jpg",

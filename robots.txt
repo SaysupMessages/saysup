@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://saysupmessages.github.io/saysup/sitemap.xml
+Sitemap: https://greetingschat.github.io/saysup/sitemap.xml
