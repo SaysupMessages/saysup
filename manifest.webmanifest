@@ -1,12 +1,12 @@
 {
-  "name": "¡YoUp",
-  "short_name": "¡YoUp",
+  "name": "Greetings",
+  "short_name": "Greetings",
   "description": "Mensajes, estados y llamadas",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#c4f4d8",
-  "theme_color": "#c4f4d8",
+  "background_color": "#dceeff",
+  "theme_color": "#dceeff",
   "icons": [
     {
       "src": "icon.jpg",
